@@ -1,0 +1,19 @@
+import SwiftUI
+import UserNotifications
+
+@main
+struct TerminusApp: App {
+    @State private var store = AppStore()
+    private let notificationDelegate = NotificationDelegate()
+
+    init() {
+        UNUserNotificationCenter.current().delegate = notificationDelegate
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            HomeView()
+                .environment(store)
+        }
+    }
+}
