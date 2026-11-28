@@ -3,6 +3,11 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version sans le v (ex. 0.1.0) ; le tag v<version> est créé sur le commit lancé"
+        required: true
 
 concurrency:
   group: release-${{ github.ref }}
@@ -22,8 +27,14 @@ jobs:
       - name: Version tirée du tag
         id: v
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version invalide : $VERSION"; exit 1; }
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
           echo "build=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
           echo "ipa=Enregistreur-$VERSION.ipa" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v6
@@ -49,7 +60,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
+          gh release create "${{ steps.v.outputs.tag }}" --target "$GITHUB_SHA" \
             "build/ipa/${{ steps.v.outputs.ipa }}" build/ipa/sidestore-source.json \
             --repo "${{ github.repository }}" \
             --title "Enregistreur ${{ steps.v.outputs.version }}" \
