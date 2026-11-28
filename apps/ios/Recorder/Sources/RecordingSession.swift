@@ -7,6 +7,8 @@ final class RecordingSession: Sendable {
     let folder: URL
     let start: Date
     let note: String
+    /// Code du mode de transport (TransportMode Kotlin), gardé en String pour rester Sendable.
+    let modeCode: String
     let deviceModel: String
     let deviceSystem: String
 
@@ -17,11 +19,12 @@ final class RecordingSession: Sendable {
     let markers: CSVWriter
     let battery: CSVWriter
 
-    init(note: String, deviceModel: String, deviceSystem: String) throws {
+    init(note: String, modeCode: String, deviceModel: String, deviceSystem: String) throws {
         // Variables locales : on ne touche pas aux propriétés avant qu'elles soient toutes initialisées.
         let now = Date()
         self.start = now
         self.note = note
+        self.modeCode = modeCode
         self.deviceModel = deviceModel
         self.deviceSystem = deviceSystem
 
@@ -59,6 +62,7 @@ final class RecordingSession: Sendable {
             end: end.map { KotlinDouble(value: $0.timeIntervalSince1970) },
             locations: Int32(locationCount),
             markers: Int32(markerCount),
+            mode: TransportMode.companion.fromCode(code: modeCode),
             note: note
         )
         try? Data(meta.toJson().utf8).write(to: folder.appendingPathComponent(SessionMeta.companion.FILE_NAME))

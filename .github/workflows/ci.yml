@@ -26,7 +26,7 @@ jobs:
           filters: |
             ios:
               - 'shared/**'
-              - 'iosApp/**'
+              - 'apps/ios/**'
               - 'scripts/*.sh'
               - 'gradle/**'
               - '*.gradle.kts'
@@ -68,12 +68,12 @@ jobs:
       - run: xcodebuild -version
       - run: brew install xcodegen
       - name: Build IPA
-        run: scripts/build-ipa.sh 0.0.0 "${{ github.run_number }}" "Enregistreur-ci-${{ github.run_number }}.ipa"
+        run: scripts/build-ipa.sh 0.0.0 "${{ github.run_number }}" build/ipa Recorder
       - name: Vérification IPA
-        run: scripts/verify-ipa.sh "build/ipa/Enregistreur-ci-${{ github.run_number }}.ipa" 0.0.0 "${{ github.run_number }}"
+        run: scripts/verify-ipa.sh build/ipa/Recorder-0.0.0.ipa Recorder 0.0.0 "${{ github.run_number }}" background
       - uses: actions/upload-artifact@v7
         with:
-          name: Enregistreur-ci-${{ github.run_number }}
+          name: ios-ci-${{ github.run_number }}
           path: build/ipa/*.ipa
           retention-days: 14
           if-no-files-found: error

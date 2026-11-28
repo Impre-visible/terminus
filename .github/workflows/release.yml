@@ -36,7 +36,6 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
           echo "build=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
-          echo "ipa=Enregistreur-$VERSION.ipa" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -51,17 +50,17 @@ jobs:
           key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
       - run: brew install xcodegen
       - name: Build IPA
-        run: scripts/build-ipa.sh "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}" "${{ steps.v.outputs.ipa }}"
+        run: scripts/build-ipa.sh "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}" build/ipa Recorder
       - name: Vérification IPA
-        run: scripts/verify-ipa.sh "build/ipa/${{ steps.v.outputs.ipa }}" "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}"
+        run: scripts/verify-ipa.sh "build/ipa/Recorder-${{ steps.v.outputs.version }}.ipa" Recorder "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}" background
       - name: Source SideStore
-        run: python3 scripts/make-source.py "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}" "build/ipa/${{ steps.v.outputs.ipa }}" "${{ github.repository }}" > build/ipa/sidestore-source.json
+        run: python3 scripts/make-source.py "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}" "${{ github.repository }}" build/ipa/*.ipa > build/sidestore-source.json
       - name: Publication de la release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${{ steps.v.outputs.tag }}" --target "$GITHUB_SHA" \
-            "build/ipa/${{ steps.v.outputs.ipa }}" build/ipa/sidestore-source.json \
+            build/ipa/*.ipa build/sidestore-source.json \
             --repo "${{ github.repository }}" \
-            --title "Enregistreur ${{ steps.v.outputs.version }}" \
-            --notes "IPA non signée de l'Enregistreur (build ${{ steps.v.outputs.build }}). Installation : docs/installer-sur-iphone.md. Source SideStore : https://github.com/${{ github.repository }}/releases/latest/download/sidestore-source.json"
+            --title "Terminus ${{ steps.v.outputs.version }}" \
+            --notes "IPA non signées (build ${{ steps.v.outputs.build }}). Installation : docs/installer-sur-iphone.md. Source SideStore : https://github.com/${{ github.repository }}/releases/latest/download/sidestore-source.json"
