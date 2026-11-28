@@ -1,6 +1,6 @@
 # Terminus : conventions du projet
 
-Appli iPhone (puis Android) qui détecte seule les trajets habituels en transports et prévient avant l'arrêt. Deux applis : **Terminus** (l'appli finale) et **Terminus Recorder** (outil interne de collecte de capteurs).
+Appli iPhone et Android, gratuite et open source (dons par achats intégrés, `docs/dons.md`), qui détecte seule les trajets habituels en transports et prévient avant l'arrêt. Deux applis : **Terminus** (l'appli finale) et **Terminus Recorder** (outil interne de collecte de capteurs).
 
 ## Règles
 

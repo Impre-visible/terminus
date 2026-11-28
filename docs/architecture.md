@@ -48,9 +48,9 @@ Dépôt public : minutes macOS gratuites. Le job iOS ne tourne que si `shared/`,
 1. **Phase 1 (actuelle)** : Recorder, schéma de données, outil `inspect`, CI et installation par SideStore.
 2. **Pipeline GTFS** : téléchargement depuis transport.data.gouv.fr, conversion en SQLite compact par réseau, hébergement en fichiers statiques. Puis Mobility Database et Transitland pour l'Europe et le monde.
 3. **Moteur de détection** (Kotlin commun) : map matching sur les tracés GTFS, détection de la ligne et du sens, comptage des arrêts en souterrain par l'accéléromètre et les horaires, alerte à l'arrêt N-1. Testé en rejouant les enregistrements de Terminus Recorder sur la JVM.
-4. **Appli finale Terminus** : trajets enregistrés, veille `CLMonitor` (20 zones maximum), notifications Time Sensitive, Live Activity, mode « préviens-moi avant X ».
+4. **Appli finale Terminus** (interface faite, gratuite avec dons intégrés : `docs/dons.md`) : brancher le moteur, veille `CLMonitor` (20 zones maximum), notifications Time Sensitive, Live Activity.
 5. **Android** : nouvelle cible `androidTarget()` dans `shared` et module `androidApp/` natif (Jetpack Compose).
-6. Compte Apple payant, TestFlight, App Store.
+6. Publication gratuite sur l'App Store (compte Apple Developer) et le Play Store, avec les dons en achats intégrés.
 
 ## Android
 
