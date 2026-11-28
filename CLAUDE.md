@@ -22,6 +22,8 @@ python3 scripts/make-fixture.py shared/src/jvmTest/resources/sample-export.zip
 python3 apps/ios/scripts/make-icon.py
 ```
 
+Android (SDK requis, `ANDROID_HOME` ou `sdk.dir` dans `local.properties`, plateforme `android-37.1`) : `scripts/build-apk.sh <version> <build> <dossier>`. Sans SDK, les modules Android sont simplement ignorés.
+
 Sur macOS (CI) : `scripts/build-ipa.sh <version> <build> <dossier> <Scheme>...` puis `scripts/verify-ipa.sh <ipa> <App> <version> <build> [background]`.
 
 ## Pièges connus (iOS)
