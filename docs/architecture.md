@@ -10,6 +10,12 @@ shared/          Kotlin Multiplatform : modèles, schéma CSV, meta.json, nommag
 tools/inspect/   CLI JVM de vérification d'un enregistrement
 apps/ios/         projet XcodeGen des applis iOS (SwiftUI natif)
   Recorder/      Terminus Recorder : capteurs, repères, écriture des fichiers
+  Terminus/      l'appli finale (trajets, alertes)
+apps/android/     applis Android natives (Kotlin, Jetpack Compose, Material 3)
+  terminus/      Terminus
+  recorder/      Terminus Recorder (service au premier plan)
+data/networks/    réseaux convertis depuis les GTFS officiels
+tools/gtfs/       conversion GTFS vers réseau compact
 .github/         CI : jvm (Linux) + ios (macOS) ; release sur tag v*
 ```
 
@@ -45,3 +51,12 @@ Dépôt public : minutes macOS gratuites. Le job iOS ne tourne que si `shared/`,
 4. **Appli finale Terminus** : trajets enregistrés, veille `CLMonitor` (20 zones maximum), notifications Time Sensitive, Live Activity, mode « préviens-moi avant X ».
 5. **Android** : nouvelle cible `androidTarget()` dans `shared` et module `androidApp/` natif (Jetpack Compose).
 6. Compte Apple payant, TestFlight, App Store.
+
+## Android
+
+Applis natives en Kotlin et Jetpack Compose (Material 3, couleurs dynamiques du téléphone), qui consomment directement le module `shared` (cible JVM, bytecode 17) : mêmes modèles, même format de fichiers, même recherche d'arrêts que sur iPhone.
+
+- AGP 9.5 avec son Kotlin intégré, `compileSdk` 37.1 (exigé par Compose 1.13), `minSdk` 26.
+- Les modules Android ne sont inclus dans le build que si un SDK est configuré : `./gradlew :shared:jvmTest` reste utilisable sans SDK.
+- Recorder Android : service au premier plan de type `location`, GPS 1 Hz (`LocationManager`, sans services Google), accélération linéaire, gravité et champ magnétique à 20 Hz, baromètre, batterie. Les accélérations sont converties en g et les horodatages capteurs en secondes Unix pour rester comparables à l'iPhone. Différences connues : `activity.csv` reste vide (pas d'équivalent de CMMotionActivity sans les services Google) et `stationary` vaut toujours 0.
+- Les APK de test sont signés avec la clé de debug pour s'installer directement ; la publication sur le Play Store demandera une clé de release dédiée.
