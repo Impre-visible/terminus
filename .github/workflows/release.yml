@@ -3,11 +3,9 @@ name: Release
 # Une version commune en CalVer (AAAA.MM.N) pour les deux applis et les deux plateformes :
 # une Release = Terminus.ipa, Terminus.apk, Recorder.ipa, Recorder.apk et la source SideStore.
 on:
+  # Lancement à la main sans paramètre : version suivante du mois en cours (AAAA.M.N,
+  # N repart à 1 chaque mois, ex. 2026.11.9 puis 2026.12.1 en décembre).
   workflow_dispatch:
-    inputs:
-      version:
-        description: "Version AAAA.MM.N (laisser vide pour la suivante du mois en cours)"
-        required: false
   push:
     tags: ["20[0-9][0-9].[0-9]*.[0-9]*"]
 
@@ -30,13 +28,9 @@ jobs:
           fetch-depth: 0
       - name: Calcul de la version
         id: v
-        env:
-          INPUT: ${{ inputs.version }}
         run: |
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             VERSION="${GITHUB_REF_NAME}"
-          elif [ -n "$INPUT" ]; then
-            VERSION="$INPUT"
           else
             MONTH="$(date -u +%Y.%-m)"
             LAST="$(git tag -l "$MONTH.*" | sed "s/^$MONTH\.//" | sort -n | tail -1)"

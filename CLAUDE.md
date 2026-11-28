@@ -28,7 +28,7 @@ Sur macOS (CI) : `scripts/build-ipa.sh <version> <build> <dossier> <Scheme>...` 
 
 ## Versions et releases
 
-Version commune en CalVer `AAAA.M.N` (ex. `2026.11.1`) pour les deux applis et les deux plateformes. Workflow « Release » lancé à la main (version suivante calculée toute seule) ou par un tag `2026.11.N` : une Release GitHub contient `Terminus` et `Recorder` en `.ipa` et `.apk`, plus `sidestore-source.json`.
+Version commune en CalVer `AAAA.M.N` (ex. `2026.11.1`) pour les deux applis et les deux plateformes. Workflow « Release » lancé à la main, sans aucun champ (version suivante du mois calculée toute seule, N repart à 1 chaque mois), ou par un tag `2026.11.N` : une Release GitHub contient `Terminus` et `Recorder` en `.ipa` et `.apk`, plus `sidestore-source.json`.
 
 ## Pièges connus (iOS)
 
