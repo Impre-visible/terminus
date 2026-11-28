@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      ios: ${{ steps.filter.outputs.ios }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            ios:
+              - 'shared/**'
+              - 'iosApp/**'
+              - 'scripts/*.sh'
+              - 'gradle/**'
+              - '*.gradle.kts'
+              - 'gradle.properties'
+              - '.github/workflows/ci.yml'
+
+  jvm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew :shared:jvmTest :tools:inspect:build
+      - name: Inspect sur la fixture
+        run: ./gradlew :tools:inspect:run --args="shared/src/jvmTest/resources/sample-export.zip"
+
+  ios:
+    needs: changes
+    if: needs.changes.outputs.ios == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Cache Kotlin/Native
+        uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
+      - run: xcodebuild -version
+      - run: brew install xcodegen
+      - name: Build IPA
+        run: scripts/build-ipa.sh 0.0.0 "${{ github.run_number }}" "Enregistreur-ci-${{ github.run_number }}.ipa"
+      - name: Vérification IPA
+        run: scripts/verify-ipa.sh "build/ipa/Enregistreur-ci-${{ github.run_number }}.ipa" 0.0.0 "${{ github.run_number }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Enregistreur-ci-${{ github.run_number }}
+          path: build/ipa/*.ipa
+          retention-days: 14
+          if-no-files-found: error
