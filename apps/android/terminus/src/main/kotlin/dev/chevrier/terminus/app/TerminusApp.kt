@@ -1,6 +1,12 @@
 package dev.chevrier.terminus.app
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -16,8 +22,19 @@ object Routes {
 }
 
 @Composable
-fun TerminusApp(store: AppStore) {
+fun TerminusApp(store: AppStore, tipJar: TipJar) {
     val nav = rememberNavController()
+    var showDonation by remember { mutableStateOf(false) }
+    // Invitation au don : une seule fois, et seulement si le Play Store propose les dons.
+    LaunchedEffect(Unit) {
+        if (!store.shouldOfferDonation) return@LaunchedEffect
+        tipJar.load()
+        if (!tipJar.available) return@LaunchedEffect
+        delay(2000)
+        store.markDonationOffered()
+        showDonation = true
+    }
+    if (showDonation) DonationDialog(tipJar) { showDonation = false }
     NavHost(nav, startDestination = Routes.HOME) {
         composable(Routes.HOME) {
             HomeScreen(
@@ -47,6 +64,6 @@ fun TerminusApp(store: AppStore) {
             LiveTripScreen(store, tripId = entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
         }
         composable(Routes.ONE_SHOT) { OneShotScreen(store, onBack = { nav.popBackStack() }) }
-        composable(Routes.SETTINGS) { SettingsScreen(store, onBack = { nav.popBackStack() }) }
+        composable(Routes.SETTINGS) { SettingsScreen(store, tipJar, onBack = { nav.popBackStack() }) }
     }
 }

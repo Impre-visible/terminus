@@ -392,7 +392,7 @@ fun OneShotScreen(store: AppStore, onBack: () -> Unit) {
 }
 
 @Composable
-fun SettingsScreen(store: AppStore, onBack: () -> Unit) {
+fun SettingsScreen(store: AppStore, tipJar: TipJar, onBack: () -> Unit) {
     val context = LocalContext.current
     var confirmErase by remember { mutableStateOf(false) }
     val version = remember {
@@ -425,6 +425,10 @@ fun SettingsScreen(store: AppStore, onBack: () -> Unit) {
                 TextButton(onClick = { confirmErase = true }, modifier = Modifier.padding(horizontal = 8.dp)) {
                     Text("Effacer tous mes trajets", color = MaterialTheme.colorScheme.error)
                 }
+            }
+            item {
+                SectionTitle("Soutenir Terminus")
+                Column(Modifier.padding(horizontal = 16.dp)) { DonationContent(tipJar) }
             }
             item {
                 SectionTitle("À propos")

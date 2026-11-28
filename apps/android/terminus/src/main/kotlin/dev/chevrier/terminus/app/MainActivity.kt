@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 
 class MainActivity : ComponentActivity() {
     private val store by lazy { AppStore(applicationContext) }
+    private val tipJar by lazy { TipJar(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -14,7 +15,7 @@ class MainActivity : ComponentActivity() {
         Notifier.createChannel(this)
         setContent {
             TerminusTheme {
-                TerminusApp(store)
+                TerminusApp(store, tipJar)
             }
         }
     }

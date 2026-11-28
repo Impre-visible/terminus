@@ -26,7 +26,13 @@ final class AppStore {
             network = nil
             index = nil
         }
+        save(data.recordOpen())
     }
+
+    /// Vrai une seule fois, quand l'appli a déjà servi (règle partagée avec Android).
+    var shouldOfferDonation: Bool { DonationPolicy.shared.shouldOffer(data: data) }
+
+    func markDonationOffered() { save(data.markDonationOffered()) }
 
     var trips: [Trip] { data.trips }
     var networkId: String { network?.id ?? "" }
