@@ -1,41 +1,62 @@
 name: Release
 
+# Une version commune en CalVer (AAAA.MM.N) pour les deux applis et les deux plateformes :
+# une Release = Terminus.ipa, Terminus.apk, Recorder.ipa, Recorder.apk et la source SideStore.
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
     inputs:
       version:
-        description: "Version sans le v (ex. 0.1.0) ; le tag v<version> est créé sur le commit lancé"
-        required: true
+        description: "Version AAAA.MM.N (laisser vide pour la suivante du mois en cours)"
+        required: false
+  push:
+    tags: ["20[0-9][0-9].[0-9]*.[0-9]*"]
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
   cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  ipa:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      build: ${{ steps.v.outputs.build }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Calcul de la version
+        id: v
+        env:
+          INPUT: ${{ inputs.version }}
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            VERSION="${GITHUB_REF_NAME}"
+          elif [ -n "$INPUT" ]; then
+            VERSION="$INPUT"
+          else
+            MONTH="$(date -u +%Y.%-m)"
+            LAST="$(git tag -l "$MONTH.*" | sed "s/^$MONTH\.//" | sort -n | tail -1)"
+            VERSION="$MONTH.$(( ${LAST:-0} + 1 ))"
+          fi
+          [[ "$VERSION" =~ ^20[0-9]{2}\.(1[0-2]|[1-9])\.[0-9]+$ ]] || { echo "::error::version invalide : $VERSION (attendu AAAA.M.N)"; exit 1; }
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "build=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "Version $VERSION, build ${{ github.run_number }}"
+
+  ios:
+    needs: version
     runs-on: macos-26
     timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD: ${{ needs.version.outputs.build }}
     steps:
       - uses: actions/checkout@v7
-      - name: Version tirée du tag
-        id: v
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            VERSION="${{ inputs.version }}"
-          else
-            VERSION="${GITHUB_REF_NAME#v}"
-          fi
-          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version invalide : $VERSION"; exit 1; }
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
-          echo "build=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -50,17 +71,62 @@ jobs:
           key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
       - run: brew install xcodegen
       - name: Build IPA
-        run: scripts/build-ipa.sh "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}" build/ipa Recorder
+        run: scripts/build-ipa.sh "$VERSION" "$BUILD" build/dist Recorder Terminus
       - name: Vérification IPA
-        run: scripts/verify-ipa.sh "build/ipa/Recorder-${{ steps.v.outputs.version }}.ipa" Recorder "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}" background
-      - name: Source SideStore
-        run: python3 scripts/make-source.py "${{ steps.v.outputs.version }}" "${{ steps.v.outputs.build }}" "${{ github.repository }}" build/ipa/*.ipa > build/sidestore-source.json
-      - name: Publication de la release
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ steps.v.outputs.tag }}" --target "$GITHUB_SHA" \
-            build/ipa/*.ipa build/sidestore-source.json \
-            --repo "${{ github.repository }}" \
-            --title "Terminus ${{ steps.v.outputs.version }}" \
-            --notes "IPA non signées (build ${{ steps.v.outputs.build }}). Installation : docs/installer-sur-iphone.md. Source SideStore : https://github.com/${{ github.repository }}/releases/latest/download/sidestore-source.json"
+          scripts/verify-ipa.sh "build/dist/Recorder-$VERSION.ipa" Recorder "$VERSION" "$BUILD" background
+          scripts/verify-ipa.sh "build/dist/Terminus-$VERSION.ipa" Terminus "$VERSION" "$BUILD"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ipa
+          path: build/dist/*.ipa
+          if-no-files-found: error
+
+  android:
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+      - name: SDK Android (plateforme 37.1)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null
+      - name: Build APK
+        run: scripts/build-apk.sh "${{ needs.version.outputs.version }}" "${{ needs.version.outputs.build }}" build/dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: build/dist/*.apk
+          if-no-files-found: error
+
+  publish:
+    needs: [version, ios, android]
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      BUILD: ${{ needs.version.outputs.build }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Source SideStore
+        run: python3 scripts/make-source.py "$VERSION" "$BUILD" "${{ github.repository }}" dist/*.ipa > dist/sidestore-source.json
+      - name: Publication de la Release
+        run: |
+          ls -la dist
+          gh release create "$VERSION" dist/*.ipa dist/*.apk dist/sidestore-source.json \
+            --repo "${{ github.repository }}" --target "$GITHUB_SHA" \
+            --title "Terminus $VERSION" \
+            --notes "Terminus et Terminus Recorder $VERSION (build $BUILD).
+
+          - iPhone : \`Terminus-$VERSION.ipa\` et \`Recorder-$VERSION.ipa\`, non signées, à installer avec SideStore (docs/installer-sur-iphone.md). Source SideStore : https://github.com/${{ github.repository }}/releases/latest/download/sidestore-source.json
+          - Android : \`Terminus-$VERSION.apk\` et \`Recorder-$VERSION.apk\`, installables directement (autoriser les sources inconnues)."
