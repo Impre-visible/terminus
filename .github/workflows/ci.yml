@@ -42,7 +42,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v6
-      - run: ./gradlew :shared:jvmTest :tools:inspect:build
+      - run: ./gradlew :shared:jvmTest :tools:inspect:build :tools:gtfs:build
       - name: Inspect sur la fixture
         run: ./gradlew :tools:inspect:run --args="shared/src/jvmTest/resources/sample-export.zip"
 

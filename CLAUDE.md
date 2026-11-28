@@ -16,7 +16,7 @@ Appli iPhone (puis Android) qui détecte seule les trajets habituels en transpor
 ## Commandes
 
 ```bash
-./gradlew :shared:jvmTest :tools:inspect:build        # à lancer avant chaque push
+./gradlew :shared:jvmTest :tools:inspect:build :tools:gtfs:build   # avant chaque push
 ./gradlew :tools:inspect:run --args="chemin/export.zip"
 python3 scripts/make-fixture.py shared/src/jvmTest/resources/sample-export.zip
 python3 apps/ios/scripts/make-icon.py
