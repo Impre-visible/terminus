@@ -14,7 +14,7 @@ import kotlinx.serialization.json.JsonUnquotedLiteral
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.jsonPrimitive
 
-const val SCHEMA_VERSION = 1
+const val SCHEMA_VERSION = 2
 
 @Serializable
 data class DeviceInfo(
@@ -25,7 +25,7 @@ data class DeviceInfo(
 /**
  * Contenu de meta.json. Les propriétés sont déclarées dans l'ordre alphabétique
  * pour reproduire les clés triées du prototype. `end` est absent tant que
- * l'enregistrement n'est pas terminé.
+ * l'enregistrement n'est pas terminé. Un fichier sans `schemaVersion` est en version 1.
  */
 @Serializable
 data class SessionMeta(
@@ -33,10 +33,14 @@ data class SessionMeta(
     @Serializable(with = UnixSecondsSerializer::class) val end: Double? = null,
     val locations: Int,
     val markers: Int,
+    /** Code de [TransportMode] ; absent dans les fichiers en version 1. */
+    val mode: String? = null,
     val note: String,
-    val schemaVersion: Int = SCHEMA_VERSION,
+    val schemaVersion: Int = 1,
     @Serializable(with = UnixSecondsSerializer::class) val start: Double,
 ) {
+    val transportMode: TransportMode? get() = mode?.let { TransportMode.fromCode(it) }
+
     fun toJson(): String = json.encodeToString(serializer(), this) + "\n"
 
     companion object {
@@ -54,8 +58,15 @@ data class SessionMeta(
         fun fromJson(text: String): SessionMeta = json.decodeFromString(serializer(), text)
 
         /** Constructeur pratique pour Swift (les valeurs par défaut Kotlin n'y sont pas exportées). */
-        fun of(device: DeviceInfo, start: Double, end: Double?, locations: Int, markers: Int, note: String): SessionMeta =
-            SessionMeta(device, end, locations, markers, note, SCHEMA_VERSION, start)
+        fun of(
+            device: DeviceInfo,
+            start: Double,
+            end: Double?,
+            locations: Int,
+            markers: Int,
+            mode: TransportMode,
+            note: String,
+        ): SessionMeta = SessionMeta(device, end, locations, markers, mode.code, note, SCHEMA_VERSION, start)
     }
 }
 

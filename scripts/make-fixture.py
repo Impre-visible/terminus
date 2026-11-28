@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère un export synthétique (zip) au format de l'Enregistreur, pour les tests et tools/inspect.
+"""Génère un export synthétique (zip) au format de Terminus Recorder, pour les tests et tools/inspect.
 
 Scénario : 60 s de marche en surface, 4 min de métro sans GPS (2 arrêts), 60 s de remontée.
 Usage : python3 scripts/make-fixture.py shared/src/jvmTest/resources/sample-export.zip
@@ -61,8 +61,8 @@ files["battery.csv"] = csv(["t","level_pct","state","low_power"], bat)
 
 files["meta.json"] = json.dumps({
     "device": {"model": "iPhone", "system": "iOS 26.1"},
-    "end": float(f(START + DUR, 3)), "locations": len(loc), "markers": len(mk),
-    "note": "D vers Gare de Vénissieux", "schemaVersion": 1, "start": float(f(START, 3)),
+    "end": float(f(START + DUR, 3)), "locations": len(loc), "markers": len(mk), "mode": "metro",
+    "note": "D vers Gare de Vénissieux", "schemaVersion": 2, "start": float(f(START, 3)),
 }, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:

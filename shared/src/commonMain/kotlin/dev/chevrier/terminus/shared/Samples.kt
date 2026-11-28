@@ -137,12 +137,15 @@ data class AltitudeSample(
     }
 }
 
-/** Marqueur de vérité terrain posé à la main. */
-enum class MarkerKind(val code: String, val label: String) {
-    MONTE("monte", "Monté"),
-    A_QUAI("a_quai", "À quai"),
-    REPART("repart", "Repart"),
-    DESCENDU("descendu", "Descendu");
+/**
+ * Marqueur de vérité terrain posé à la main. Les codes sont figés (format de fichier) ;
+ * les libellés et les aides s'affichent dans l'appli.
+ */
+enum class MarkerKind(val code: String, val label: String, val hint: String) {
+    MONTE("monte", "Monté", "Les portes se ferment, tu es dedans"),
+    A_QUAI("a_quai", "À l'arrêt", "Le véhicule s'immobilise à une station"),
+    REPART("repart", "Repart", "Le véhicule redémarre"),
+    DESCENDU("descendu", "Descendu", "Tu as posé le pied dehors");
 
     companion object {
         fun fromCode(code: String): MarkerKind =
@@ -213,3 +216,16 @@ data class BatterySample(
 
 /** Découpe une ligne CSV (aucun champ du schéma ne contient de virgule). */
 fun splitCsvLine(line: String): List<String> = line.trimEnd('\r').split(',')
+
+/** Mode de transport choisi au début d'un enregistrement (et plus tard d'un trajet). */
+enum class TransportMode(val code: String, val label: String) {
+    METRO("metro", "Métro"),
+    TRAM("tram", "Tram"),
+    BUS("bus", "Bus"),
+    TRAIN("train", "Train");
+
+    companion object {
+        fun fromCode(code: String): TransportMode =
+            entries.firstOrNull { it.code == code } ?: throw IllegalArgumentException("mode inconnu : '$code'")
+    }
+}
