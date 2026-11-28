@@ -8,7 +8,8 @@ shared/          Kotlin Multiplatform : modèles, schéma CSV, meta.json, nommag
   jvmMain        lecteur d'enregistrements (zip ou dossier), outils sous Arch
   ios*           compilé en XCFramework statique « Shared » (CI macOS uniquement)
 tools/inspect/   CLI JVM de vérification d'un enregistrement
-iosApp/          SwiftUI natif (XcodeGen), capteurs, écriture des fichiers
+apps/ios/         projet XcodeGen des applis iOS (SwiftUI natif)
+  Recorder/      Terminus Recorder : capteurs, repères, écriture des fichiers
 .github/         CI : jvm (Linux) + ios (macOS) ; release sur tag v*
 ```
 
@@ -34,13 +35,13 @@ iosApp/          SwiftUI natif (XcodeGen), capteurs, écriture des fichiers
 
 ## Coûts CI
 
-Dépôt public : minutes macOS gratuites. Le job iOS ne tourne que si `shared/`, `iosApp/`, Gradle ou les scripts changent (`dorny/paths-filter`), les runs obsolètes d'une même branche sont annulés (`concurrency`), et `~/.konan` et le cache Gradle sont conservés entre runs.
+Dépôt public : minutes macOS gratuites. Le job iOS ne tourne que si `shared/`, `apps/ios/`, Gradle ou les scripts changent (`dorny/paths-filter`), les runs obsolètes d'une même branche sont annulés (`concurrency`), et `~/.konan` et le cache Gradle sont conservés entre runs.
 
 ## Feuille de route
 
-1. **Phase 1 (actuelle)** : Enregistreur, schéma de données, outil `inspect`, CI et installation par SideStore.
+1. **Phase 1 (actuelle)** : Recorder, schéma de données, outil `inspect`, CI et installation par SideStore.
 2. **Pipeline GTFS** : téléchargement depuis transport.data.gouv.fr, conversion en SQLite compact par réseau, hébergement en fichiers statiques. Puis Mobility Database et Transitland pour l'Europe et le monde.
-3. **Moteur de détection** (Kotlin commun) : map matching sur les tracés GTFS, détection de la ligne et du sens, comptage des arrêts en souterrain par l'accéléromètre et les horaires, alerte à l'arrêt N-1. Testé en rejouant les enregistrements de l'Enregistreur sur la JVM.
+3. **Moteur de détection** (Kotlin commun) : map matching sur les tracés GTFS, détection de la ligne et du sens, comptage des arrêts en souterrain par l'accéléromètre et les horaires, alerte à l'arrêt N-1. Testé en rejouant les enregistrements de Terminus Recorder sur la JVM.
 4. **Appli finale Terminus** : trajets enregistrés, veille `CLMonitor` (20 zones maximum), notifications Time Sensitive, Live Activity, mode « préviens-moi avant X ».
 5. **Android** : nouvelle cible `androidTarget()` dans `shared` et module `androidApp/` natif (Jetpack Compose).
 6. Compte Apple payant, TestFlight, App Store.

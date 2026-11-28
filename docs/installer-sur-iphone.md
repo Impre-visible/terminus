@@ -1,6 +1,6 @@
-# Installer l'Enregistreur sur iPhone depuis Arch Linux
+# Installer Terminus Recorder sur iPhone depuis Arch Linux
 
-Compte Apple gratuit, sans Mac. On installe d'abord **SideStore** (une seule fois, avec un ordinateur), puis l'Enregistreur depuis SideStore.
+Compte Apple gratuit, sans Mac. On installe d'abord **SideStore** (une seule fois, avec un ordinateur), puis Terminus Recorder depuis SideStore.
 
 Méthode vérifiée le 28/11/2026 sur la doc officielle de SideStore :
 [prérequis](https://docs.sidestore.io/docs/installation/prerequisites),
@@ -67,7 +67,7 @@ iloader dépose aussi le fichier d'appairage dont SideStore a besoin. S'il expir
 4. Ouvre **SideStore** et connecte-toi avec le même Apple ID.
 5. Onglet **My Apps** : touche le compteur **7 DAYS** de SideStore pour le rafraîchir. Accepte si on te propose de révoquer ou créer un certificat.
 
-## 5. Installer l'Enregistreur
+## 5. Installer Terminus Recorder
 
 **Méthode recommandée : la source SideStore** (mises à jour automatiques).
 
@@ -77,16 +77,16 @@ Dans SideStore, onglet **Sources**, bouton **+**, puis colle :
 https://github.com/Impre-visible/terminus/releases/latest/download/sidestore-source.json
 ```
 
-L'Enregistreur apparaît dans la source : touche **Installer** (LocalDevVPN connecté).
+Terminus Recorder apparaît dans la source : touche **Installer** (LocalDevVPN connecté).
 
-**Méthode manuelle** : ouvre la [dernière Release](https://github.com/Impre-visible/terminus/releases/latest) dans Safari, télécharge `Enregistreur-x.y.z.ipa`, puis dans SideStore, **My Apps**, bouton **+**, choisis l'IPA dans Fichiers.
+**Méthode manuelle** : ouvre la [dernière Release](https://github.com/Impre-visible/terminus/releases/latest) dans Safari, télécharge `Recorder-x.y.z.ipa`, puis dans SideStore, **My Apps**, bouton **+**, choisis l'IPA dans Fichiers.
 
 Au premier lancement, autorise la position (« Lorsque l'app est active » suffit) et les mouvements.
 
 ## Limites du compte Apple gratuit
 
 - Les applis expirent au bout de **7 jours**. SideStore les re-signe en arrière-plan ; sinon ouvre SideStore avec LocalDevVPN connecté et rafraîchis.
-- **3 applis** actives maximum, SideStore compris (donc 2 en plus de SideStore).
+- **3 applis** actives maximum, SideStore compris : SideStore, Terminus et Terminus Recorder tiennent pile.
 - **10 App IDs** différents par semaine.
 - Un compte payant (99 $/an) retire la limite des 3 applis et passe l'expiration à 1 an.
 

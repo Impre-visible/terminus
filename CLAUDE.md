@@ -1,11 +1,13 @@
 # Terminus : conventions du projet
 
-Appli iPhone (puis Android) qui détecte seule les trajets habituels en transports et prévient avant l'arrêt. Phase 1 : l'Enregistreur, outil interne de collecte de capteurs.
+Appli iPhone (puis Android) qui détecte seule les trajets habituels en transports et prévient avant l'arrêt. Deux applis : **Terminus** (l'appli finale) et **Terminus Recorder** (outil interne de collecte de capteurs).
 
 ## Règles
 
 - Réponses et docs en français, courtes. Jamais de tiret long (U+2014) dans le code, les commentaires ou les docs.
 - Commits en Conventional Commits, petits et fréquents.
+- Une branche par sujet, nommée selon son contenu (`feat/...`, `fix/...`, `docs/...`, `ci/...`), jamais `claude/...`. Chaque branche part en PR ; c'est Roméo qui relit et merge, jamais l'agent.
+- Le README est en anglais ; les autres docs en français.
 - **La CI est la vérité pour iOS.** Pas de Xcode local : tout changement Swift, `project.yml` ou cible iOS de Kotlin se valide en poussant et en lisant le job `ios`. Ne jamais déclarer un travail fini avec une CI rouge ou jamais lancée.
 - Le schéma de données vit dans `shared/src/commonMain` (source de vérité). Tout changement de colonne ou d'unité incrémente `SCHEMA_VERSION` et met à jour `docs/format-donnees.md`.
 - `commonMain` reste pur : pas d'`expect`/`actual` sans vraie nécessité.
@@ -17,10 +19,10 @@ Appli iPhone (puis Android) qui détecte seule les trajets habituels en transpor
 ./gradlew :shared:jvmTest :tools:inspect:build        # à lancer avant chaque push
 ./gradlew :tools:inspect:run --args="chemin/export.zip"
 python3 scripts/make-fixture.py shared/src/jvmTest/resources/sample-export.zip
-python3 iosApp/scripts/make-icon.py
+python3 apps/ios/scripts/make-icon.py
 ```
 
-Sur macOS (CI) : `scripts/build-ipa.sh <version> <build> <nom.ipa>` puis `scripts/verify-ipa.sh`.
+Sur macOS (CI) : `scripts/build-ipa.sh <version> <build> <dossier> <Scheme>...` puis `scripts/verify-ipa.sh <ipa> <App> <version> <build> [background]`.
 
 ## Pièges connus (iOS)
 
