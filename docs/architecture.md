@@ -1,0 +1,46 @@
+# Architecture
+
+## Vue d'ensemble
+
+```
+shared/          Kotlin Multiplatform : modèles, schéma CSV, meta.json, nommage
+  commonMain     code pur, sans expect/actual
+  jvmMain        lecteur d'enregistrements (zip ou dossier), outils sous Arch
+  ios*           compilé en XCFramework statique « Shared » (CI macOS uniquement)
+tools/inspect/   CLI JVM de vérification d'un enregistrement
+iosApp/          SwiftUI natif (XcodeGen), capteurs, écriture des fichiers
+.github/         CI : jvm (Linux) + ios (macOS) ; release sur tag v*
+```
+
+## Choix et raisons
+
+**Batterie d'abord.** Les capteurs, la localisation et les notifications passent par les API natives d'iOS (Core Location, Core Motion, `CLBackgroundActivitySession`), qui savent mettre en veille le matériel. Aucun moteur JavaScript ou couche d'interprétation : Swift et Kotlin/Native sont compilés en code machine arm64.
+
+**Kotlin Multiplatform pour la logique commune.** Le format des données, puis le moteur de détection (map matching GTFS, comptage des arrêts en souterrain), doivent être écrits une fois et tourner à l'identique sur iOS, sur Android plus tard, et sur la JVM pour les tests et le rejeu d'enregistrements sous Arch. KMP compile en natif pour iOS, sans machine virtuelle embarquée.
+
+**Swift/SwiftUI pour tout ce qui touche iOS.** Interface, permissions, capteurs et modes d'arrière-plan restent natifs : c'est ce qui donne une appli au comportement iOS attendu et la meilleure maîtrise de la consommation.
+
+**Schéma CSV dans Kotlin, source de vérité unique.** L'appli appelle `LocationSample(...).toCsvRow()` et consorts pour chaque ligne ; les en-têtes viennent aussi de Kotlin. Le coût d'un appel Kotlin/Native depuis Swift à 20 Hz est négligeable (quelques allocations de chaînes par ligne). Si une mesure en conditions réelles montre le contraire, on repassera le formatage en Swift avec un test de parité.
+
+**Formatage des nombres.** `Fmt.num` reproduit `String(format: "%.Nf")` du prototype (nombre fixe de décimales, point décimal, `nan`/`inf`). L'arrondi se fait au plus proche sur la représentation décimale la plus courte du `Double` ; dans de rares cas d'égalité exacte au dernier chiffre, il peut différer de printf d'une unité sur la dernière décimale, ce qui est sans effet sur des mesures de capteurs.
+
+**XCFramework statique.** Le framework Kotlin est lié dans le binaire de l'appli (`isStatic = true`) : rien à embarquer ni à signer à part, démarrage plus rapide, et pas de souci de framework dynamique non signé dans une IPA sideloadée.
+
+**La CI est le seul compilateur iOS.** Le développement se fait sous Arch, sans Xcode. Kotlin/Native ne compile pas les cibles iOS sous Linux : `kotlin.native.ignoreDisabledTargets=true` permet à `./gradlew :shared:jvmTest` de passer localement, et le job `ios` (runner `macos-26`, Xcode 26.6 figé) construit l'XCFramework, génère le projet avec XcodeGen, compile une IPA non signée et la vérifie (binaire arm64, `UIBackgroundModes`, versions). Le `.xcodeproj` n'est jamais commité.
+
+**Swift 6.** Le projet compile en mode de langage Swift 6 (concurrence stricte). Points clés : `Recorder` est `@MainActor` ; les handlers Core Motion sont fabriqués dans des fonctions `nonisolated` car ils tournent sur une `OperationQueue` de fond ; `RecordingSession` est `Sendable` (propriétés immuables) et `CSVWriter` est `@unchecked Sendable` (état touché uniquement depuis sa file série).
+
+**Signature.** L'IPA sort non signée ; SideStore la signe sur l'iPhone avec le compte Apple gratuit. La source SideStore est un fichier JSON publié en asset de chaque Release, à l'adresse stable `releases/latest/download/sidestore-source.json` : pas de GitHub Pages à configurer, SideStore suit les redirections.
+
+## Coûts CI
+
+Dépôt public : minutes macOS gratuites. Le job iOS ne tourne que si `shared/`, `iosApp/`, Gradle ou les scripts changent (`dorny/paths-filter`), les runs obsolètes d'une même branche sont annulés (`concurrency`), et `~/.konan` et le cache Gradle sont conservés entre runs.
+
+## Feuille de route
+
+1. **Phase 1 (actuelle)** : Enregistreur, schéma de données, outil `inspect`, CI et installation par SideStore.
+2. **Pipeline GTFS** : téléchargement depuis transport.data.gouv.fr, conversion en SQLite compact par réseau, hébergement en fichiers statiques. Puis Mobility Database et Transitland pour l'Europe et le monde.
+3. **Moteur de détection** (Kotlin commun) : map matching sur les tracés GTFS, détection de la ligne et du sens, comptage des arrêts en souterrain par l'accéléromètre et les horaires, alerte à l'arrêt N-1. Testé en rejouant les enregistrements de l'Enregistreur sur la JVM.
+4. **Appli finale Terminus** : trajets enregistrés, veille `CLMonitor` (20 zones maximum), notifications Time Sensitive, Live Activity, mode « préviens-moi avant X ».
+5. **Android** : nouvelle cible `androidTarget()` dans `shared` et module `androidApp/` natif (Jetpack Compose).
+6. Compte Apple payant, TestFlight, App Store.

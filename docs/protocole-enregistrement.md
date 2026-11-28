@@ -1,0 +1,39 @@
+# Protocole d'enregistrement
+
+But : constituer des trajets réels et annotés (ligne D du métro et tram T4 à Lyon) pour mettre au point le moteur de détection.
+
+## Pendant un trajet
+
+1. **Avant d'entrer dans la station** : tape le trajet (ex. « D vers Gare de Vénissieux »), puis **Démarrer**. Autorise la position et les mouvements la première fois.
+2. Téléphone en poche comme d'habitude. L'écran peut être verrouillé.
+3. Appuie sur les marqueurs **dès que possible** :
+
+| Marqueur | Quand |
+|---|---|
+| **Monté** | les portes se ferment avec toi dedans |
+| **À quai** | la rame est arrêtée en station |
+| **Repart** | la rame redémarre |
+| **Descendu** | tu es sur le quai d'arrivée |
+
+4. **Arrête l'enregistrement** une fois sorti de la station.
+
+Chaque appui fait vibrer le téléphone : pas besoin de regarder l'écran pour savoir qu'il est pris en compte. Un marqueur en retard de quelques secondes reste utile ; un marqueur oublié l'est moins, appuie quand même dès que tu y penses.
+
+## Objectif de collecte
+
+- **10 trajets par ligne et par sens** : D dans les deux sens, T4 dans les deux sens, soit 40 trajets.
+- Mélanger **heures creuses** et **heures de pointe** (rames bondées, arrêts plus longs).
+- Varier la position du téléphone (poche de pantalon, de veste, sac) et le noter dans le champ trajet si elle sort de l'habitude.
+
+## Récupérer les données
+
+- Bouton **Exporter** à côté d'un enregistrement : zip via la feuille de partage (AirDrop, mail, Fichiers...).
+- Ou app **Fichiers > Sur mon iPhone > Enregistreur**.
+
+Vérifier ensuite sous Arch :
+
+```bash
+./gradlew :tools:inspect:run --args="chemin/vers/export.zip"
+```
+
+L'outil affiche la durée, les fréquences réelles, les trous de GPS (passages en souterrain), les marqueurs et la batterie consommée.

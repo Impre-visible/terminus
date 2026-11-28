@@ -1,0 +1,37 @@
+# Terminus : conventions du projet
+
+Appli iPhone (puis Android) qui détecte seule les trajets habituels en transports et prévient avant l'arrêt. Phase 1 : l'Enregistreur, outil interne de collecte de capteurs.
+
+## Règles
+
+- Réponses et docs en français, courtes. Jamais de tiret long (U+2014) dans le code, les commentaires ou les docs.
+- Commits en Conventional Commits, petits et fréquents.
+- **La CI est la vérité pour iOS.** Pas de Xcode local : tout changement Swift, `project.yml` ou cible iOS de Kotlin se valide en poussant et en lisant le job `ios`. Ne jamais déclarer un travail fini avec une CI rouge ou jamais lancée.
+- Le schéma de données vit dans `shared/src/commonMain` (source de vérité). Tout changement de colonne ou d'unité incrémente `SCHEMA_VERSION` et met à jour `docs/format-donnees.md`.
+- `commonMain` reste pur : pas d'`expect`/`actual` sans vraie nécessité.
+- Le `.xcodeproj` est généré par XcodeGen et n'est jamais commité.
+
+## Commandes
+
+```bash
+./gradlew :shared:jvmTest :tools:inspect:build        # à lancer avant chaque push
+./gradlew :tools:inspect:run --args="chemin/export.zip"
+python3 scripts/make-fixture.py shared/src/jvmTest/resources/sample-export.zip
+python3 iosApp/scripts/make-icon.py
+```
+
+Sur macOS (CI) : `scripts/build-ipa.sh <version> <build> <nom.ipa>` puis `scripts/verify-ipa.sh`.
+
+## Pièges connus (iOS)
+
+- Démarrer la localisation avant Core Motion : c'est elle qui garde l'appli en vie en arrière-plan.
+- Handlers Core Motion : fabriqués dans des fonctions `nonisolated`, interface mise à jour via le main actor uniquement.
+- `UIDevice` est isolé sur le main actor : lire ses infos là et les passer en paramètre.
+- `CLLocationUpdate.isStationary` est déprécié sur iOS 18 : utiliser `stationary` avec repli iOS 17.
+- Pas de méthode d'instance nommée `zip` (masque la fonction globale) : `zipFolder`.
+- Dans un `Form`, toujours un `buttonStyle` explicite sur les boutons d'une même ligne.
+- Paramètres Kotlin par défaut non exportés vers Swift : prévoir une fabrique (`SessionMeta.of`).
+
+## Docs
+
+`docs/architecture.md`, `docs/format-donnees.md`, `docs/protocole-enregistrement.md`, `docs/installer-sur-iphone.md`.
