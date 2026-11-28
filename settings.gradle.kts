@@ -19,3 +19,4 @@ dependencyResolutionManagement {
 
 include(":shared")
 include(":tools:inspect")
+include(":tools:gtfs")
