@@ -9,7 +9,7 @@ object SessionNaming {
      * qui n'est ni lettre ni chiffre devient `-`, tronqué à 40 caractères.
      */
     fun slug(note: String): String =
-        Text.foldDiacritics(note).lowercase()
+        TextNormalizer.foldDiacritics(note).lowercase()
             .map { if (it.isLetterOrDigit()) it else '-' }
             .joinToString("")
             .take(SLUG_MAX)

@@ -33,7 +33,7 @@ data class OneShotAlert(
 )
 
 @Serializable
-data class Settings(
+data class UserSettings(
     val networkId: String? = null,
     val defaultAlertStopsBefore: Int = 1,
     val vibrate: Boolean = true,
@@ -48,7 +48,7 @@ data class AppData(
     val version: Int = VERSION,
     val trips: List<Trip> = emptyList(),
     val oneShot: OneShotAlert? = null,
-    val settings: Settings = Settings(),
+    val settings: UserSettings = UserSettings(),
 ) {
     fun upsert(trip: Trip): AppData =
         copy(trips = if (trips.any { it.id == trip.id }) trips.map { if (it.id == trip.id) trip else it } else trips + trip)
@@ -57,7 +57,7 @@ data class AppData(
 
     fun withOneShot(alert: OneShotAlert?): AppData = copy(oneShot = alert)
 
-    fun withSettings(settings: Settings): AppData = copy(settings = settings)
+    fun withSettings(settings: UserSettings): AppData = copy(settings = settings)
 
     fun toJson(): String = json.encodeToString(serializer(), this)
 

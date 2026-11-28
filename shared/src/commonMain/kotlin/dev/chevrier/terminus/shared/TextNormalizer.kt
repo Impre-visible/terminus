@@ -1,7 +1,7 @@
 package dev.chevrier.terminus.shared
 
 /** Outils de texte communs (sans dépendance à la plateforme). */
-object Text {
+object TextNormalizer {
     private const val ACCENTED = "àáâãäåçèéêëìíîïñòóôõöùúûüýÿāăąćĉċčďēĕėęěĝğġģĥĩīĭįĵķĺļľńņňōŏőŕŗřśŝşšţťũūŭůűųŵŷźżž"
     private const val PLAIN = "aaaaaaceeeeiiiinooooouuuuyyaaaccccdeeeeegggghiiiijklllnnnooorrrssssttuuuuuuwyzzz"
 

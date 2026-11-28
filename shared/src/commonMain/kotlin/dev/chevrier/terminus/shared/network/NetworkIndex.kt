@@ -1,6 +1,6 @@
 package dev.chevrier.terminus.shared.network
 
-import dev.chevrier.terminus.shared.Text
+import dev.chevrier.terminus.shared.TextNormalizer
 import dev.chevrier.terminus.shared.TransportMode
 
 /** Une façon d'aller de `from` à `to` : une ligne, une direction et les arrêts parcourus. */
@@ -19,7 +19,7 @@ data class LineOption(
 class NetworkIndex(val network: Network) {
     private val stopsById: Map<String, Stop> = network.stops.associateBy { it.id }
     private val linesById: Map<String, Line> = network.lines.associateBy { it.id }
-    private val searchKeys: List<Pair<Stop, String>> = network.stops.map { it to Text.searchKey(it.name) }
+    private val searchKeys: List<Pair<Stop, String>> = network.stops.map { it to TextNormalizer.searchKey(it.name) }
     private val linesByStop: Map<String, List<Line>> = buildMap<String, MutableList<Line>> {
         for (line in network.lines) {
             for (stopId in line.directions.flatMap { it.stopIds }.toSet()) {
@@ -40,7 +40,7 @@ class NetworkIndex(val network: Network) {
      * Les noms qui commencent par la requête passent en premier.
      */
     fun searchStops(query: String, limit: Int = 30): List<Stop> {
-        val q = Text.searchKey(query)
+        val q = TextNormalizer.searchKey(query)
         if (q.isEmpty()) return emptyList()
         val words = q.split(' ')
         return searchKeys

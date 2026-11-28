@@ -78,6 +78,6 @@ class NetworkTest {
 
     @Test
     fun searchKey() {
-        assertEquals("hotel de ville louis pradel", Text.searchKey("Hôtel de Ville - Louis Pradel"))
+        assertEquals("hotel de ville louis pradel", TextNormalizer.searchKey("Hôtel de Ville - Louis Pradel"))
     }
 }
