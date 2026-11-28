@@ -5,6 +5,8 @@ struct HomeView: View {
     @Environment(AppStore.self) private var store
     @State private var showAdd = false
     @State private var showSettings = false
+    @State private var showDonation = false
+    @Environment(TipJar.self) private var tipJar
 
     var body: some View {
         NavigationStack {
@@ -85,6 +87,16 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showAdd) { TripEditorView(trip: nil) }
             .sheet(isPresented: $showSettings) { SettingsView() }
+            .sheet(isPresented: $showDonation) { DonationView(isPrompt: true) }
+            .task {
+                // Invitation au don : une seule fois, et seulement si l'App Store propose les dons.
+                guard store.shouldOfferDonation else { return }
+                await tipJar.load()
+                guard tipJar.available else { return }
+                try? await Task.sleep(for: .seconds(2))
+                store.markDonationOffered()
+                showDonation = true
+            }
         }
     }
 

@@ -57,6 +57,16 @@ struct SettingsView: View {
                     Text("Aucun compte, aucun serveur : tes trajets ne quittent pas le téléphone.")
                 }
 
+                Section {
+                    NavigationLink {
+                        DonationView()
+                    } label: {
+                        Label("Soutenir Terminus", systemImage: "heart")
+                    }
+                } footer: {
+                    Text("Terminus est gratuit et open source.")
+                }
+
                 Section("À propos") {
                     LabeledContent("Version", value: version)
                     if let source = store.network?.source {
