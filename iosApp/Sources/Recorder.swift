@@ -135,7 +135,7 @@ final class Recorder {
         if #available(iOS 18.0, *) {
             stationary = update.stationary
         } else {
-            stationary = update.isStationary
+            stationary = (update as any LegacyStationary).isStationary
         }
         isStationary = stationary
         guard let loc = update.location else { return }
@@ -301,3 +301,11 @@ final class Recorder {
         return result
     }
 }
+
+/// Accès à `isStationary` (iOS 17) sans avertissement de dépréciation : l'API est
+/// remplacée par `stationary` sur iOS 18, utilisée en priorité ci-dessus.
+private protocol LegacyStationary {
+    var isStationary: Bool { get }
+}
+
+extension CLLocationUpdate: LegacyStationary {}
