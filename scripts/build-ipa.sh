@@ -5,7 +5,7 @@ set -euo pipefail
 
 VERSION="${1:?version}"
 BUILD="${2:?numéro de build}"
-IPA_NAME="${3:?nom de l'IPA}"
+IPA_NAME="${3:?nom du fichier IPA}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
