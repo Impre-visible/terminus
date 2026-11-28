@@ -77,9 +77,9 @@ Dans SideStore, onglet **Sources**, bouton **+**, puis colle :
 https://github.com/Impre-visible/terminus/releases/latest/download/sidestore-source.json
 ```
 
-Terminus Recorder apparaît dans la source : touche **Installer** (LocalDevVPN connecté).
+Terminus et Terminus Recorder apparaissent dans la source : touche **Installer** (LocalDevVPN connecté).
 
-**Méthode manuelle** : ouvre la [dernière Release](https://github.com/Impre-visible/terminus/releases/latest) dans Safari, télécharge `Recorder-x.y.z.ipa`, puis dans SideStore, **My Apps**, bouton **+**, choisis l'IPA dans Fichiers.
+**Méthode manuelle** : ouvre la [dernière Release](https://github.com/Impre-visible/terminus/releases/latest) dans Safari, télécharge `Recorder-AAAA.M.N.ipa` (ou `Terminus-AAAA.M.N.ipa`), puis dans SideStore, **My Apps**, bouton **+**, choisis l'IPA dans Fichiers.
 
 Au premier lancement, autorise la position (« Lorsque l'app est active » suffit) et les mouvements.
 

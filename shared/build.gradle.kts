@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 
 plugins {
@@ -8,7 +9,10 @@ plugins {
 kotlin {
     jvmToolchain(libs.versions.jvm.get().toInt())
 
-    jvm()
+    // Bytecode Java 17 : consommé tel quel par les applis Android.
+    jvm {
+        compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+    }
 
     // Framework statique : lié dans l'appli, jamais embarqué.
     val xcframework = XCFramework("Shared")

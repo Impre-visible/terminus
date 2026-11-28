@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 class SessionTest {
     @Test
     fun transportModes() {
-        assertEquals(listOf("metro", "tram", "bus", "train"), TransportMode.entries.map { it.code })
+        assertEquals(listOf("metro", "tram", "bus", "train", "ferry", "cable"), TransportMode.entries.map { it.code })
         assertEquals(TransportMode.BUS, TransportMode.fromCode("bus"))
     }
 

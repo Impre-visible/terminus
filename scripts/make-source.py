@@ -32,7 +32,7 @@ APPS = {
 
 version, build, repo = sys.argv[1:4]
 ipas = sys.argv[4:]
-tag = f"v{version}"
+tag = version  # tags CalVer sans préfixe : 2026.11.1
 raw = f"https://raw.githubusercontent.com/{repo}/main"
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

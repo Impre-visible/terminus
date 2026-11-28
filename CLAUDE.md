@@ -1,6 +1,6 @@
 # Terminus : conventions du projet
 
-Appli iPhone (puis Android) qui détecte seule les trajets habituels en transports et prévient avant l'arrêt. Deux applis : **Terminus** (l'appli finale) et **Terminus Recorder** (outil interne de collecte de capteurs).
+Appli iPhone et Android, gratuite et open source (dons par achats intégrés, `docs/dons.md`), qui détecte seule les trajets habituels en transports et prévient avant l'arrêt. Deux applis : **Terminus** (l'appli finale) et **Terminus Recorder** (outil interne de collecte de capteurs).
 
 ## Règles
 
@@ -16,13 +16,19 @@ Appli iPhone (puis Android) qui détecte seule les trajets habituels en transpor
 ## Commandes
 
 ```bash
-./gradlew :shared:jvmTest :tools:inspect:build        # à lancer avant chaque push
+./gradlew :shared:jvmTest :tools:inspect:build :tools:gtfs:build   # avant chaque push
 ./gradlew :tools:inspect:run --args="chemin/export.zip"
 python3 scripts/make-fixture.py shared/src/jvmTest/resources/sample-export.zip
 python3 apps/ios/scripts/make-icon.py
 ```
 
+Android (SDK requis, `ANDROID_HOME` ou `sdk.dir` dans `local.properties`, plateforme `android-37.1`) : `scripts/build-apk.sh <version> <build> <dossier>`. Sans SDK, les modules Android sont simplement ignorés.
+
 Sur macOS (CI) : `scripts/build-ipa.sh <version> <build> <dossier> <Scheme>...` puis `scripts/verify-ipa.sh <ipa> <App> <version> <build> [background]`.
+
+## Versions et releases
+
+Version commune en CalVer `AAAA.M.N` (ex. `2026.11.1`) pour les deux applis et les deux plateformes. Workflow « Release » lancé à la main (version suivante calculée toute seule) ou par un tag `2026.11.N` : une Release GitHub contient `Terminus` et `Recorder` en `.ipa` et `.apk`, plus `sidestore-source.json`.
 
 ## Pièges connus (iOS)
 
