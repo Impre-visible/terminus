@@ -7,6 +7,7 @@ import dev.chevrier.terminus.shared.network.NetworkIndex
 import dev.chevrier.terminus.shared.network.Source
 import dev.chevrier.terminus.shared.network.Stop
 import dev.chevrier.terminus.shared.trips.AppData
+import dev.chevrier.terminus.shared.trips.DonationPolicy
 import dev.chevrier.terminus.shared.trips.OneShotAlert
 import dev.chevrier.terminus.shared.trips.Trip
 import kotlin.test.Test
@@ -74,6 +75,22 @@ class NetworkTest {
     fun corruptedFileGivesEmptyData() {
         assertEquals(AppData(), AppData.fromJsonOrEmpty("{pas du json"))
         assertEquals(AppData(), AppData.fromJsonOrEmpty(null))
+    }
+
+    @Test
+    fun donationIsOfferedOnceAfterRealUse() {
+        val trip = Trip("t", "x", "n", "1", "2", createdAt = 0.0)
+        var data = AppData()
+        repeat(10) { data = data.recordOpen() }
+        assertEquals(false, DonationPolicy.shouldOffer(data))
+        data = AppData().upsert(trip)
+        repeat(4) { data = data.recordOpen() }
+        assertEquals(false, DonationPolicy.shouldOffer(data))
+        data = data.recordOpen()
+        assertEquals(true, DonationPolicy.shouldOffer(data))
+        data = data.markDonationOffered()
+        assertEquals(false, DonationPolicy.shouldOffer(data.recordOpen()))
+        assertEquals(data, AppData.fromJsonOrEmpty(data.toJson()))
     }
 
     @Test
