@@ -52,6 +52,10 @@ data class SessionMeta(
         }
 
         fun fromJson(text: String): SessionMeta = json.decodeFromString(serializer(), text)
+
+        /** Constructeur pratique pour Swift (les valeurs par défaut Kotlin n'y sont pas exportées). */
+        fun of(device: DeviceInfo, start: Double, end: Double?, locations: Int, markers: Int, note: String): SessionMeta =
+            SessionMeta(device, end, locations, markers, note, SCHEMA_VERSION, start)
     }
 }
 
