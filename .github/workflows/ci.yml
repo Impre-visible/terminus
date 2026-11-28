@@ -26,6 +26,7 @@ jobs:
           filters: |
             ios:
               - 'shared/**'
+              - 'data/networks/**'
               - 'apps/ios/**'
               - 'scripts/*.sh'
               - 'gradle/**'
@@ -68,9 +69,11 @@ jobs:
       - run: xcodebuild -version
       - run: brew install xcodegen
       - name: Build IPA
-        run: scripts/build-ipa.sh 0.0.0 "${{ github.run_number }}" build/ipa Recorder
+        run: scripts/build-ipa.sh 0.0.0 "${{ github.run_number }}" build/ipa Recorder Terminus
       - name: Vérification IPA
-        run: scripts/verify-ipa.sh build/ipa/Recorder-0.0.0.ipa Recorder 0.0.0 "${{ github.run_number }}" background
+        run: |
+          scripts/verify-ipa.sh build/ipa/Recorder-0.0.0.ipa Recorder 0.0.0 "${{ github.run_number }}" background
+          scripts/verify-ipa.sh build/ipa/Terminus-0.0.0.ipa Terminus 0.0.0 "${{ github.run_number }}"
       - uses: actions/upload-artifact@v7
         with:
           name: ios-ci-${{ github.run_number }}
