@@ -55,6 +55,7 @@ dependencies {
     implementation(libs.compose.material.icons.core)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.billing.ktx)
 }
 
 // Réseau embarqué (même fichier que sur iOS) servi comme asset.

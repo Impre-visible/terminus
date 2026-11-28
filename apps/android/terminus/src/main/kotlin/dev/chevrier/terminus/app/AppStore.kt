@@ -10,6 +10,7 @@ import dev.chevrier.terminus.shared.network.Network
 import dev.chevrier.terminus.shared.network.NetworkIndex
 import dev.chevrier.terminus.shared.network.Stop
 import dev.chevrier.terminus.shared.trips.AppData
+import dev.chevrier.terminus.shared.trips.DonationPolicy
 import dev.chevrier.terminus.shared.trips.OneShotAlert
 import dev.chevrier.terminus.shared.trips.Trip
 import java.io.File
@@ -31,7 +32,16 @@ class AppStore(context: Context) {
 
     val index: NetworkIndex? = network?.let { NetworkIndex(it) }
 
+    init {
+        save(data.recordOpen())
+    }
+
     val trips: List<Trip> get() = data.trips
+
+    /** Vrai une seule fois, quand l'appli a déjà servi (règle partagée avec iOS). */
+    val shouldOfferDonation: Boolean get() = DonationPolicy.shouldOffer(data)
+
+    fun markDonationOffered() = save(data.markDonationOffered())
     val networkId: String get() = network?.id ?: ""
 
     private fun save(new: AppData) {
