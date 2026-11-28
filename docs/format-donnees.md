@@ -1,4 +1,4 @@
-# Format des données (schemaVersion 1)
+# Format des données (schemaVersion 2)
 
 Un dossier par enregistrement dans Documents, nommé `yyyy-MM-dd_HH-mm-ss_<slug>` (heure locale du téléphone). Le slug vient du champ trajet : accents retirés, minuscules, tout caractère autre que lettre ou chiffre remplacé par `-`, 40 caractères maximum. L'export zip contient ce dossier à sa racine.
 
@@ -51,7 +51,7 @@ La source de vérité est le module Kotlin `shared` (`Samples.kt`, `SessionMeta.
 
 ## markers.csv
 
-`t, kind, lat, lon, h_acc`. `kind` vaut `monte`, `a_quai`, `repart` ou `descendu`. `lat`, `lon` (7 décimales) et `h_acc` (1 décimale) sont ceux du dernier point GPS reçu, ou vides si aucun point n'a encore été reçu.
+`t, kind, lat, lon, h_acc`. `kind` vaut `monte`, `a_quai`, `repart` ou `descendu` (libellés dans l'appli : Monté, À l'arrêt, Repart, Descendu ; `a_quai` garde son code historique et vaut aussi pour un arrêt de bus). `lat`, `lon` (7 décimales) et `h_acc` (1 décimale) sont ceux du dernier point GPS reçu, ou vides si aucun point n'a encore été reçu.
 
 ## battery.csv (toutes les 60 s au plus, et au démarrage et à l'arrêt)
 
@@ -68,13 +68,19 @@ La source de vérité est le module Kotlin `shared` (`Samples.kt`, `SessionMeta.
   "end": 1795850460.000,
   "locations": 120,
   "markers": 5,
+  "mode": "metro",
   "note": "D vers Gare de Vénissieux",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "start": 1795850100.000
 }
 ```
 
-Clés triées, indentation de 2 espaces. `end` est absent tant que l'enregistrement n'est pas arrêté proprement (appli tuée en cours de route). `start` et `end` sont en secondes Unix à 3 décimales. `schemaVersion` est le seul ajout par rapport au prototype ; un meta.json sans cette clé est lu comme version 1.
+Clés triées, indentation de 2 espaces. `end` est absent tant que l'enregistrement n'est pas arrêté proprement (appli tuée en cours de route). `start` et `end` sont en secondes Unix à 3 décimales. `mode` est le mode de transport choisi au démarrage : `metro`, `tram`, `bus` ou `train`.
+
+## Historique
+
+- **2** : ajout de `mode` dans meta.json. Les CSV sont inchangés.
+- **1** : format du prototype plus `schemaVersion`. Un meta.json sans `schemaVersion` est lu comme version 1, sans `mode`.
 
 ## Évolution du schéma
 

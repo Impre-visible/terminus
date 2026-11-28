@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct EnregistreurApp: App {
+struct RecorderApp: App {
     @State private var recorder = Recorder()
 
     var body: some Scene {

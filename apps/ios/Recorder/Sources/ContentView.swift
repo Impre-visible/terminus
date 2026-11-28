@@ -5,6 +5,19 @@ import UIKit
 struct ContentView: View {
     @Environment(Recorder.self) private var recorder
     @State private var shareItem: ShareItem?
+    @State private var showGuide = false
+    @AppStorage("guideSeen") private var guideSeen = false
+
+    private let modes: [TransportMode] = [.metro, .tram, .bus, .train]
+
+    private var placeholder: String {
+        switch recorder.mode {
+        case .tram: "Ex : T4 vers Hôpital Feyzin Vienne"
+        case .bus: "Ex : C3 vers Gare Saint-Paul"
+        case .train: "Ex : TER vers Saint-Étienne"
+        default: "Ex : D vers Gare de Vénissieux"
+        }
+    }
 
     var body: some View {
         @Bindable var recorder = recorder
@@ -12,7 +25,14 @@ struct ContentView: View {
         NavigationStack {
             Form {
                 Section("Trajet") {
-                    TextField("Ex : D vers Gare de Vénissieux", text: $recorder.note)
+                    Picker("Mode", selection: $recorder.mode) {
+                        ForEach(modes, id: \.self) { mode in
+                            Text(mode.label).tag(mode)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .disabled(recorder.isRecording)
+                    TextField(placeholder, text: $recorder.note)
                         .disabled(recorder.isRecording)
                     Button {
                         if recorder.isRecording { recorder.stop() } else { recorder.start() }
@@ -26,7 +46,7 @@ struct ContentView: View {
                 }
 
                 if recorder.isRecording {
-                    Section("Marqueurs (vérité terrain)") {
+                    Section {
                         // buttonStyle explicite : sinon tous les boutons d'une ligne de Form se déclenchent ensemble.
                         Grid(horizontalSpacing: 12, verticalSpacing: 12) {
                             GridRow {
@@ -39,6 +59,10 @@ struct ContentView: View {
                             }
                         }
                         .padding(.vertical, 4)
+                    } header: {
+                        Text("Repères")
+                    } footer: {
+                        Text("Touche le repère au moment où ça se passe. Le détail est dans le guide (?).")
                     }
 
                     Section("En direct") {
@@ -77,12 +101,28 @@ struct ContentView: View {
                     Section { Text(error).foregroundStyle(.red) }
                 }
             }
-            .navigationTitle("Enregistreur")
+            .navigationTitle("Recorder")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showGuide = true
+                    } label: {
+                        Image(systemName: "questionmark.circle")
+                    }
+                    .accessibilityLabel("Guide")
+                }
+            }
+            .sheet(isPresented: $showGuide, onDismiss: { guideSeen = true }) {
+                GuideView()
+            }
             .sheet(item: $shareItem) { item in
                 ActivityView(items: [item.url])
             }
             .sensoryFeedback(.impact(weight: .heavy), trigger: recorder.markerCount)
-            .onAppear { recorder.refreshSessions() }
+            .onAppear {
+                recorder.refreshSessions()
+                if !guideSeen { showGuide = true }
+            }
         }
     }
 
@@ -90,9 +130,15 @@ struct ContentView: View {
         Button {
             recorder.mark(kind)
         } label: {
-            Text(kind.label)
-                .font(.title3.bold())
-                .frame(maxWidth: .infinity, minHeight: 56)
+            VStack(spacing: 2) {
+                Text(kind.label)
+                    .font(.title3.bold())
+                Text(kind.hint)
+                    .font(.caption)
+                    .multilineTextAlignment(.center)
+                    .opacity(0.9)
+            }
+            .frame(maxWidth: .infinity, minHeight: 72)
         }
         .buttonStyle(.borderedProminent)
     }

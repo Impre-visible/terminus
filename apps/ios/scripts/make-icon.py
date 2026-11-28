@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Génère l'icône 1024x1024 de l'Enregistreur (PNG, sans dépendance) et son Contents.json.
+"""Génère l'icône 1024x1024 de Recorder (PNG, sans dépendance) et son Contents.json.
 
 Fond bleu nuit, pastille rouge d'enregistrement au centre, anneau blanc.
-Usage : python3 iosApp/scripts/make-icon.py
+Usage : python3 apps/ios/scripts/make-icon.py
 """
 import json, os, struct, zlib
 
 SIZE = 1024
 here = os.path.dirname(os.path.abspath(__file__))
-out = os.path.join(here, "..", "Resources", "Assets.xcassets", "AppIcon.appiconset")
+out = os.path.join(here, "..", "Recorder", "Resources", "Assets.xcassets", "AppIcon.appiconset")
 os.makedirs(out, exist_ok=True)
 
 def pixel(x, y):

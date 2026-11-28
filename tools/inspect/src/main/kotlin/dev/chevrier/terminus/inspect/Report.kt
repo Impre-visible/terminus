@@ -8,6 +8,7 @@ data class Gap(val startRel: Double, val duration: Double)
 data class Analysis(
     val name: String,
     val note: String?,
+    val mode: String?,
     val start: Double?,
     val durationS: Double?,
     val counts: Map<String, Int>,
@@ -48,6 +49,7 @@ object Report {
         return Analysis(
             name = r.name,
             note = r.meta?.note,
+            mode = r.meta?.transportMode?.label,
             start = start,
             durationS = duration,
             counts = linkedMapOf(
@@ -70,6 +72,7 @@ object Report {
         fun f(v: Double, d: Int = 1) = String.format(Locale.ROOT, "%.${d}f", v)
         appendLine("Enregistrement : ${a.name}")
         a.note?.let { appendLine("Trajet         : $it") }
+        a.mode?.let { appendLine("Mode           : $it") }
         appendLine("Durée          : ${a.durationS?.let { clock(it) } ?: "inconnue"}")
         appendLine()
         appendLine("Échantillons")

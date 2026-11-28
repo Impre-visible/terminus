@@ -9,6 +9,7 @@ import UIKit
 @Observable
 final class Recorder {
     var note = ""
+    var mode: TransportMode = .metro
     var errorMessage: String?
     private(set) var isRecording = false
     private(set) var startDate = Date()
@@ -57,6 +58,7 @@ final class Recorder {
         do {
             newSession = try RecordingSession(
                 note: note,
+                modeCode: mode.code,
                 deviceModel: device.model,
                 deviceSystem: "\(device.systemName) \(device.systemVersion)"
             )

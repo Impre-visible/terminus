@@ -16,8 +16,8 @@ local.properties
 .fleet/
 
 # Xcode (le projet est généré par XcodeGen)
-iosApp/*.xcodeproj/
-iosApp/Info.plist
+apps/ios/*.xcodeproj/
+apps/ios/*/Info.plist
 *.xcworkspace/
 xcuserdata/
 DerivedData/

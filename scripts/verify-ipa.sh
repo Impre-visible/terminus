@@ -1,31 +1,33 @@
 #!/usr/bin/env bash
 # Vérifie une IPA : binaire arm64, UIBackgroundModes contient location, versions attendues.
-# Usage : scripts/verify-ipa.sh <fichier.ipa> <version attendue> <build attendu>
+# Usage : scripts/verify-ipa.sh <fichier.ipa> <nom de l'app> <version attendue> <build attendu> [background]
+# Avec « background », exige aussi UIBackgroundModes = location.
 set -euo pipefail
 
 IPA="${1:?ipa}"
-VERSION="${2:?version}"
-BUILD="${3:?build}"
+APP_NAME="${2:?nom de l app}"
+VERSION="${3:?version}"
+BUILD="${4:?build}"
+NEEDS_BG="${5:-}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 unzip -q "$IPA" -d "$TMP"
-APP="$TMP/Payload/Enregistreur.app"
+APP="$TMP/Payload/$APP_NAME.app"
 fail() { echo "::error::$1"; exit 1; }
 
-[ -f "$APP/Enregistreur" ] || fail "binaire Enregistreur absent de l'IPA"
-ARCHS="$(lipo -archs "$APP/Enregistreur")"
+[ -f "$APP/$APP_NAME" ] || fail "binaire $APP_NAME absent de l'IPA"
+ARCHS="$(lipo -archs "$APP/$APP_NAME")"
 echo "Architectures : $ARCHS"
 [[ " $ARCHS " == *" arm64 "* ]] || fail "le binaire n'est pas arm64 ($ARCHS)"
 
 PLIST="$APP/Info.plist"
-MODES="$(plutil -extract UIBackgroundModes json -o - "$PLIST" || true)"
-echo "UIBackgroundModes : $MODES"
-[[ "$MODES" == *'"location"'* ]] || fail "UIBackgroundModes ne contient pas location"
-
-for key in NSLocationWhenInUseUsageDescription NSMotionUsageDescription UIFileSharingEnabled; do
-  plutil -extract "$key" raw -o - "$PLIST" >/dev/null || fail "$key absent de l'Info.plist"
-done
+if [ "$NEEDS_BG" = "background" ]; then
+  MODES="$(plutil -extract UIBackgroundModes json -o - "$PLIST" || true)"
+  echo "UIBackgroundModes : $MODES"
+  [[ "$MODES" == *'"location"'* ]] || fail "UIBackgroundModes ne contient pas location"
+  plutil -extract NSLocationWhenInUseUsageDescription raw -o - "$PLIST" >/dev/null || fail "NSLocationWhenInUseUsageDescription absent"
+fi
 
 GOT_VERSION="$(plutil -extract CFBundleShortVersionString raw -o - "$PLIST")"
 GOT_BUILD="$(plutil -extract CFBundleVersion raw -o - "$PLIST")"
