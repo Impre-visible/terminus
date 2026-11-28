@@ -9,7 +9,7 @@ object SessionNaming {
      * qui n'est ni lettre ni chiffre devient `-`, tronqué à 40 caractères.
      */
     fun slug(note: String): String =
-        foldDiacritics(note).lowercase()
+        Text.foldDiacritics(note).lowercase()
             .map { if (it.isLetterOrDigit()) it else '-' }
             .joinToString("")
             .take(SLUG_MAX)
@@ -18,16 +18,5 @@ object SessionNaming {
     fun folderName(timestamp: String, note: String): String {
         val s = slug(note)
         return if (s.isEmpty()) timestamp else "${timestamp}_$s"
-    }
-
-    private const val ACCENTED = "àáâãäåçèéêëìíîïñòóôõöùúûüýÿāăąćĉċčďēĕėęěĝğġģĥĩīĭįĵķĺļľńņňōŏőŕŗřśŝşšţťũūŭůűųŵŷźżž"
-    private const val PLAIN = "aaaaaaceeeeiiiinooooouuuuyyaaaccccdeeeeegggghiiiijklllnnnooorrrssssttuuuuuuwyzzz"
-
-    private fun foldDiacritics(s: String): String = buildString(s.length) {
-        for (c in s) {
-            val lower = c.lowercaseChar()
-            val i = ACCENTED.indexOf(lower)
-            append(if (i >= 0) PLAIN[i] else c)
-        }
     }
 }

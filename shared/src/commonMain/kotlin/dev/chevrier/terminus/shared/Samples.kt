@@ -222,7 +222,9 @@ enum class TransportMode(val code: String, val label: String) {
     METRO("metro", "Métro"),
     TRAM("tram", "Tram"),
     BUS("bus", "Bus"),
-    TRAIN("train", "Train");
+    TRAIN("train", "Train"),
+    FERRY("ferry", "Bateau"),
+    CABLE("cable", "Funiculaire ou câble");
 
     companion object {
         fun fromCode(code: String): TransportMode =
