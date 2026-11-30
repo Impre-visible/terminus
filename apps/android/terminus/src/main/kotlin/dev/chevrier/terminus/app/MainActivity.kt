@@ -6,7 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 
 class MainActivity : ComponentActivity() {
-    private val store by lazy { AppStore(applicationContext) }
+    private val store by lazy { AppStore.get(this) }
     private val tipJar by lazy { TipJar(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
