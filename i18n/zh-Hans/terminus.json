@@ -128,5 +128,6 @@
   "terminus.notification.transfer_title": "下一站换乘",
   "terminus.notification.transfer_body": "在{stop}下车，换乘{line}线。",
   "terminus.notification.channel_name": "到站提醒",
-  "terminus.notification.channel_description": "在你到站前提醒你"
+  "terminus.notification.channel_description": "在你到站前提醒你",
+  "terminus.settings.language": "语言"
 }

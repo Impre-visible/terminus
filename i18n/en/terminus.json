@@ -136,5 +136,6 @@
   "terminus.notification.transfer_title": "Transfer at the next stop",
   "terminus.notification.transfer_body": "Get off at {stop} for line {line}.",
   "terminus.notification.channel_name": "Stop alerts",
-  "terminus.notification.channel_description": "Alerts you just before your stop"
+  "terminus.notification.channel_description": "Alerts you just before your stop",
+  "terminus.settings.language": "Language"
 }

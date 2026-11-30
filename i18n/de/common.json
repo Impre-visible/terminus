@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Abbrechen",
+  "common.delete": "Löschen",
+  "common.later": "Später",
+  "common.edit": "Bearbeiten",
+  "common.export": "Exportieren",
+  "common.stops": { "one": "{count} Haltestelle", "other": "{count} Haltestellen" },
+  "common.mode.metro": "U-Bahn",
+  "common.mode.tram": "Straßenbahn",
+  "common.mode.bus": "Bus",
+  "common.mode.train": "Zug",
+  "common.mode.ferry": "Fähre",
+  "common.mode.cable": "Standseilbahn oder Seilbahn",
+  "common.marker.monte": "Eingestiegen",
+  "common.marker.a_quai": "Angehalten",
+  "common.marker.repart": "Fährt ab",
+  "common.marker.descendu": "Ausgestiegen",
+  "common.marker_hint.monte": "Die Türen schließen, du bist an Bord",
+  "common.marker_hint.a_quai": "Das Fahrzeug hält an einer Station",
+  "common.marker_hint.repart": "Das Fahrzeug fährt wieder an",
+  "common.marker_hint.descendu": "Du bist ausgestiegen"
+}

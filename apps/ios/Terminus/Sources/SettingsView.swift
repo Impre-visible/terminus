@@ -49,6 +49,16 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    // iOS shows a Language row in the app's page of the Settings app.
+                    Button {
+                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                    } label: {
+                        LabeledContent(L10n.settingsLanguage, value: Locale.current.localizedString(forLanguageCode: Locale.current.language.languageCode?.identifier ?? "en") ?? "")
+                    }
+                    .foregroundStyle(.primary)
+                }
+
+                Section {
                     LabeledContent(L10n.settingsStorage, value: L10n.settingsStorageIphone)
                     Button(L10n.settingsEraseAll, role: .destructive) { confirmErase = true }
                 } header: {

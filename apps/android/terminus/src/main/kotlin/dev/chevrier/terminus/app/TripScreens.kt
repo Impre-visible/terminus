@@ -478,6 +478,19 @@ fun SettingsScreen(store: AppStore, tipJar: TipJar, onBack: () -> Unit) {
                     headlineContent = { Text(stringResource(R.string.terminus_settings_notifications)) },
                     supportingContent = { Text(stringResource(if (Notifier.canNotify(context)) R.string.terminus_settings_notifications_allowed else R.string.terminus_settings_notifications_denied)) },
                 )
+                ListItem(
+                    modifier = Modifier.clickable {
+                        // Per-app language picker on Android 13+, app details before that.
+                        val intent = if (android.os.Build.VERSION.SDK_INT >= 33) {
+                            android.content.Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS)
+                        } else {
+                            android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                        }.setData(android.net.Uri.fromParts("package", context.packageName, null))
+                        runCatching { context.startActivity(intent) }
+                    },
+                    headlineContent = { Text(stringResource(R.string.terminus_settings_language)) },
+                    supportingContent = { Text(java.util.Locale.getDefault().displayLanguage.replaceFirstChar { it.titlecase() }) },
+                )
             }
             item {
                 SectionTitle(stringResource(R.string.terminus_settings_data))

@@ -149,6 +149,7 @@ enum L10n {
     static var settingsEraseAll: String { NSLocalizedString("terminus.settings.erase_all", comment: "") }
     static var settingsEraseConfirm: String { NSLocalizedString("terminus.settings.erase_confirm", comment: "") }
     static var settingsFreeFooter: String { NSLocalizedString("terminus.settings.free_footer", comment: "") }
+    static var settingsLanguage: String { NSLocalizedString("terminus.settings.language", comment: "") }
     static var settingsLines: String { NSLocalizedString("terminus.settings.lines", comment: "") }
     static func settingsLinesCount(count: Int) -> String {
         String.localizedStringWithFormat(NSLocalizedString("terminus.settings.lines_count", comment: ""), count)

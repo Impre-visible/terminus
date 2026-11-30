@@ -1,0 +1,26 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Annulla",
+  "common.delete": "Elimina",
+  "common.later": "Più tardi",
+  "common.edit": "Modifica",
+  "common.export": "Esporta",
+  "common.stops": {
+    "one": "{count} fermata",
+    "other": "{count} fermate"
+  },
+  "common.mode.metro": "Metro",
+  "common.mode.tram": "Tram",
+  "common.mode.bus": "Autobus",
+  "common.mode.train": "Treno",
+  "common.mode.ferry": "Traghetto",
+  "common.mode.cable": "Funicolare o funivia",
+  "common.marker.monte": "Salito",
+  "common.marker.a_quai": "Fermo",
+  "common.marker.repart": "Riparte",
+  "common.marker.descendu": "Sceso",
+  "common.marker_hint.monte": "Le porte si chiudono, sei a bordo",
+  "common.marker_hint.a_quai": "Il veicolo si ferma in una stazione",
+  "common.marker_hint.repart": "Il veicolo riparte",
+  "common.marker_hint.descendu": "Sei sceso"
+}

@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Скасувати",
+  "common.delete": "Видалити",
+  "common.later": "Пізніше",
+  "common.edit": "Редагувати",
+  "common.export": "Експортувати",
+  "common.stops": { "one": "{count} зупинка", "few": "{count} зупинки", "many": "{count} зупинок", "other": "{count} зупинки" },
+  "common.mode.metro": "Метро",
+  "common.mode.tram": "Трамвай",
+  "common.mode.bus": "Автобус",
+  "common.mode.train": "Поїзд",
+  "common.mode.ferry": "Пором",
+  "common.mode.cable": "Фунікулер або канатна дорога",
+  "common.marker.monte": "Сів",
+  "common.marker.a_quai": "Зупинка",
+  "common.marker.repart": "Відправлення",
+  "common.marker.descendu": "Вийшов",
+  "common.marker_hint.monte": "Двері зачиняються, ти всередині",
+  "common.marker_hint.a_quai": "Транспорт зупиняється на станції",
+  "common.marker_hint.repart": "Транспорт знову рушає",
+  "common.marker_hint.descendu": "Ти вийшов з транспорту"
+}

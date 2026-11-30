@@ -128,5 +128,6 @@
   "terminus.notification.transfer_title": "次の駅で乗り換え",
   "terminus.notification.transfer_body": "{stop}で降りて{line}線へ。",
   "terminus.notification.channel_name": "駅アラート",
-  "terminus.notification.channel_description": "降りる駅の直前にお知らせします"
+  "terminus.notification.channel_description": "降りる駅の直前にお知らせします",
+  "terminus.settings.language": "言語"
 }

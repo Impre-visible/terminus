@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Annuller",
+  "common.delete": "Slet",
+  "common.later": "Senere",
+  "common.edit": "Rediger",
+  "common.export": "Eksporter",
+  "common.stops": { "one": "{count} stoppested", "other": "{count} stoppesteder" },
+  "common.mode.metro": "Metro",
+  "common.mode.tram": "Sporvogn",
+  "common.mode.bus": "Bus",
+  "common.mode.train": "Tog",
+  "common.mode.ferry": "Færge",
+  "common.mode.cable": "Kabelbane eller svævebane",
+  "common.marker.monte": "Steget på",
+  "common.marker.a_quai": "Holder",
+  "common.marker.repart": "Kører",
+  "common.marker.descendu": "Steget af",
+  "common.marker_hint.monte": "Dørene lukker, du er om bord",
+  "common.marker_hint.a_quai": "Køretøjet standser ved en station",
+  "common.marker_hint.repart": "Køretøjet begynder at køre igen",
+  "common.marker_hint.descendu": "Du er steget af"
+}

@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Anuluj",
+  "common.delete": "Usuń",
+  "common.later": "Później",
+  "common.edit": "Edytuj",
+  "common.export": "Eksportuj",
+  "common.stops": { "one": "{count} przystanek", "few": "{count} przystanki", "many": "{count} przystanków", "other": "{count} przystanku" },
+  "common.mode.metro": "Metro",
+  "common.mode.tram": "Tramwaj",
+  "common.mode.bus": "Autobus",
+  "common.mode.train": "Pociąg",
+  "common.mode.ferry": "Prom",
+  "common.mode.cable": "Kolejka linowa lub szynowo-linowa",
+  "common.marker.monte": "Wsiadłem",
+  "common.marker.a_quai": "Postój",
+  "common.marker.repart": "Odjazd",
+  "common.marker.descendu": "Wysiadłem",
+  "common.marker_hint.monte": "Drzwi się zamykają, jesteś w środku",
+  "common.marker_hint.a_quai": "Pojazd zatrzymuje się na przystanku",
+  "common.marker_hint.repart": "Pojazd znowu rusza",
+  "common.marker_hint.descendu": "Wysiadłeś z pojazdu"
+}

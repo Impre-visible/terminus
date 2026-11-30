@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Zrušit",
+  "common.delete": "Smazat",
+  "common.later": "Později",
+  "common.edit": "Upravit",
+  "common.export": "Exportovat",
+  "common.stops": { "one": "{count} zastávka", "few": "{count} zastávky", "many": "{count} zastávky", "other": "{count} zastávek" },
+  "common.mode.metro": "Metro",
+  "common.mode.tram": "Tramvaj",
+  "common.mode.bus": "Autobus",
+  "common.mode.train": "Vlak",
+  "common.mode.ferry": "Přívoz",
+  "common.mode.cable": "Lanovka",
+  "common.marker.monte": "Nastoupil jsem",
+  "common.marker.a_quai": "Zastávka",
+  "common.marker.repart": "Odjezd",
+  "common.marker.descendu": "Vystoupil jsem",
+  "common.marker_hint.monte": "Dveře se zavírají, jsi uvnitř",
+  "common.marker_hint.a_quai": "Vozidlo zastavuje ve stanici",
+  "common.marker_hint.repart": "Vozidlo se opět rozjíždí",
+  "common.marker_hint.descendu": "Vystoupil(a) jsi"
+}

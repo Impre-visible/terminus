@@ -1,0 +1,23 @@
+{
+  "common.ok": "Tamam",
+  "common.cancel": "Vazgeç",
+  "common.delete": "Sil",
+  "common.later": "Daha Sonra",
+  "common.edit": "Düzenle",
+  "common.export": "Dışa Aktar",
+  "common.stops": { "one": "{count} durak", "other": "{count} durak" },
+  "common.mode.metro": "Metro",
+  "common.mode.tram": "Tramvay",
+  "common.mode.bus": "Otobüs",
+  "common.mode.train": "Tren",
+  "common.mode.ferry": "Vapur",
+  "common.mode.cable": "Füniküler veya teleferik",
+  "common.marker.monte": "Bindim",
+  "common.marker.a_quai": "Durdu",
+  "common.marker.repart": "Kalkıyor",
+  "common.marker.descendu": "İndim",
+  "common.marker_hint.monte": "Kapılar kapanıyor, araçtasın",
+  "common.marker_hint.a_quai": "Araç bir istasyonda duruyor",
+  "common.marker_hint.repart": "Araç yeniden hareket ediyor",
+  "common.marker_hint.descendu": "Araçtan indin"
+}

@@ -128,5 +128,6 @@
   "terminus.notification.transfer_title": "다음 정류장에서 환승",
   "terminus.notification.transfer_body": "{stop}에서 내려 {line} 노선으로 갈아타세요.",
   "terminus.notification.channel_name": "정류장 알림",
-  "terminus.notification.channel_description": "내릴 정류장 직전에 알려 드려요"
+  "terminus.notification.channel_description": "내릴 정류장 직전에 알려 드려요",
+  "terminus.settings.language": "언어"
 }

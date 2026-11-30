@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Kumoa",
+  "common.delete": "Poista",
+  "common.later": "Myöhemmin",
+  "common.edit": "Muokkaa",
+  "common.export": "Vie",
+  "common.stops": { "one": "{count} pysäkki", "other": "{count} pysäkkiä" },
+  "common.mode.metro": "Metro",
+  "common.mode.tram": "Raitiovaunu",
+  "common.mode.bus": "Bussi",
+  "common.mode.train": "Juna",
+  "common.mode.ferry": "Lautta",
+  "common.mode.cable": "Köysirata tai kabiinihissi",
+  "common.marker.monte": "Noussut kyytiin",
+  "common.marker.a_quai": "Pysähtynyt",
+  "common.marker.repart": "Lähtee",
+  "common.marker.descendu": "Jäänyt pois",
+  "common.marker_hint.monte": "Ovet sulkeutuvat, olet kyydissä",
+  "common.marker_hint.a_quai": "Kulkuneuvo pysähtyy asemalle",
+  "common.marker_hint.repart": "Kulkuneuvo lähtee taas liikkeelle",
+  "common.marker_hint.descendu": "Olet jäänyt pois"
+}
