@@ -67,6 +67,23 @@ class NetworkIndex(val network: Network) {
         return options.sortedWith(compareBy({ modeRank(it.line.mode) }, { it.stopCount }, { it.line.shortName }))
     }
 
+    /** Itinéraires de `from` à `to`, avec le moins de correspondances possible (voir [ItineraryPlanner]). */
+    fun itineraries(from: String, to: String, maxTransfers: Int = 3, limit: Int = 8): List<Itinerary> =
+        planner.plan(from, to, maxTransfers, limit)
+
+    private val planner by lazy { ItineraryPlanner(this) }
+
+    /** Retrouve un tronçon enregistré : la direction de la ligne qui va de `from` à `to`. */
+    fun resolveLeg(lineId: String, from: String, to: String): Leg? {
+        val line = line(lineId) ?: return null
+        for (direction in line.directions) {
+            val i = direction.stopIds.indexOf(from)
+            val j = direction.stopIds.indexOf(to)
+            if (i >= 0 && j > i) return Leg(line, direction, i, j)
+        }
+        return null
+    }
+
     private fun sortLines(lines: List<Line>): List<Line> =
         lines.sortedWith(compareBy({ modeRank(it.mode) }, { it.shortName.length }, { it.shortName }))
 
