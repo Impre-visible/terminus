@@ -50,7 +50,7 @@ final class AppStore {
 
     func deleteAll() { save(AppData.companion.empty().withSettings(settings: data.settings)) }
 
-    func update(_ trip: Trip, active: Bool? = nil, alertStopsBefore: Int? = nil) {
+    func update(_ trip: Trip, active: Bool? = nil, alertStopsBefore: Int? = nil, alertBeforeTransfer: Bool? = nil) {
         upsert(Trip(
             id: trip.id,
             name: trip.name,
@@ -60,7 +60,9 @@ final class AppStore {
             lineId: trip.lineId,
             alertStopsBefore: Int32(alertStopsBefore ?? Int(trip.alertStopsBefore)),
             active: active ?? trip.active,
-            createdAt: trip.createdAt
+            createdAt: trip.createdAt,
+            variants: trip.variants,
+            alertBeforeTransfer: alertBeforeTransfer ?? trip.alertBeforeTransfer
         ))
     }
 
@@ -97,19 +99,16 @@ final class AppStore {
 
     func lines(at stopId: String) -> [Line] { index?.linesAt(stopId: stopId) ?? [] }
 
-    /// Lignes directes de `a` vers `b`, une seule option par ligne.
-    func options(from a: String, to b: String) -> [LineOption] {
-        var seen = Set<String>()
-        return (index?.linesBetween(from: a, to: b) ?? []).filter { seen.insert($0.line.id).inserted }
+    /// Itinéraires de `a` vers `b` : sans bus d'abord, puis le moins de correspondances (planificateur partagé).
+    func itineraries(from a: String, to b: String) -> [Itinerary] {
+        index?.itineraries(from: a, to: b, maxTransfers: 3, limit: 8) ?? []
     }
 
-    /// Parcours d'un trajet dans le sens A vers B (ou B vers A si la ligne ne va que dans ce sens).
-    func route(for trip: Trip) -> LineOption? {
-        let forward = options(from: trip.stopA, to: trip.stopB)
-        let backward = options(from: trip.stopB, to: trip.stopA)
-        if let id = trip.lineId {
-            return forward.first { $0.line.id == id } ?? backward.first { $0.line.id == id }
-        }
-        return forward.first ?? backward.first
+    /// Itinéraires enregistrés d'un trajet (variantes), dans le sens A vers B.
+    func routes(for trip: Trip) -> [Itinerary] {
+        guard let index else { return [] }
+        return TripRoutes.shared.itineraries(index: index, trip: trip)
     }
+
+    func route(for trip: Trip) -> Itinerary? { routes(for: trip).first }
 }

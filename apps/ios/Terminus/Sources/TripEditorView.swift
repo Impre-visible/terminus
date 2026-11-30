@@ -1,7 +1,8 @@
 import Shared
 import SwiftUI
 
-/// Création ou modification d'un trajet (feuille modale).
+/// Création ou modification d'un trajet (feuille modale). Le trajet garde une ou plusieurs
+/// variantes (avec 0, 1, 2 correspondances ou plus) : la détection reconnaîtra celle du jour.
 struct TripEditorView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -11,17 +12,14 @@ struct TripEditorView: View {
     @State private var name = ""
     @State private var stopA: String?
     @State private var stopB: String?
-    @State private var lineId: String?
+    @State private var plans: [Itinerary] = []
+    @State private var selected: [String] = []
     @State private var alertBefore = 1
+    @State private var alertBeforeTransfer = false
     @State private var loaded = false
 
-    private var options: [LineOption] {
-        guard let a = stopA, let b = stopB else { return [] }
-        let forward = store.options(from: a, to: b)
-        return forward.isEmpty ? store.options(from: b, to: a) : forward
-    }
-
-    private var canSave: Bool { stopA != nil && stopB != nil && stopA != stopB && !options.isEmpty }
+    private var chosen: [Itinerary] { plans.filter { selected.contains($0.signature) } }
+    private var canSave: Bool { stopA != nil && stopB != nil && stopA != stopB && !chosen.isEmpty }
 
     var body: some View {
         NavigationStack {
@@ -46,36 +44,44 @@ struct TripEditorView: View {
                 }
 
                 if stopA != nil && stopB != nil {
-                    Section("Ligne") {
+                    Section {
                         if stopA == stopB {
                             Text("Choisis deux arrêts différents.").foregroundStyle(.secondary)
-                        } else if options.isEmpty {
-                            Text("Aucune ligne directe entre ces deux arrêts.").foregroundStyle(.secondary)
+                        } else if plans.isEmpty {
+                            Text("Aucun itinéraire trouvé entre ces deux arrêts.").foregroundStyle(.secondary)
                         } else {
-                            Picker("Ligne", selection: $lineId) {
-                                ForEach(options, id: \.line.id) { option in
-                                    HStack(spacing: 12) {
-                                        LineBadge(line: option.line)
-                                        VStack(alignment: .leading) {
-                                            Text(option.line.longName.isEmpty ? option.line.shortName : option.line.longName)
-                                                .lineLimit(1)
-                                            Text(Int(option.stopCount).stopsText)
-                                                .font(.footnote)
-                                                .foregroundStyle(.secondary)
+                            ForEach(plans, id: \.signature) { plan in
+                                Button {
+                                    toggle(plan.signature)
+                                } label: {
+                                    HStack {
+                                        ItineraryLabel(itinerary: plan)
+                                        Spacer()
+                                        if selected.contains(plan.signature) {
+                                            Image(systemName: "checkmark")
+                                                .fontWeight(.semibold)
+                                                .foregroundStyle(.tint)
                                         }
                                     }
-                                    .tag(Optional(option.line.id))
+                                    .contentShape(Rectangle())
                                 }
+                                .buttonStyle(.plain)
+                                .accessibilityAddTraits(selected.contains(plan.signature) ? .isSelected : [])
                             }
-                            .pickerStyle(.inline)
-                            .labelsHidden()
                         }
+                    } header: {
+                        Text("Itinéraires")
+                    } footer: {
+                        Text("Coche tous ceux que tu prends selon les jours : Terminus reconnaîtra celui du moment.")
                     }
                 }
 
                 Section {
                     Stepper(value: $alertBefore, in: 1...3) {
                         LabeledContent("Me prévenir", value: "\(alertBefore.stopsText) avant")
+                    }
+                    if chosen.contains(where: { $0.transfers > 0 }) {
+                        Toggle("Aussi avant chaque correspondance", isOn: $alertBeforeTransfer)
                     }
                 } header: {
                     Text("Alerte")
@@ -95,9 +101,13 @@ struct TripEditorView: View {
                 }
             }
             .onAppear(perform: load)
-            .onChange(of: stopA) { pickDefaultLine() }
-            .onChange(of: stopB) { pickDefaultLine() }
+            .onChange(of: stopA) { replan() }
+            .onChange(of: stopB) { replan() }
         }
+    }
+
+    private func toggle(_ signature: String) {
+        if let i = selected.firstIndex(of: signature) { selected.remove(at: i) } else { selected.append(signature) }
     }
 
     private func load() {
@@ -107,17 +117,25 @@ struct TripEditorView: View {
             name = trip.name
             stopA = trip.stopA
             stopB = trip.stopB
-            lineId = trip.lineId
             alertBefore = Int(trip.alertStopsBefore)
+            alertBeforeTransfer = trip.alertBeforeTransfer
+            replan()
+            selected = store.routes(for: trip).map(\.signature).filter { s in plans.contains { $0.signature == s } }
+            if selected.isEmpty, let first = plans.first { selected = [first.signature] }
         } else {
             alertBefore = Int(store.data.settings.defaultAlertStopsBefore)
         }
     }
 
-    private func pickDefaultLine() {
-        if !options.contains(where: { $0.line.id == lineId }) {
-            lineId = options.first?.line.id
+    /// Le calcul se fait quand les arrêts changent, pas à chaque rendu.
+    private func replan() {
+        guard let a = stopA, let b = stopB, a != b else {
+            plans = []
+            return
         }
+        plans = store.itineraries(from: a, to: b)
+        selected = selected.filter { s in plans.contains { $0.signature == s } }
+        if selected.isEmpty, let first = plans.first { selected = [first.signature] }
     }
 
     private func save() {
@@ -130,10 +148,12 @@ struct TripEditorView: View {
             networkId: store.networkId,
             stopA: a,
             stopB: b,
-            lineId: lineId,
+            lineId: nil,
             alertStopsBefore: Int32(alertBefore),
             active: trip?.active ?? true,
-            createdAt: trip?.createdAt ?? Date().timeIntervalSince1970
+            createdAt: trip?.createdAt ?? Date().timeIntervalSince1970,
+            variants: chosen.map { TripRoutes.shared.variant(itinerary: $0) },
+            alertBeforeTransfer: alertBeforeTransfer
         ))
         Task { await Notifier.requestAuthorization() }
         dismiss()

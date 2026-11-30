@@ -14,38 +14,59 @@ struct TripDetailView: View {
     var body: some View {
         List {
             if let trip {
-                let route = store.route(for: trip)
-                if let route {
+                let routes = store.routes(for: trip)
+                if routes.isEmpty {
                     Section {
-                        HStack(spacing: 14) {
-                            LineBadge(line: route.line, size: 44)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(route.line.longName.isEmpty ? "Ligne \(route.line.shortName)" : route.line.longName)
-                                    .lineLimit(2)
-                                Text("\(Int(route.stopCount).stopsText) · aller ou retour")
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        .padding(.vertical, 4)
-                    }
-
-                    Section("Arrêts") {
-                        ForEach(Array(route.stopIds.enumerated()), id: \.offset) { i, id in
-                            HStack(spacing: 12) {
-                                Circle()
-                                    .fill(Color(hex: route.line.color))
-                                    .frame(width: i == 0 || i == route.stopIds.count - 1 ? 12 : 8)
-                                    .frame(width: 14)
-                                Text(store.stopName(id))
-                                    .fontWeight(i == 0 || i == route.stopIds.count - 1 ? .semibold : .regular)
-                            }
-                        }
-                    }
-                } else {
-                    Section {
-                        Text("Plus aucune ligne directe ne relie ces arrêts. Modifie le trajet.")
+                        Text("Plus aucun itinéraire ne relie ces arrêts. Modifie le trajet.")
                             .foregroundStyle(.secondary)
+                    }
+                }
+                ForEach(Array(routes.enumerated()), id: \.offset) { i, route in
+                    Section {
+                        ForEach(Array(route.legs.enumerated()), id: \.offset) { j, leg in
+                            if j > 0 {
+                                Label(
+                                    leg.fromStop == route.legs[j - 1].toStop
+                                        ? "Correspondance à \(store.stopName(leg.fromStop))"
+                                        : "À pied jusqu'à \(store.stopName(leg.fromStop))",
+                                    systemImage: "figure.walk"
+                                )
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            }
+                            DisclosureGroup {
+                                ForEach(Array(leg.stopIds.enumerated()), id: \.offset) { k, id in
+                                    HStack(spacing: 12) {
+                                        Circle()
+                                            .fill(Color(hex: leg.line.color))
+                                            .frame(width: k == 0 || k == leg.stopIds.count - 1 ? 10 : 6)
+                                            .frame(width: 12)
+                                        Text(store.stopName(id)).font(.subheadline)
+                                    }
+                                }
+                            } label: {
+                                HStack(spacing: 12) {
+                                    LineBadge(line: leg.line)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text("\(store.stopName(leg.fromStop)) → \(store.stopName(leg.toStop))")
+                                        Text("vers \(leg.direction.headsign) · \(Int(leg.stopCount).stopsText)")
+                                            .font(.footnote)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                            }
+                        }
+                        NavigationLink {
+                            LiveTripView(
+                                itinerary: route,
+                                alertStopsBefore: Int(trip.alertStopsBefore),
+                                alertBeforeTransfer: trip.alertBeforeTransfer
+                            )
+                        } label: {
+                            Label("Essayer l'alerte", systemImage: "play.circle")
+                        }
+                    } header: {
+                        Text(routes.count > 1 ? "Itinéraire \(i + 1)" : "Itinéraire")
                     }
                 }
 
@@ -60,18 +81,14 @@ struct TripDetailView: View {
                     ), in: 1...3) {
                         LabeledContent("Me prévenir", value: "\(Int(trip.alertStopsBefore).stopsText) avant")
                     }
-                }
-
-                if let route {
-                    Section {
-                        NavigationLink {
-                            LiveTripView(route: route, alertStopsBefore: Int(trip.alertStopsBefore))
-                        } label: {
-                            Label("Essayer l'alerte", systemImage: "play.circle")
-                        }
-                    } footer: {
-                        Text("La détection automatique arrive avec le moteur de détection. En attendant, la simulation fait défiler les arrêts pour essayer l'alerte.")
+                    if routes.contains(where: { $0.transfers > 0 }) {
+                        Toggle("Aussi avant chaque correspondance", isOn: Binding(
+                            get: { trip.alertBeforeTransfer },
+                            set: { store.update(trip, alertBeforeTransfer: $0) }
+                        ))
                     }
+                } footer: {
+                    Text("La détection automatique arrive avec le moteur de détection. En attendant, « Essayer l'alerte » fait défiler les arrêts.")
                 }
 
                 Section {
