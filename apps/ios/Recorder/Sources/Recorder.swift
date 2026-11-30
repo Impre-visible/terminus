@@ -277,6 +277,17 @@ final class Recorder {
             .sorted { $0.lastPathComponent > $1.lastPathComponent }
     }
 
+    /// Vrai pour le dossier de l'enregistrement en cours (jamais supprimable).
+    func isCurrent(_ url: URL) -> Bool {
+        url.standardizedFileURL == session?.folder.standardizedFileURL
+    }
+
+    func deleteSession(_ url: URL) {
+        guard !isCurrent(url) else { return }
+        try? FileManager.default.removeItem(at: url)
+        refreshSessions()
+    }
+
     func deleteSessions(at offsets: IndexSet) {
         for index in offsets {
             let url = sessions[index]

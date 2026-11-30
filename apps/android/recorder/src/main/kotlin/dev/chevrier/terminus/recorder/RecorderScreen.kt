@@ -77,6 +77,17 @@ fun RecorderScreen() {
         permissions.launch(wanted.toTypedArray())
     }
 
+    var pendingDelete by remember { mutableStateOf<java.io.File?>(null) }
+    pendingDelete?.let { folder ->
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text("Supprimer cet enregistrement ?") },
+            text = { Text("${folder.name}\nPense à l'exporter avant si tu veux le garder.") },
+            confirmButton = { TextButton(onClick = { s.delete(context, folder); pendingDelete = null }) { Text("Supprimer") } },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text("Annuler") } },
+        )
+    }
+
     if (showGuide) {
         GuideScreen(onClose = {
             prefs.edit().putBoolean("guideSeen", true).apply()
@@ -141,7 +152,7 @@ fun RecorderScreen() {
                         Row {
                             IconButton(onClick = { Export.share(context, folder) }) { Icon(Icons.Default.Share, contentDescription = "Exporter") }
                             if (folder != s.session?.folder) {
-                                IconButton(onClick = { s.delete(context, folder) }) { Icon(Icons.Default.Delete, contentDescription = "Supprimer") }
+                                IconButton(onClick = { pendingDelete = folder }) { Icon(Icons.Default.Delete, contentDescription = "Supprimer") }
                             }
                         }
                     },
