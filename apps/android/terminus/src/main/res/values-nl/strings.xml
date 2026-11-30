@@ -86,8 +86,12 @@
     <string name="terminus_itinerary_via">via %1$s</string>
     <string name="terminus_itinerary_walk">lopen tussen stations</string>
     <string name="terminus_live_arrived">Aangekomen</string>
+    <string name="terminus_live_background_hint">Je kunt je telefoon vergrendelen: de Live Activity en de meldingen gaan door.</string>
+    <string name="terminus_live_channel_description">Resterende haltes tijdens een rit</string>
+    <string name="terminus_live_channel_name">Rit bezig</string>
     <string name="terminus_live_get_off_next">Stap uit bij de volgende halte</string>
     <string name="terminus_live_here">hier</string>
+    <string name="terminus_live_next_stop">Volgende: %1$s</string>
     <string name="terminus_live_next_transfer">Volgende halte: overstappen op lijn %1$s</string>
     <string name="terminus_live_not_my_trip">Dit is niet mijn rit</string>
     <plurals name="terminus_live_stops_left">

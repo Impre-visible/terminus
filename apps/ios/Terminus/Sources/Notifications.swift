@@ -21,25 +21,22 @@ enum Notifier {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    /// "Get off soon" alert. Time Sensitive if the device allows it.
-    static func stopAlert(stopName: String, lineName: String) async {
+    /// Schedules a Time Sensitive alert in `seconds`. Scheduled alerts fire even when the app
+    /// is suspended or the phone is locked.
+    static func schedule(id: String, title: String, body: String, after seconds: TimeInterval) async {
         let content = UNMutableNotificationContent()
-        content.title = L10n.liveGetOffNext
-        content.body = L10n.notificationStopBody(stop: stopName, line: lineName)
+        content.title = title
+        content.body = body
         content.sound = .default
         content.interruptionLevel = .timeSensitive
-        let request = UNNotificationRequest(identifier: "terminus.stop", content: content, trigger: nil)
-        try? await UNUserNotificationCenter.current().add(request)
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, seconds), repeats: false)
+        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }
 
-    /// "Transfer at the next stop" alert.
-    static func transferAlert(stopName: String, nextLine: String) async {
-        let content = UNMutableNotificationContent()
-        content.title = L10n.notificationTransferTitle
-        content.body = L10n.notificationTransferBody(stop: stopName, line: nextLine)
-        content.sound = .default
-        content.interruptionLevel = .timeSensitive
-        let request = UNNotificationRequest(identifier: "terminus.transfer", content: content, trigger: nil)
-        try? await UNUserNotificationCenter.current().add(request)
+    static func cancel(ids: [String]) {
+        guard !ids.isEmpty else { return }
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        center.removeDeliveredNotifications(withIdentifiers: ids)
     }
 }

@@ -26,6 +26,12 @@ SF Pro through the dynamic styles (`.largeTitle`, `.body`, `.subheadline`, `.foo
 
 SF Symbols only (`gearshape`, `bell`, `plus`, `chevron.right`, `tram.fill`). Haptics: strong impact on the alert, none on navigation.
 
+## Vehicles
+
+Each leg shows the icon of its mode (bus, tram, metro, train, ferry, cable car) tinted with the official line color: SF Symbols on iOS, vector drawables on Android. That color is what makes a Lyon bus look like a TCL bus and a Paris bus look like an RATP one. Per-network vehicle illustrations are deferred: the networks' artwork is trademarked.
+
+The Live Activity (iOS) and the Live Update (Android) show the same three things: the vehicle, the line, and one big number, the stops left. The number turns orange when the next stop is the one to get off at.
+
 ## Screens
 
 1. Home: monitoring status, list of trips (a trip covers both directions), "Alert me before a stop" button.

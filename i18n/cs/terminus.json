@@ -153,5 +153,11 @@
   "terminus.notification.transfer_body": "Vystup: {stop}, přestup na linku {line}.",
   "terminus.notification.channel_name": "Upozornění na zastávky",
   "terminus.notification.channel_description": "Upozorní tě těsně před tvou zastávkou",
-  "terminus.settings.language": "Jazyk"
+  "terminus.settings.language": "Jazyk",
+  "terminus.live.next_stop": "Další: {stop}",
+  "terminus.live.background_hint": "Telefon můžeš zamknout: živá aktivita i upozornění poběží dál.",
+  "terminus.live.channel_name": "Probíhající trasa",
+  "terminus.live.channel_description": "Zbývající zastávky během trasy",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus během trasy používá tvou polohu, aby věděl, kde jsi, a upozornil tě před tvou zastávkou.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus sleduje tvou trasu i při zamčeném telefonu, aby tě mohl upozornit před tvou zastávkou."
 }

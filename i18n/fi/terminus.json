@@ -137,5 +137,11 @@
   "terminus.notification.transfer_body": "Jää pois pysäkillä {stop} ja vaihda linjaan {line}.",
   "terminus.notification.channel_name": "Pysäkkimuistutukset",
   "terminus.notification.channel_description": "Muistuttaa sinua juuri ennen pysäkkiäsi",
-  "terminus.settings.language": "Kieli"
+  "terminus.settings.language": "Kieli",
+  "terminus.live.next_stop": "Seuraava: {stop}",
+  "terminus.live.background_hint": "Voit lukita puhelimen: Live-toiminto ja muistutukset jatkuvat.",
+  "terminus.live.channel_name": "Matka käynnissä",
+  "terminus.live.channel_description": "Jäljellä olevat pysäkit matkan aikana",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus käyttää sijaintiasi matkan aikana tietääkseen, missä olet, ja muistuttaakseen sinua ennen pysäkkiäsi.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus seuraa matkaasi myös puhelimen ollessa lukittuna, jotta se voi muistuttaa sinua ennen pysäkkiäsi."
 }

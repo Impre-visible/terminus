@@ -86,8 +86,12 @@
     <string name="terminus_itinerary_via">per %1$s</string>
     <string name="terminus_itinerary_walk">a peu entre estacions</string>
     <string name="terminus_live_arrived">Has arribat</string>
+    <string name="terminus_live_background_hint">Pots bloquejar el telèfon: l\'Activitat en temps real i els avisos continuen.</string>
+    <string name="terminus_live_channel_description">Parades que queden durant un trajecte</string>
+    <string name="terminus_live_channel_name">Trajecte en curs</string>
     <string name="terminus_live_get_off_next">Baixa a la propera parada</string>
     <string name="terminus_live_here">aquí</string>
+    <string name="terminus_live_next_stop">Següent: %1$s</string>
     <string name="terminus_live_next_transfer">Propera parada: transbordament a la línia %1$s</string>
     <string name="terminus_live_not_my_trip">No és el meu trajecte</string>
     <plurals name="terminus_live_stops_left">

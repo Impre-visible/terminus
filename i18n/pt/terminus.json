@@ -137,5 +137,11 @@
   "terminus.notification.transfer_body": "Desça em {stop} para a linha {line}.",
   "terminus.notification.channel_name": "Alertas de parada",
   "terminus.notification.channel_description": "Avisa você logo antes da sua parada",
-  "terminus.settings.language": "Idioma"
+  "terminus.settings.language": "Idioma",
+  "terminus.live.next_stop": "Próxima: {stop}",
+  "terminus.live.background_hint": "Você pode bloquear o celular: a Atividade ao Vivo e os alertas continuam.",
+  "terminus.live.channel_name": "Trajeto em andamento",
+  "terminus.live.channel_description": "Paradas restantes durante um trajeto",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "O Terminus usa sua localização durante um trajeto para saber onde você está e avisar antes da sua parada.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "O Terminus continua acompanhando seu trajeto com o celular bloqueado para avisar antes da sua parada."
 }

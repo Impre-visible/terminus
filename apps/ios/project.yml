@@ -51,18 +51,27 @@ targets:
     sources:
       - path: Terminus/Sources
       - path: Terminus/Resources
+      # Live Activity model, shared with the widget extension.
+      - path: Common
       # Bundled network until the downloadable catalog exists.
       - path: ../../data/networks/fr-lyon-tcl.json
         buildPhase: resources
     dependencies:
       - framework: ../../shared/build/XCFrameworks/release/Shared.xcframework
         embed: false
+      # Live Activity (lock screen and Dynamic Island), embedded in PlugIns.
+      - target: TerminusWidgets
     info:
       path: Terminus/Info.plist
       properties:
         CFBundleDisplayName: Terminus
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSSupportsLiveActivities: true
+        # Location keeps a trip (and today the simulation) running with the phone locked.
+        UIBackgroundModes: [location]
+        NSLocationWhenInUseUsageDescription: "Terminus uses your location during a trip to know where you are and alert you before your stop."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Terminus keeps following your trip with the phone locked so it can alert you before your stop."
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
@@ -71,3 +80,23 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.chevrier.terminus
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     scheme: {}
+  TerminusWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: TerminusWidgets/Sources
+      - path: Common
+      # Same translations as the app.
+      - path: Terminus/Resources/Localizable.xcstrings
+      - path: Terminus/Sources/L10n.swift
+    info:
+      path: TerminusWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Terminus
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.chevrier.terminus.widgets

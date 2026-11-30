@@ -86,8 +86,12 @@
     <string name="terminus_itinerary_via">via %1$s</string>
     <string name="terminus_itinerary_walk">a piedi tra le stazioni</string>
     <string name="terminus_live_arrived">Arrivato</string>
+    <string name="terminus_live_background_hint">Puoi bloccare il telefono: l\'Attività in tempo reale e gli avvisi continuano.</string>
+    <string name="terminus_live_channel_description">Fermate rimanenti durante un tragitto</string>
+    <string name="terminus_live_channel_name">Tragitto in corso</string>
     <string name="terminus_live_get_off_next">Scendi alla prossima fermata</string>
     <string name="terminus_live_here">qui</string>
+    <string name="terminus_live_next_stop">Prossima: %1$s</string>
     <string name="terminus_live_next_transfer">Prossima fermata: cambio per la linea %1$s</string>
     <string name="terminus_live_not_my_trip">Non è il mio tragitto</string>
     <plurals name="terminus_live_stops_left">

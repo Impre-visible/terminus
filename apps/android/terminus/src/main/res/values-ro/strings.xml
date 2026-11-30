@@ -91,8 +91,12 @@
     <string name="terminus_itinerary_via">prin %1$s</string>
     <string name="terminus_itinerary_walk">pe jos între stații</string>
     <string name="terminus_live_arrived">Ai ajuns</string>
+    <string name="terminus_live_background_hint">Poți bloca telefonul: Activitatea live și alertele continuă.</string>
+    <string name="terminus_live_channel_description">Stațiile rămase în timpul unui traseu</string>
+    <string name="terminus_live_channel_name">Traseu în desfășurare</string>
     <string name="terminus_live_get_off_next">Coboară la următoarea stație</string>
     <string name="terminus_live_here">aici</string>
+    <string name="terminus_live_next_stop">Următoarea: %1$s</string>
     <string name="terminus_live_next_transfer">Următoarea stație: schimbare pe linia %1$s</string>
     <string name="terminus_live_not_my_trip">Nu e traseul meu</string>
     <plurals name="terminus_live_stops_left">

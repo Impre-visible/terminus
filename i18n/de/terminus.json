@@ -137,5 +137,11 @@
   "terminus.notification.transfer_body": "Steig in {stop} aus für Linie {line}.",
   "terminus.notification.channel_name": "Haltestellen-Erinnerungen",
   "terminus.notification.channel_description": "Erinnert dich kurz vor deiner Haltestelle",
-  "terminus.settings.language": "Sprache"
+  "terminus.settings.language": "Sprache",
+  "terminus.live.next_stop": "Nächste: {stop}",
+  "terminus.live.background_hint": "Du kannst dein Handy sperren: Die Live-Aktivität und die Erinnerungen laufen weiter.",
+  "terminus.live.channel_name": "Laufende Fahrt",
+  "terminus.live.channel_description": "Verbleibende Haltestellen während einer Fahrt",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus verwendet deinen Standort während einer Fahrt, um zu wissen, wo du bist, und dich vor deiner Haltestelle zu erinnern.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus verfolgt deine Fahrt auch bei gesperrtem Handy, damit es dich vor deiner Haltestelle erinnern kann."
 }

@@ -59,7 +59,8 @@ struct TripDetailView: View {
                         NavigationLink {
                             LiveTripView(
                                 itinerary: route,
-                                alertStopsBefore: Int(trip.alertStopsBefore)
+                                alertStopsBefore: Int(trip.alertStopsBefore),
+                                tripName: trip.name
                             )
                         } label: {
                             Label(L10n.tripTryAlert, systemImage: "play.circle")

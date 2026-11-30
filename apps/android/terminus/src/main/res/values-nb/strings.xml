@@ -86,8 +86,12 @@
     <string name="terminus_itinerary_via">via %1$s</string>
     <string name="terminus_itinerary_walk">gange mellom stasjoner</string>
     <string name="terminus_live_arrived">Fremme</string>
+    <string name="terminus_live_background_hint">Du kan låse telefonen: Live-aktiviteten og varslene fortsetter.</string>
+    <string name="terminus_live_channel_description">Gjenstående holdeplasser under en tur</string>
+    <string name="terminus_live_channel_name">Pågående tur</string>
     <string name="terminus_live_get_off_next">Gå av på neste holdeplass</string>
     <string name="terminus_live_here">her</string>
+    <string name="terminus_live_next_stop">Neste: %1$s</string>
     <string name="terminus_live_next_transfer">Neste holdeplass: bytt til linje %1$s</string>
     <string name="terminus_live_not_my_trip">Dette er ikke turen min</string>
     <plurals name="terminus_live_stops_left">

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tram: rounded body with a pantograph. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M9,1h6v1.5h-2.2l-0.5,1.5H16a3,3 0,0 1,3 3v9a2,2 0,0 1,-2 2l1.5,2.5h-2l-1.5,-2.5H9l-1.5,2.5h-2L7,18a2,2 0,0 1,-2 -2V7a3,3 0,0 1,3 -3h3.7l0.5,-1.5H9zM7,7.5V11h10V7.5zM8.5,13.5a1,1 0,1 0,0 2a1,1 0,1 0,0 -2zM15.5,13.5a1,1 0,1 0,0 2a1,1 0,1 0,0 -2z" />
+</vector>

@@ -153,5 +153,11 @@
   "terminus.notification.transfer_body": "Виходь: {stop}, пересадка на лінію {line}.",
   "terminus.notification.channel_name": "Сповіщення про зупинки",
   "terminus.notification.channel_description": "Попереджає тебе якраз перед твоєю зупинкою",
-  "terminus.settings.language": "Мова"
+  "terminus.settings.language": "Мова",
+  "terminus.live.next_stop": "Наступна: {stop}",
+  "terminus.live.background_hint": "Можеш заблокувати телефон: активність наживо і сповіщення працюватимуть далі.",
+  "terminus.live.channel_name": "Маршрут триває",
+  "terminus.live.channel_description": "Зупинки, що залишилися під час маршруту",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus використовує твоє місцезнаходження під час маршруту, щоб знати, де ти, і сповістити тебе перед твоєю зупинкою.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus продовжує відстежувати твій маршрут із заблокованим телефоном, щоб сповістити тебе перед твоєю зупинкою."
 }

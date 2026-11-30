@@ -5,6 +5,7 @@ import UserNotifications
 struct TerminusApp: App {
     @State private var store = AppStore()
     @State private var tipJar = TipJar()
+    @State private var live = LiveTripController()
     private let notificationDelegate = NotificationDelegate()
 
     init() {
@@ -16,6 +17,7 @@ struct TerminusApp: App {
             HomeView()
                 .environment(store)
                 .environment(tipJar)
+                .environment(live)
                 .task { await TipJar.listenForTransactions() }
         }
     }

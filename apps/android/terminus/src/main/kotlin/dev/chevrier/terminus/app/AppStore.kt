@@ -23,7 +23,15 @@ import java.util.UUID
  * App state: bundled network (assets/fr-lyon-tcl.json) and user data
  * stored locally in filesDir/terminus.json (AppData format shared with iOS).
  */
-class AppStore(private val context: Context) {
+class AppStore private constructor(private val context: Context) {
+    companion object {
+        @Volatile private var instance: AppStore? = null
+
+        /** Single store shared by the activity and the trip service. */
+        fun get(context: Context): AppStore =
+            instance ?: synchronized(this) { instance ?: AppStore(context.applicationContext).also { instance = it } }
+    }
+
     private val file = File(context.filesDir, AppData.FILE_NAME)
 
     var data by mutableStateOf(AppData.fromJsonOrEmpty(file.takeIf { it.exists() }?.readText()))

@@ -129,5 +129,11 @@
   "terminus.notification.transfer_body": "{stop}에서 내려 {line} 노선으로 갈아타세요.",
   "terminus.notification.channel_name": "정류장 알림",
   "terminus.notification.channel_description": "내릴 정류장 직전에 알려 드려요",
-  "terminus.settings.language": "언어"
+  "terminus.settings.language": "언어",
+  "terminus.live.next_stop": "다음: {stop}",
+  "terminus.live.background_hint": "휴대폰을 잠가도 돼요. 실시간 현황과 알림은 계속 작동해요.",
+  "terminus.live.channel_name": "이동 중",
+  "terminus.live.channel_description": "이동 중 남은 정류장",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus는 이동 중 현재 위치를 파악하고 내릴 정류장 전에 알려 드리기 위해 위치를 사용해요.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus는 휴대폰이 잠겨 있어도 이동 경로를 계속 추적해 내릴 정류장 전에 알려 드려요."
 }

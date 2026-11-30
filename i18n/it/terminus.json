@@ -137,5 +137,11 @@
   "terminus.notification.transfer_body": "Scendi a {stop} per la linea {line}.",
   "terminus.notification.channel_name": "Avvisi di fermata",
   "terminus.notification.channel_description": "Ti avvisa poco prima della tua fermata",
-  "terminus.settings.language": "Lingua"
+  "terminus.settings.language": "Lingua",
+  "terminus.live.next_stop": "Prossima: {stop}",
+  "terminus.live.background_hint": "Puoi bloccare il telefono: l'Attività in tempo reale e gli avvisi continuano.",
+  "terminus.live.channel_name": "Tragitto in corso",
+  "terminus.live.channel_description": "Fermate rimanenti durante un tragitto",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus usa la tua posizione durante un tragitto per sapere dove sei e avvisarti prima della tua fermata.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continua a seguire il tuo tragitto con il telefono bloccato per avvisarti prima della tua fermata."
 }

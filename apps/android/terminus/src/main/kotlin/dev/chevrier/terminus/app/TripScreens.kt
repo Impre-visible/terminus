@@ -35,6 +35,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -313,80 +314,51 @@ fun TripDetailScreen(store: AppStore, tripId: String, onBack: () -> Unit, onEdit
     }
 }
 
-/** One simulation step: a stop of a leg; the end of a leg is a transfer. */
-private data class Step(val stopId: String, val leg: Int, val isLegEnd: Boolean)
-
-private fun stepsOf(it: dev.chevrier.terminus.shared.network.Itinerary): List<Step> = buildList {
-    it.legs.forEachIndexed { i, leg ->
-        leg.stopIds.forEachIndexed { k, id ->
-            if (i > 0 && k == 0 && id == it.legs[i - 1].toStop) return@forEachIndexed
-            add(Step(id, i, k == leg.stopIds.lastIndex))
-        }
-    }
-}
-
-/** Simulation: stops advance every 3 s to try the alerts (transfers and arrival). */
+/**
+ * Trip in progress (today a simulation, one stop every 5 s). The trip runs in [LiveTripService],
+ * so it keeps going with the screen off and shows a Live Update; this screen only reads [LiveTrip].
+ */
 @Composable
 fun LiveTripScreen(store: AppStore, tripId: String, variant: Int, onBack: () -> Unit) {
     val trip = store.trips.firstOrNull { it.id == tripId }
-    val itinerary = trip?.let { store.routes(it).getOrNull(variant) }
     val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
-    var current by remember { mutableIntStateOf(0) }
-    var alertedFinal by remember { mutableStateOf(false) }
     val askNotifications = rememberNotificationPermission()
 
-    if (trip == null || itinerary == null) {
+    if (trip == null || store.routes(trip).getOrNull(variant) == null) {
         onBack()
         return
     }
-    val steps = remember(itinerary) { stepsOf(itinerary) }
-    val left = steps.lastIndex - current
-    val destination = store.stopName(steps.last().stopId)
-    val leg = itinerary.legs[steps[current.coerceAtMost(steps.lastIndex)].leg]
-    fun nextTransfer() = steps.withIndex().firstOrNull { (i, s) -> i >= current && s.isLegEnd && s.leg < itinerary.legs.lastIndex }
-
     LaunchedEffect(tripId, variant) {
         askNotifications()
-        val alertedTransfers = mutableSetOf<Int>()
-        while (current < steps.lastIndex) {
-            delay(3000)
-            current++
-            val t = nextTransfer()
-            // Before the last stop of every leg (each transfer), with the same distance as the arrival alert.
-            if (t != null && (t.index - current) in 1..maxOf(1, trip.alertStopsBefore) && alertedTransfers.add(t.index)) {
-                if (store.data.settings.vibrate) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                Notifier.transferAlert(context, store.stopName(t.value.stopId), itinerary.legs[t.value.leg + 1].line.shortName)
-            }
-            if (!alertedFinal && steps.lastIndex - current <= trip.alertStopsBefore) {
-                alertedFinal = true
-                if (store.data.settings.vibrate) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                Notifier.stopAlert(context, destination, itinerary.legs.last().line.shortName)
-            }
+        if (!LiveTrip.isRunning(tripId, variant) && !(LiveTrip.tripId == tripId && LiveTrip.variant == variant && LiveTrip.stopsLeft == 0)) {
+            LiveTrip.start(context, tripId, variant)
         }
     }
-
-    val transfer = nextTransfer()
-    val status = when {
-        alertedFinal -> stringResource(R.string.terminus_live_get_off_next)
-        transfer != null -> {
-            val nextLine = itinerary.legs[transfer.value.leg + 1].line.shortName
-            if (transfer.index - current == 1) stringResource(R.string.terminus_live_next_transfer, nextLine)
-            else stringResource(R.string.terminus_live_transfer_at, store.stopName(transfer.value.stopId), nextLine)
-        }
-        else -> pluralStringResource(R.plurals.terminus_live_will_alert, trip.alertStopsBefore, trip.alertStopsBefore, destination)
+    LaunchedEffect(LiveTrip.alertTick) {
+        if (LiveTrip.alertTick > 0 && store.data.settings.vibrate) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
     }
+    val itinerary = LiveTrip.itinerary
+    if (itinerary == null || LiveTrip.tripId != tripId || LiveTrip.steps.isEmpty()) return
+    val steps = LiveTrip.steps
+    val current = LiveTrip.current
+    val left = LiveTrip.stopsLeft
+    val leg = LiveTrip.currentLeg ?: return
+    val getOffNext = LiveTrip.getOffNext
+    val status = LiveTrip.status(context)
 
     Scaffold(topBar = { BackTopBar(stringResource(R.string.terminus_live_title), onBack) }) { padding ->
         LazyColumn(contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = 32.dp)) {
             item {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(painterResource(modeIcon(leg.line.mode)), contentDescription = null, tint = hexColor(leg.line.color), modifier = Modifier.size(32.dp))
                         LineBadge(leg.line, 32.dp)
                         Text(stringResource(R.string.terminus_trip_towards, leg.direction.headsign), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(if (left == 0) stringResource(R.string.terminus_live_arrived) else pluralStringResource(R.plurals.terminus_live_stops_left, left, left), style = MaterialTheme.typography.displaySmall)
-                    Text(status, color = if (alertedFinal) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(status, color = if (getOffNext) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (LiveTrip.running) Text(stringResource(R.string.terminus_live_background_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             itemsIndexed(steps) { i, step ->
@@ -413,7 +385,7 @@ fun LiveTripScreen(store: AppStore, tripId: String, variant: Int, onBack: () -> 
                 )
             }
             item {
-                TextButton(onClick = onBack, modifier = Modifier.padding(8.dp)) {
+                TextButton(onClick = { LiveTrip.stop(context); onBack() }, modifier = Modifier.padding(8.dp)) {
                     Text(stringResource(R.string.terminus_live_not_my_trip), color = MaterialTheme.colorScheme.error)
                 }
             }
