@@ -36,10 +36,10 @@ object Report {
 
         val motionHz = r.motion.takeIf { it.size >= 2 }?.let { (it.size - 1) / (it.last().t - it.first().t) }
 
-        // Trous de GPS : entre le début et le premier point, entre deux points, puis jusqu'à la fin.
+        // GPS gaps: between the start and the first fix, between two fixes, then up to the end.
         val gaps = mutableListOf<Gap>()
         if (start != null) {
-            // iOS livre parfois d'abord une position en cache datée d'avant le démarrage : ignorée.
+            // iOS sometimes first delivers a cached fix dated before the start: ignored.
             val times = listOf(start) + r.locations.map { it.t }.filter { it >= start } + listOfNotNull(end)
             times.zipWithNext().forEach { (a, b) ->
                 if (b - a > GAP_THRESHOLD_S) gaps += Gap(a - start, b - a)
@@ -73,31 +73,31 @@ object Report {
 
     fun render(a: Analysis): String = buildString {
         fun f(v: Double, d: Int = 1) = String.format(Locale.ROOT, "%.${d}f", v)
-        appendLine("Enregistrement : ${a.name}")
-        a.note?.let { appendLine("Trajet         : $it") }
-        a.mode?.let { appendLine("Mode           : $it") }
-        appendLine("Durée          : ${a.durationS?.let { clock(it) } ?: "inconnue"}")
+        appendLine("Recording : ${a.name}")
+        a.note?.let { appendLine("Trip      : $it") }
+        a.mode?.let { appendLine("Mode      : $it") }
+        appendLine("Duration  : ${a.durationS?.let { clock(it) } ?: "unknown"}")
         appendLine()
-        appendLine("Échantillons")
+        appendLine("Samples")
         a.counts.forEach { (k, v) -> appendLine("  ${k.padEnd(10)} $v") }
-        appendLine("  fréquence motion réelle : ${a.motionHz?.let { f(it, 2) + " Hz" } ?: "-"}")
+        appendLine("  real motion rate: ${a.motionHz?.let { f(it, 2) + " Hz" } ?: "-"}")
         appendLine()
-        appendLine("Trous de GPS > ${GAP_THRESHOLD_S.toInt()} s : ${a.gpsGaps.size}")
-        a.gpsGaps.forEach { appendLine("  à ${clock(it.startRel)}  pendant ${f(it.duration)} s") }
+        appendLine("GPS gaps > ${GAP_THRESHOLD_S.toInt()} s: ${a.gpsGaps.size}")
+        a.gpsGaps.forEach { appendLine("  at ${clock(it.startRel)}  for ${f(it.duration)} s") }
         appendLine()
-        appendLine("Marqueurs : ${a.markers.size}")
+        appendLine("Markers: ${a.markers.size}")
         a.markers.forEach { (t, label) -> appendLine("  ${clock(t)}  $label") }
         appendLine()
         val bs = a.batteryStart
         val be = a.batteryEnd
         if (bs != null && be != null) {
-            appendLine("Batterie : ${f(bs, 0)} % -> ${f(be, 0)} %, consommé ${f(bs - be, 0)} % (précision iOS : 5 %)")
+            appendLine("Battery: ${f(bs, 0)} % -> ${f(be, 0)} %, used ${f(bs - be, 0)} % (iOS precision: 5 %)")
         } else {
-            appendLine("Batterie : inconnue")
+            appendLine("Battery: unknown")
         }
     }
 
-    /** Durée relative en m:ss.s */
+    /** Relative duration as m:ss.s */
     fun clock(seconds: Double): String {
         val sign = if (seconds < 0) "-" else ""
         val abs = kotlin.math.abs(seconds)

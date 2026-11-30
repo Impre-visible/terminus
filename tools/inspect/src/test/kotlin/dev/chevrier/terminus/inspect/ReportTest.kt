@@ -17,14 +17,14 @@ class ReportTest {
         assertEquals(1, a.gpsGaps.size)
         assertEquals(241.0, a.gpsGaps.single().duration, 0.01)
         assertEquals(5, a.markers.size)
-        assertEquals("Métro", a.mode)
+        assertEquals("Metro", a.mode)
         assertEquals(70.0, a.markers.first().first, 0.001)
-        assertEquals("Monté (Métro)", a.markers.first().second)
-        assertEquals("Monté (Tram)", a.markers[3].second)
+        assertEquals("Boarded (Metro)", a.markers.first().second)
+        assertEquals("Boarded (Tram)", a.markers[3].second)
         assertEquals(80.0, a.batteryStart)
         assertEquals(78.0, a.batteryEnd)
         val text = Report.render(a)
-        assertTrue(text.contains("consommé 2 %"), text)
+        assertTrue(text.contains("used 2 %"), text)
     }
 
     @Test

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Construit les APK de Terminus et Recorder (signés avec la clé de debug, installables directement).
-# Usage : scripts/build-apk.sh <version> <build> <dossier de sortie>
-# Produit <dossier>/Terminus-<version>.apk et <dossier>/Recorder-<version>.apk, vérifiés avec apkanalyzer si présent.
+# Builds the Terminus and Recorder APKs (signed with the debug key, installable directly).
+# Usage: scripts/build-apk.sh <version> <build> <output folder>
+# Produces <folder>/Terminus-<version>.apk and <folder>/Recorder-<version>.apk, checked with apkanalyzer if present.
 set -euo pipefail
 
 VERSION="${1:?version}"
-BUILD="${2:?numéro de build}"
-OUT="${3:?dossier de sortie}"
+BUILD="${2:?build number}"
+OUT="${3:?output folder}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
@@ -23,8 +23,8 @@ for app in Terminus Recorder; do
   if [ -x "$ANALYZER" ]; then
     GOT="$("$ANALYZER" manifest version-name "$APK")"
     CODE="$("$ANALYZER" manifest version-code "$APK")"
-    echo "$app : $GOT ($CODE), $(du -h "$APK" | cut -f1)"
-    [ "$GOT" = "$VERSION" ] || { echo "::error::$app versionName $GOT au lieu de $VERSION"; exit 1; }
-    [ "$CODE" = "$BUILD" ] || { echo "::error::$app versionCode $CODE au lieu de $BUILD"; exit 1; }
+    echo "$app: $GOT ($CODE), $(du -h "$APK" | cut -f1)"
+    [ "$GOT" = "$VERSION" ] || { echo "::error::$app versionName $GOT instead of $VERSION"; exit 1; }
+    [ "$CODE" = "$BUILD" ] || { echo "::error::$app versionCode $CODE instead of $BUILD"; exit 1; }
   fi
 done

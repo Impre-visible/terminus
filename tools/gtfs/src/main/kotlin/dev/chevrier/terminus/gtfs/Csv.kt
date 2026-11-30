@@ -2,7 +2,7 @@ package dev.chevrier.terminus.gtfs
 
 import java.io.BufferedReader
 
-/** Lecteur CSV en flux (RFC 4180 : guillemets, guillemets doublés, virgules dans les champs). */
+/** Streaming CSV reader (RFC 4180: quotes, doubled quotes, commas inside fields). */
 class CsvReader(private val reader: BufferedReader) {
     val header: List<String> = readRecord()?.map { it.removePrefix("﻿").trim() } ?: emptyList()
     private val index = header.withIndex().associate { it.value to it.index }
@@ -21,7 +21,7 @@ class CsvReader(private val reader: BufferedReader) {
         while (true) {
             if (i >= line.length) {
                 if (quoted) {
-                    // Saut de ligne à l'intérieur d'un champ entre guillemets.
+                    // Line break inside a quoted field.
                     sb.append('\n')
                     line = reader.readLine() ?: break
                     i = 0

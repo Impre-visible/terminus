@@ -22,17 +22,17 @@ data class NetworkInfo(
 )
 
 /**
- * Convertit un GTFS (zip) en [Network] compact :
- * - une ligne par route GTFS ayant au moins un voyage ;
- * - par sens (`direction_id`), le voyage qui dessert le plus d'arrêts ;
- * - les quais d'une même station fusionnés (via `parent_station`, sinon même nom à moins de 400 m).
+ * Converts a GTFS feed (zip) into a compact [Network]:
+ * - one line per GTFS route with at least one trip;
+ * - per direction (`direction_id`), the trip serving the most stops;
+ * - platforms of the same station merged (via `parent_station`, otherwise same name within 400 m).
  */
 class GtfsConverter(private val zip: File) {
 
     fun convert(info: NetworkInfo, modes: Set<String>? = null): Network = ZipFile(zip).use { z ->
         fun reader(name: String): CsvReader {
             val entry = z.entries().asSequence().firstOrNull { it.name.substringAfterLast('/') == name }
-                ?: throw IllegalArgumentException("$name absent du GTFS")
+                ?: throw IllegalArgumentException("$name missing from the GTFS feed")
             return CsvReader(z.getInputStream(entry).bufferedReader(Charsets.UTF_8))
         }
 
@@ -48,7 +48,7 @@ class GtfsConverter(private val zip: File) {
             }
         }
 
-        // 2. Voyages des routes retenues.
+        // 2. Trips of the selected routes.
         val trips = mutableMapOf<String, TripRow>()
         reader("trips.txt").let { r ->
             val route = r.col("route_id"); val trip = r.col("trip_id"); val head = r.col("trip_headsign"); val dir = r.col("direction_id")
@@ -59,7 +59,7 @@ class GtfsConverter(private val zip: File) {
             }
         }
 
-        // 3. Premier passage sur stop_times : nombre d'arrêts par voyage.
+        // 3. First pass over stop_times: number of stops per trip.
         val counts = HashMap<String, Int>(trips.size * 2)
         reader("stop_times.txt").let { r ->
             val trip = r.col("trip_id")
@@ -73,7 +73,7 @@ class GtfsConverter(private val zip: File) {
             .mapValues { (_, list) -> list.maxWith(compareBy({ it.value }, { it.key })).key }
         val chosenTrips = chosen.values.toSet()
 
-        // 4. Second passage : séquences d'arrêts des voyages retenus.
+        // 4. Second pass: stop sequences of the selected trips.
         val sequences = HashMap<String, MutableList<Pair<Int, String>>>()
         reader("stop_times.txt").let { r ->
             val trip = r.col("trip_id"); val stop = r.col("stop_id"); val seq = r.col("stop_sequence")
@@ -84,7 +84,7 @@ class GtfsConverter(private val zip: File) {
             }
         }
 
-        // 5. Arrêts et regroupement en stations.
+        // 5. Stops, grouped into stations.
         val rawStops = mutableMapOf<String, RawStop>()
         reader("stops.txt").let { r ->
             val id = r.col("stop_id"); val name = r.col("stop_name"); val lat = r.col("stop_lat"); val lon = r.col("stop_lon")
@@ -98,7 +98,7 @@ class GtfsConverter(private val zip: File) {
         val usedStopIds = sequences.values.flatten().map { it.second }.toSet()
         val stationOf = StationClusterer(rawStops).cluster(usedStopIds)
 
-        // 6. Lignes.
+        // 6. Lines.
         val lines = routes.values.mapNotNull { route ->
             val directions = listOf("0", "1").mapNotNull { dir ->
                 val tripId = chosen[route.id to dir] ?: return@mapNotNull null
@@ -145,7 +145,7 @@ class GtfsConverter(private val zip: File) {
     private data class TripRow(val routeId: String, val directionId: String, val headsign: String)
 
     companion object {
-        /** Types GTFS de base et étendus (https://gtfs.org/schedule/reference/#routestxt). */
+        /** Basic and extended GTFS route types (https://gtfs.org/schedule/reference/#routestxt). */
         fun modeOf(type: Int): String? = when (type) {
             0, 5 -> TransportMode.TRAM
             1, 12 -> TransportMode.METRO
@@ -177,7 +177,7 @@ data class RawStop(val id: String, val name: String, val lat: Double, val lon: D
 
 data class Station(val id: String, val name: String, val lat: Double, val lon: Double)
 
-/** Regroupe les quais en stations : parent GTFS si présent, sinon même nom à moins de [radiusM] mètres. */
+/** Groups platforms into stations: GTFS parent if present, otherwise same name within [radiusM] meters. */
 class StationClusterer(private val stops: Map<String, RawStop>, private val radiusM: Double = 400.0) {
     fun cluster(stopIds: Set<String>): Map<String, Station> {
         val result = mutableMapOf<String, Station>()
@@ -196,7 +196,7 @@ class StationClusterer(private val stops: Map<String, RawStop>, private val radi
             c.add(stop)
             result[id] = Station(c.id, c.name, 0.0, 0.0)
         }
-        // Coordonnées finales des stations fusionnées : centre des quais.
+        // Final coordinates of merged stations: center of their platforms.
         val clusterById = byName.values.flatten().associateBy { it.id }
         return result.mapValues { (_, s) -> clusterById[s.id]?.let { Station(it.id, it.name, it.lat, it.lon) } ?: s }
     }

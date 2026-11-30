@@ -4,9 +4,9 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * Réseau de transport compact, produit par `tools/gtfs` à partir d'un GTFS officiel.
- * Une ligne a une ou deux directions, chacune étant la liste ordonnée des arrêts
- * de son parcours le plus complet. Les arrêts sont regroupés par station.
+ * Compact transit network, produced by `tools/gtfs` from an official GTFS feed.
+ * A line has one or two directions, each being the ordered list of stops
+ * of its most complete trip. Stops are grouped by station.
  */
 @Serializable
 data class Network(
@@ -30,7 +30,7 @@ data class Network(
     }
 }
 
-/** Origine des données ; l'attribution doit être affichée dans l'appli (licences ODbL, etc.). */
+/** Data origin; the attribution must be shown in the app (ODbL licenses, etc.). */
 @Serializable
 data class Source(
     val url: String,
@@ -47,8 +47,8 @@ data class Stop(
 )
 
 /**
- * @param mode code de [dev.chevrier.terminus.shared.TransportMode]
- * @param color couleur de fond au format `RRGGBB` (sans #), `textColor` celle du texte.
+ * @param mode a [dev.chevrier.terminus.shared.TransportMode] code
+ * @param color background color as `RRGGBB` (no #), `textColor` the text color.
  */
 @Serializable
 data class Line(

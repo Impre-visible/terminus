@@ -11,11 +11,11 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Tests sur le vrai réseau TCL de Lyon (data/networks/fr-lyon-tcl.json). */
+/** Tests on the real Lyon TCL network (data/networks/fr-lyon-tcl.json). */
 class ItineraryPlannerTest {
     private val index = NetworkIndex(Network.fromJson(File("../data/networks/fr-lyon-tcl.json").readText()))
 
-    /** Arrêt de ce nom desservi par la ligne donnée (plusieurs arrêts peuvent porter le même nom). */
+    /** Stop with this name served by the given line (several stops can share a name). */
     private fun stop(name: String, line: String) =
         index.searchStops(name).first { s -> s.name == name && index.linesAt(s.id).any { it.shortName == line } }.id
 
@@ -38,19 +38,19 @@ class ItineraryPlannerTest {
         assertEquals(1, best.transfers, describe(best))
         assertEquals("D", best.legs.first().line.shortName)
         assertTrue(best.legs.last().line.shortName in setOf("T1", "T4"), describe(best))
-        // Plusieurs variantes : via Guillotière (T1) ou via Charpennes (T1/T4).
+        // Several variants: via Guillotière (T1) or via Charpennes (T1/T4).
         val transferNames = plans.filter { it.transfers == 1 }.flatMap { p -> p.transferStops.map { index.stop(it)!!.name } }.toSet()
         assertTrue(transferNames.size >= 2, transferNames.toString())
     }
 
     @Test
     fun twoTransfersViaSaxeAndCharpennesIsProposed() {
-        // Trajet réel de Roméo : D jusqu'à Saxe-Gambetta, B jusqu'à Charpennes, puis T1 ou T4.
+        // Roméo's real commute: D to Saxe-Gambetta, B to Charpennes, then T1 or T4.
         val plans = index.itineraries(stop("Parilly", "D"), stop("Croix-Luizet", "T1"))
         val lines = plans.map { p -> p.legs.joinToString(">") { it.line.shortName } }
         println(lines)
         assertTrue(lines.any { it == "D>B>T1" || it == "D>B>T4" }, lines.toString())
-        // Les itinéraires sans bus passent avant ceux qui en prennent.
+        // Itineraries without a bus come before those that take one.
         val firstBus = plans.indexOfFirst { it.busLegs > 0 }
         assertTrue(firstBus == -1 || plans.drop(firstBus).all { it.busLegs > 0 }, lines.toString())
     }

@@ -17,7 +17,7 @@ application {
     applicationDefaultJvmArgs = listOf("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
 }
 
-// Les chemins passés en argument sont relatifs à la racine du dépôt.
+// Paths passed as arguments are relative to the repository root.
 tasks.named<JavaExec>("run") {
     workingDir = rootDir
 }

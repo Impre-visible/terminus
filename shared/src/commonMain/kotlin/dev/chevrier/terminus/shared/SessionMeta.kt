@@ -23,9 +23,9 @@ data class DeviceInfo(
 )
 
 /**
- * Contenu de meta.json. Les propriétés sont déclarées dans l'ordre alphabétique
- * pour reproduire les clés triées du prototype. `end` est absent tant que
- * l'enregistrement n'est pas terminé. Un fichier sans `schemaVersion` est en version 1.
+ * Contents of meta.json. Properties are declared in alphabetical order
+ * to reproduce the prototype's sorted keys. `end` is absent until the
+ * recording is finished. A file without `schemaVersion` is version 1.
  */
 @Serializable
 data class SessionMeta(
@@ -33,7 +33,7 @@ data class SessionMeta(
     @Serializable(with = UnixSecondsSerializer::class) val end: Double? = null,
     val locations: Int,
     val markers: Int,
-    /** Code de [TransportMode] ; absent dans les fichiers en version 1. */
+    /** [TransportMode] code; absent in version 1 files. */
     val mode: String? = null,
     val note: String,
     val schemaVersion: Int = 1,
@@ -57,7 +57,7 @@ data class SessionMeta(
 
         fun fromJson(text: String): SessionMeta = json.decodeFromString(serializer(), text)
 
-        /** Constructeur pratique pour Swift (les valeurs par défaut Kotlin n'y sont pas exportées). */
+        /** Convenience constructor for Swift (Kotlin default values are not exported there). */
         fun of(
             device: DeviceInfo,
             start: Double,
@@ -70,7 +70,7 @@ data class SessionMeta(
     }
 }
 
-/** Secondes Unix écrites en nombre JSON à 3 décimales, sans notation scientifique. */
+/** Unix seconds written as a JSON number with 3 decimals, without scientific notation. */
 object UnixSecondsSerializer : KSerializer<Double> {
     override val descriptor = PrimitiveSerialDescriptor("UnixSeconds", PrimitiveKind.DOUBLE)
 

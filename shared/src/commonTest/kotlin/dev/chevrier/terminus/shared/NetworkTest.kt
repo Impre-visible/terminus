@@ -60,10 +60,10 @@ class NetworkTest {
 
     @Test
     fun appDataEditsAndPersists() {
-        val t = Trip("t1", "Maison ⇄ Travail", "fr-test", "1", "3", lineId = "D", createdAt = 1.0)
+        val t = Trip("t1", "Home ⇄ Work", "fr-test", "1", "3", lineId = "D", createdAt = 1.0)
         var data = AppData.empty().upsert(t)
-        data = data.upsert(t.copy(name = "Travail"))
-        assertEquals(listOf("Travail"), data.trips.map { it.name })
+        data = data.upsert(t.copy(name = "Work"))
+        assertEquals(listOf("Work"), data.trips.map { it.name })
         data = data.withOneShot(OneShotAlert("fr-test", "2", createdAt = 2.0))
         val back = AppData.fromJsonOrEmpty(data.toJson())
         assertEquals(data, back)
@@ -73,7 +73,7 @@ class NetworkTest {
 
     @Test
     fun corruptedFileGivesEmptyData() {
-        assertEquals(AppData(), AppData.fromJsonOrEmpty("{pas du json"))
+        assertEquals(AppData(), AppData.fromJsonOrEmpty("{not json"))
         assertEquals(AppData(), AppData.fromJsonOrEmpty(null))
     }
 

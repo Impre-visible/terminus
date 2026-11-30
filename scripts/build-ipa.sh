@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Construit les IPA non signées des applis iOS (macOS + Xcode uniquement).
-# Usage : scripts/build-ipa.sh <version> <build> <dossier de sortie> <Scheme>...
-# Produit <dossier>/<Scheme>-<version>.ipa pour chaque scheme.
+# Builds unsigned IPAs of the iOS apps (macOS + Xcode only).
+# Usage: scripts/build-ipa.sh <version> <build> <output folder> <Scheme>...
+# Produces <folder>/<Scheme>-<version>.ipa for each scheme.
 set -euo pipefail
 
 VERSION="${1:?version}"
-BUILD="${2:?numéro de build}"
-OUT="${3:?dossier de sortie}"
+BUILD="${2:?build number}"
+OUT="${3:?output folder}"
 shift 3
-[ "$#" -gt 0 ] || { echo "au moins un scheme attendu"; exit 2; }
+[ "$#" -gt 0 ] || { echo "at least one scheme expected"; exit 2; }
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
@@ -34,5 +34,5 @@ for SCHEME in "$@"; do
   rm -rf "$STAGE" && mkdir -p "$STAGE/Payload"
   cp -R "build/ios/Build/Products/Release-iphoneos/$SCHEME.app" "$STAGE/Payload/"
   (cd "$STAGE" && zip -qry "$ROOT/$OUT/$SCHEME-$VERSION.ipa" Payload)
-  echo "IPA : $OUT/$SCHEME-$VERSION.ipa"
+  echo "IPA: $OUT/$SCHEME-$VERSION.ipa"
 done

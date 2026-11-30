@@ -47,7 +47,7 @@ class SchemaTest {
     fun altitudeAndBatteryRows() {
         assertEquals("1.000,-12.35,98.7654", AltitudeSample(1.0, -12.345678, 98.76543).toCsvRow())
         assertEquals("1.000,85,1,0", BatterySample(1.0, 85.0, 1, false).toCsvRow())
-        // Niveau inconnu : UIDevice renvoie -1, soit -100 %.
+        // Unknown level: UIDevice returns -1, i.e. -100 %.
         assertEquals("1.000,-100,0,1", BatterySample(1.0, -100.0, 0, true).toCsvRow())
     }
 
@@ -77,8 +77,8 @@ class SchemaTest {
     @Test
     fun badRowsAreRejected() {
         assertFailsWith<IllegalArgumentException> { LocationSample.fromCsv(listOf("1", "2")) }
-        assertFailsWith<IllegalArgumentException> { Marker.fromCsv(splitCsvLine("1.000,inconnu,,,")) }
-        // Fichiers des schémas 1 et 2 : 5 colonnes, sans mode.
+        assertFailsWith<IllegalArgumentException> { Marker.fromCsv(splitCsvLine("1.000,unknown,,,")) }
+        // Schema 1 and 2 files: 5 columns, no mode.
         assertEquals(Marker(1.0, MarkerKind.REPART, null, null, null), Marker.fromCsv(splitCsvLine("1.000,repart,,,")))
         assertTrue(splitCsvLine("1,2\r") == listOf("1", "2"))
     }

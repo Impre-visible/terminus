@@ -56,7 +56,7 @@ class SessionTest {
 
     @Test
     fun metaFromPrototypeWithoutSchemaVersion() {
-        // Fichier écrit par le prototype (JSONSerialization) : pas de schemaVersion, start en double complet.
+        // File written by the prototype (JSONSerialization): no schemaVersion, start as a full double.
         val text = """{"device":{"model":"iPhone","system":"iOS 18.1"},"locations":3,"markers":1,"note":"D","start":1732780800.123456}"""
         val meta = SessionMeta.fromJson(text)
         assertEquals(1, meta.schemaVersion)

@@ -3,7 +3,7 @@ package dev.chevrier.terminus.shared
 import java.io.File
 import java.util.zip.ZipFile
 
-/** Un enregistrement relu en objets typés. Les fichiers absents donnent des listes vides. */
+/** A recording read back as typed objects. Missing files give empty lists. */
 data class Recording(
     val name: String,
     val meta: SessionMeta?,
@@ -16,33 +16,33 @@ data class Recording(
 )
 
 /**
- * Relit un enregistrement exporté : un zip (tel que produit par le bouton Exporter,
- * avec ou sans dossier racine) ou un dossier.
+ * Reads back an exported recording: a zip (as produced by the Export button,
+ * with or without a root folder) or a folder.
  */
 object RecordingReader {
     fun read(path: File): Recording {
-        require(path.exists()) { "Introuvable : $path" }
+        require(path.exists()) { "Not found: $path" }
         val files: Map<String, String> = when {
             path.isDirectory -> readFolder(path)
             path.name.endsWith(".zip", ignoreCase = true) -> readZip(path)
-            else -> throw IllegalArgumentException("Ni dossier ni .zip : $path")
+            else -> throw IllegalArgumentException("Neither a folder nor a .zip: $path")
         }
         return parse(path.name.removeSuffix(".zip"), files)
     }
 
-    /** Analyse un enregistrement à partir du contenu texte de chaque fichier, indexé par nom. */
+    /** Parses a recording from the text content of each file, keyed by name. */
     fun parse(name: String, files: Map<String, String>): Recording {
         fun <T> table(file: String, header: List<String>, parse: (List<String>) -> T, legacy: List<String>? = null): List<T> {
             val text = files[file] ?: return emptyList()
             val lines = text.lineSequence().filter { it.isNotBlank() }.toList()
             if (lines.isEmpty()) return emptyList()
             val found = splitCsvLine(lines.first())
-            require(found == header || found == legacy) { "$file : en-tête inattendu $found, attendu $header" }
+            require(found == header || found == legacy) { "$file: unexpected header $found, expected $header" }
             return lines.drop(1).mapIndexed { i, line ->
                 try {
                     parse(splitCsvLine(line))
                 } catch (e: Exception) {
-                    throw IllegalArgumentException("$file ligne ${i + 2} : ${e.message}", e)
+                    throw IllegalArgumentException("$file line ${i + 2}: ${e.message}", e)
                 }
             }
         }
@@ -68,9 +68,9 @@ object RecordingReader {
         val source = if (direct.isNotEmpty()) {
             direct
         } else {
-            // Dossier parent contenant un unique sous-dossier d'enregistrement.
+            // Parent folder holding a single recording subfolder.
             val sub = dir.listFiles().orEmpty().filter { it.isDirectory }
-            require(sub.size == 1) { "Aucun fichier d'enregistrement dans $dir" }
+            require(sub.size == 1) { "No recording files in $dir" }
             sub.single().listFiles().orEmpty().filter { it.isFile && it.name in KNOWN }
         }
         return source.associate { it.name to it.readText() }

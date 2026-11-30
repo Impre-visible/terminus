@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Génère un export synthétique (zip) au format de Terminus Recorder, pour les tests et tools/inspect.
+"""Generates a synthetic export (zip) in the Terminus Recorder format, for the tests and tools/inspect.
 
-Scénario : 60 s de marche en surface, 4 min de métro sans GPS (2 arrêts), 60 s de remontée.
-Usage : python3 scripts/make-fixture.py shared/src/jvmTest/resources/sample-export.zip
+Scenario: 60 s walking above ground, 4 min of metro without GPS (2 stops), 60 s back up.
+Usage: python3 scripts/make-fixture.py shared/src/jvmTest/resources/sample-export.zip
 """
 import json, math, random, sys, zipfile
 
@@ -19,7 +19,7 @@ def csv(header, rows):
 
 files = {}
 
-# GPS : 1 Hz, coupé entre 60 s et 300 s (souterrain).
+# GPS: 1 Hz, cut between 60 s and 300 s (underground).
 loc = []
 lat, lon = 45.7606, 4.8574
 for i in range(int(DUR)):
@@ -32,7 +32,7 @@ for i in range(int(DUR)):
                 "0"])
 files["locations.csv"] = csv(["t","lat","lon","h_acc","alt","v_acc","speed","speed_acc","course","course_acc","stationary"], loc)
 
-# Motion : 20 Hz.
+# Motion: 20 Hz.
 mot = []
 for k in range(int(DUR * 20)):
     t = START + k / 20
@@ -52,7 +52,7 @@ alt = [[f(START + i, 3), f(-12.0 * min(max((i - 50) / 20, 0), 1) + (12.0 if i > 
        for i in range(int(DUR))]
 files["altitude.csv"] = csv(["t","rel_alt_m","pressure_kpa"], alt)
 
-# Métro puis correspondance en tram : le mode est noté à chaque « monte » (schéma 3).
+# Metro then a transfer to the tram: the mode is recorded on each "monte" (schema 3).
 mk = [(70, "monte", "metro"), (150, "a_quai", ""), (175, "repart", ""), (260, "monte", "tram"), (290, "descendu", "")]
 markers = [[f(START + t, 3), k, "", "", "", m] for t, k, m in mk]
 files["markers.csv"] = csv(["t","kind","lat","lon","h_acc","mode"], markers)

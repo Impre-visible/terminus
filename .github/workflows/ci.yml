@@ -29,6 +29,7 @@ jobs:
               - 'shared/**'
               - 'data/networks/**'
               - 'apps/ios/**'
+              - 'i18n/**'
               - 'scripts/*.sh'
               - 'gradle/**'
               - '*.gradle.kts'
@@ -38,6 +39,7 @@ jobs:
               - 'shared/**'
               - 'data/networks/**'
               - 'apps/android/**'
+              - 'i18n/**'
               - 'gradle/**'
               - '*.gradle.kts'
               - 'gradle.properties'
@@ -52,8 +54,10 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v6
+      - name: Translations up to date
+        run: python3 scripts/i18n.py --check
       - run: ./gradlew :shared:jvmTest :tools:inspect:build :tools:gtfs:build
-      - name: Inspect sur la fixture
+      - name: Inspect the fixture
         run: ./gradlew :tools:inspect:run --args="shared/src/jvmTest/resources/sample-export.zip"
 
   android:
@@ -68,7 +72,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v6
-      - name: SDK Android (plateforme 37.1)
+      - name: Android SDK (platform 37.1)
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null
       - name: Build APK
         run: scripts/build-apk.sh 0.0.0 "${{ github.run_number }}" build/apk
@@ -102,7 +106,7 @@ jobs:
       - run: brew install xcodegen
       - name: Build IPA
         run: scripts/build-ipa.sh 0.0.0 "${{ github.run_number }}" build/ipa Recorder Terminus
-      - name: Vérification IPA
+      - name: Verify IPA
         run: |
           scripts/verify-ipa.sh build/ipa/Recorder-0.0.0.ipa Recorder 0.0.0 "${{ github.run_number }}" background
           scripts/verify-ipa.sh build/ipa/Terminus-0.0.0.ipa Terminus 0.0.0 "${{ github.run_number }}"
