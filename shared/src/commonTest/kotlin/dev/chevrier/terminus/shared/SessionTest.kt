@@ -14,7 +14,7 @@ class SessionTest {
 
     @Test
     fun slugRemovesAccentsAndPunctuation() {
-        assertEquals("d-vers-gare-de-venissieux", SessionNaming.slug("D vers Gare de Vénissieux"))
+        assertEquals("d-to-gare-de-venissieux", SessionNaming.slug("D to Gare de Vénissieux"))
         assertEquals("t4-hopital-feyzin-vienne", SessionNaming.slug("T4 Hôpital Feyzin Vienne"))
         assertEquals("ca-c-est-l-ete--", SessionNaming.slug("Ça c'est l'été !"))
         assertEquals("", SessionNaming.slug(""))
@@ -28,14 +28,14 @@ class SessionTest {
 
     @Test
     fun folderName() {
-        assertEquals("2026-11-28_08-15-00_d-vers-gare-de-venissieux",
-            SessionNaming.folderName("2026-11-28_08-15-00", "D vers Gare de Vénissieux"))
+        assertEquals("2026-11-28_08-15-00_d-to-gare-de-venissieux",
+            SessionNaming.folderName("2026-11-28_08-15-00", "D to Gare de Vénissieux"))
         assertEquals("2026-11-28_08-15-00", SessionNaming.folderName("2026-11-28_08-15-00", ""))
     }
 
     @Test
     fun metaJsonWhileRecordingHasNoEnd() {
-        val meta = SessionMeta.of(DeviceInfo("iPhone", "iOS 26.1"), 1732780800.5, null, 0, 0, TransportMode.METRO, "D vers Gare de Vénissieux")
+        val meta = SessionMeta.of(DeviceInfo("iPhone", "iOS 26.1"), 1732780800.5, null, 0, 0, TransportMode.METRO, "D to Gare de Vénissieux")
         val json = meta.toJson()
         assertFalse(json.contains("\"end\""))
         assertTrue(json.contains("\"schemaVersion\": 3"))

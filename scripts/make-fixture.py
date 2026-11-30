@@ -9,7 +9,7 @@ import json, math, random, sys, zipfile
 random.seed(42)
 START = 1795850100.0  # 2026-11-28 08:15:00 Europe/Paris
 DUR = 360.0
-NAME = "2026-11-28_08-15-00_d-vers-gare-de-venissieux"
+NAME = "2026-11-28_08-15-00_d-to-gare-de-venissieux"
 
 def f(v, d):
     return f"{v:.{d}f}"
@@ -63,7 +63,7 @@ files["battery.csv"] = csv(["t","level_pct","state","low_power"], bat)
 files["meta.json"] = json.dumps({
     "device": {"model": "iPhone", "system": "iOS 26.1"},
     "end": float(f(START + DUR, 3)), "locations": len(loc), "markers": len(mk), "mode": "metro",
-    "note": "D vers Gare de Vénissieux", "schemaVersion": 3, "start": float(f(START, 3)),
+    "note": "D to Gare de Vénissieux", "schemaVersion": 3, "start": float(f(START, 3)),
 }, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:

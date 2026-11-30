@@ -8,7 +8,7 @@ The app disappears behind the system. It is rarely opened (detection is automati
 
 - Expression 2/10, motion 2/10, density 4/10.
 - Standard SwiftUI components: `NavigationStack` with a large title, `List` in `.insetGrouped` style, modal sheets (`.sheet`) with Cancel / Add, Live Activity and Time Sensitive notification for the alert.
-- No tab bar: only 2 destinations. Settings behind the top-right icon, "Remind me before a stop" as the main button at the bottom, under the thumb.
+- No tab bar: only 2 destinations. Settings behind the top-right icon, "Alert me before a stop" as the main button at the bottom, under the thumb.
 - A single strong gesture per screen: the large title "3 stops left" during a trip.
 
 ## Colors
@@ -28,9 +28,9 @@ SF Symbols only (`gearshape`, `bell`, `plus`, `chevron.right`, `tram.fill`). Hap
 
 ## Screens
 
-1. Home: monitoring status, list of trips (a trip covers both directions), "Remind me" button.
+1. Home: monitoring status, list of trips (a trip covers both directions), "Alert me before a stop" button.
 2. Add a trip: modal sheet, stops A and B, then the suggested itineraries (0, 1, 2 or more transfers, without buses first) to check: a trip keeps every variant taken depending on the day. Alert timing, and optionally an alert before each transfer.
-3. Trip in progress: number of stops left over the whole itinerary, line of the current leg, next transfer, list of stops, "Not my trip".
+3. Trip in progress: number of stops left over the whole itinerary, line of the current leg, next transfer, list of stops, "This Isn't My Trip".
 4. Alert: Time Sensitive notification and Live Activity on the lock screen.
 5. One-off: stop search with recent stops, never an empty search screen.
 

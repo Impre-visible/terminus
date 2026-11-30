@@ -11,5 +11,5 @@ These files are derived databases: under ODbL they stay under ODbL, and the attr
 Regenerate (Lyon example):
 
 ```bash
-./gradlew :tools:gtfs:run --args="--zip tcl.zip --id fr-lyon-tcl --name TCL --city Lyon --country FR --license ODbL-1.0 --attribution 'SYTRAL Mobilités, données TCL (ODbL)' --url https://transport.data.gouv.fr/datasets/horaires-theoriques-du-reseau-transports-en-commun-lyonnais --out data/networks/fr-lyon-tcl.json"
+./gradlew :tools:gtfs:run --args="--zip tcl.zip --id fr-lyon-tcl --name TCL --city Lyon --country FR --license ODbL-1.0 --attribution 'SYTRAL Mobilités, TCL data (ODbL)' --url https://transport.data.gouv.fr/datasets/horaires-theoriques-du-reseau-transports-en-commun-lyonnais --out data/networks/fr-lyon-tcl.json"
 ```

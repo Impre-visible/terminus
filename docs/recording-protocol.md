@@ -4,7 +4,7 @@ Goal: build a set of real, annotated trips (metro line D and tram T4 in Lyon) to
 
 ## During a trip
 
-1. **Before entering the station** (or boarding the bus): choose the mode (Metro, Tram, Bus, Train), type the trip (e.g. "D vers Gare de Vénissieux"), then **Start**. Allow location and motion the first time.
+1. **Before entering the station** (or boarding the bus): choose the mode (Metro, Tram, Bus, Train), type the trip (e.g. "D to Gare de Vénissieux"), then **Start**. Allow location and motion the first time.
 2. Phone in your pocket as usual. The screen can be locked.
 3. Tap the markers **as soon as possible**:
 
@@ -19,7 +19,7 @@ Goal: build a set of real, annotated trips (metro line D and tram T4 in Lyon) to
 
 ### With a transfer
 
-Keep **a single recording** from departure to arrival, for example "D Parilly → Guillotière puis T1 → Croix-Luizet". At the transfer, tap **Got off** when leaving the metro, walk (it is useful), then **Boarded** in the tram: Recorder asks you each time what you are boarding (Metro, Tram, Bus, Train). The walk and the wait on the platform are kept: they help learn to tell them apart from the ride on board.
+Keep **a single recording** from departure to arrival, for example "D Parilly → Guillotière then T1 → Croix-Luizet". At the transfer, tap **Got off** when leaving the metro, walk (it is useful), then **Boarded** in the tram: Recorder asks you each time what you are boarding (Metro, Tram, Bus, Train). The walk and the wait on the platform are kept: they help learn to tell them apart from the ride on board.
 
 The same guide is in the app ("?" button, shown on first launch). Each tap makes the phone vibrate: no need to look at the screen to know it was registered. A marker a few seconds late is still useful; a forgotten marker much less so, so tap anyway as soon as you remember.
 

@@ -35,3 +35,4 @@ Payload/
 
 # Misc
 *.log
+__pycache__/

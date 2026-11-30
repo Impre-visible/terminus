@@ -69,7 +69,7 @@ The source of truth is the Kotlin `shared` module (`Samples.kt`, `SessionMeta.kt
   "locations": 120,
   "markers": 5,
   "mode": "metro",
-  "note": "D vers Gare de Vénissieux",
+  "note": "D to Gare de Vénissieux",
   "schemaVersion": 3,
   "start": 1795850100.000
 }
