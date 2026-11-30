@@ -7,7 +7,7 @@ Appli iPhone et Android, gratuite et open source (dons par achats intégrés, `d
 - Réponses et docs en français, courtes. Jamais de tiret long (U+2014) dans le code, les commentaires ou les docs.
 - Commits en Conventional Commits, petits et fréquents.
 - Une branche par sujet, nommée selon son contenu (`feat/...`, `fix/...`, `docs/...`, `ci/...`), jamais `claude/...`. Chaque branche part en PR ; c'est Roméo qui relit et merge, jamais l'agent.
-- Le README est en anglais ; les autres docs en français.
+- Le README, les titres et les descriptions de PR sont en anglais ; les autres docs et les échanges avec Roméo en français.
 - **La CI est la vérité pour iOS.** Pas de Xcode local : tout changement Swift, `project.yml` ou cible iOS de Kotlin se valide en poussant et en lisant le job `ios`. Ne jamais déclarer un travail fini avec une CI rouge ou jamais lancée.
 - Le schéma de données vit dans `shared/src/commonMain` (source de vérité). Tout changement de colonne ou d'unité incrémente `SCHEMA_VERSION` et met à jour `docs/format-donnees.md`.
 - `commonMain` reste pur : pas d'`expect`/`actual` sans vraie nécessité.
