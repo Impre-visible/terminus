@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Cancel",
+  "common.delete": "Delete",
+  "common.later": "Later",
+  "common.edit": "Edit",
+  "common.export": "Export",
+  "common.stops": { "one": "{count} stop", "other": "{count} stops" },
+  "common.mode.metro": "Metro",
+  "common.mode.tram": "Tram",
+  "common.mode.bus": "Bus",
+  "common.mode.train": "Train",
+  "common.mode.ferry": "Ferry",
+  "common.mode.cable": "Funicular or cable car",
+  "common.marker.monte": "Boarded",
+  "common.marker.a_quai": "Stopped",
+  "common.marker.repart": "Departing",
+  "common.marker.descendu": "Got off",
+  "common.marker_hint.monte": "Doors close, you are on board",
+  "common.marker_hint.a_quai": "The vehicle comes to a stop at a station",
+  "common.marker_hint.repart": "The vehicle starts moving again",
+  "common.marker_hint.descendu": "You have stepped off"
+}
