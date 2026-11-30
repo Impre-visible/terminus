@@ -153,13 +153,18 @@ enum class MarkerKind(val code: String, val label: String, val hint: String) {
     }
 }
 
-/** Position vide (null) si aucun point GPS n'a encore été reçu. */
+/**
+ * Position vide (null) si aucun point GPS n'a encore été reçu.
+ * `mode` (code de [TransportMode]) n'est renseigné que pour [MarkerKind.MONTE] : le mode du
+ * véhicule dans lequel on monte, pour les trajets avec correspondances (schéma 3).
+ */
 data class Marker(
     val t: Double,
     val kind: MarkerKind,
     val lat: Double?,
     val lon: Double?,
     val hAcc: Double?,
+    val mode: String? = null,
 ) {
     fun toCsvRow(): String = row(
         Fmt.time(t),
@@ -167,19 +172,27 @@ data class Marker(
         lat?.let { Fmt.num(it, 7) } ?: "",
         lon?.let { Fmt.num(it, 7) } ?: "",
         hAcc?.let { Fmt.num(it, 1) } ?: "",
+        mode ?: "",
     )
+
+    val transportMode: TransportMode? get() = mode?.let { TransportMode.fromCode(it) }
 
     companion object {
         const val FILE_NAME = "markers.csv"
-        val HEADER = listOf("t", "kind", "lat", "lon", "h_acc")
+        val HEADER = listOf("t", "kind", "lat", "lon", "h_acc", "mode")
+        /** En-tête des schémas 1 et 2 (sans `mode`), toujours accepté en lecture. */
+        val LEGACY_HEADER = HEADER.dropLast(1)
         val csvHeader: String get() = HEADER.joinToString(",")
 
         fun fromCsv(f: List<String>): Marker {
-            f.checkSize(HEADER.size, FILE_NAME)
+            require(f.size == HEADER.size || f.size == LEGACY_HEADER.size) {
+                "$FILE_NAME : ${HEADER.size} colonnes attendues, ${f.size} reçues ($f)"
+            }
             return Marker(
                 Fmt.parseDouble(f[0]) ?: error("$FILE_NAME : t vide"),
                 MarkerKind.fromCode(f[1].trim()),
                 Fmt.parseDouble(f[2]), Fmt.parseDouble(f[3]), Fmt.parseDouble(f[4]),
+                f.getOrNull(5)?.trim()?.ifEmpty { null },
             )
         }
     }

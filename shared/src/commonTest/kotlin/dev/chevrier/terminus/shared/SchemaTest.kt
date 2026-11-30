@@ -12,7 +12,7 @@ class SchemaTest {
         assertEquals("t,ax,ay,az,gx,gy,gz,mx,my,mz,mag_acc", MotionSample.csvHeader)
         assertEquals("t,stationary,walking,running,automotive,cycling,unknown,confidence", ActivitySample.csvHeader)
         assertEquals("t,rel_alt_m,pressure_kpa", AltitudeSample.csvHeader)
-        assertEquals("t,kind,lat,lon,h_acc", Marker.csvHeader)
+        assertEquals("t,kind,lat,lon,h_acc,mode", Marker.csvHeader)
         assertEquals("t,level_pct,state,low_power", BatterySample.csvHeader)
     }
 
@@ -54,9 +54,10 @@ class SchemaTest {
     @Test
     fun markerWithAndWithoutLocation() {
         val with = Marker(2.0, MarkerKind.A_QUAI, 45.1, 4.2, 8.0)
-        assertEquals("2.000,a_quai,45.1000000,4.2000000,8.0", with.toCsvRow())
-        val without = Marker(3.0, MarkerKind.MONTE, null, null, null)
-        assertEquals("3.000,monte,,,", without.toCsvRow())
+        assertEquals("2.000,a_quai,45.1000000,4.2000000,8.0,", with.toCsvRow())
+        val without = Marker(3.0, MarkerKind.MONTE, null, null, null, "tram")
+        assertEquals("3.000,monte,,,,tram", without.toCsvRow())
+        assertEquals(TransportMode.TRAM, without.transportMode)
         assertEquals(without, Marker.fromCsv(splitCsvLine(without.toCsvRow())))
         assertEquals(listOf("monte", "a_quai", "repart", "descendu"), MarkerKind.entries.map { it.code })
     }
@@ -77,6 +78,8 @@ class SchemaTest {
     fun badRowsAreRejected() {
         assertFailsWith<IllegalArgumentException> { LocationSample.fromCsv(listOf("1", "2")) }
         assertFailsWith<IllegalArgumentException> { Marker.fromCsv(splitCsvLine("1.000,inconnu,,,")) }
+        // Fichiers des schémas 1 et 2 : 5 colonnes, sans mode.
+        assertEquals(Marker(1.0, MarkerKind.REPART, null, null, null), Marker.fromCsv(splitCsvLine("1.000,repart,,,")))
         assertTrue(splitCsvLine("1,2\r") == listOf("1", "2"))
     }
 }
