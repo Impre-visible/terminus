@@ -39,7 +39,8 @@ object Report {
         // Trous de GPS : entre le début et le premier point, entre deux points, puis jusqu'à la fin.
         val gaps = mutableListOf<Gap>()
         if (start != null) {
-            val times = listOf(start) + r.locations.map { it.t } + listOfNotNull(end)
+            // iOS livre parfois d'abord une position en cache datée d'avant le démarrage : ignorée.
+            val times = listOf(start) + r.locations.map { it.t }.filter { it >= start } + listOfNotNull(end)
             times.zipWithNext().forEach { (a, b) ->
                 if (b - a > GAP_THRESHOLD_S) gaps += Gap(a - start, b - a)
             }
@@ -96,8 +97,10 @@ object Report {
 
     /** Durée relative en m:ss.s */
     fun clock(seconds: Double): String {
-        val m = (seconds / 60).toInt()
-        val s = seconds - m * 60
-        return "$m:" + String.format(Locale.ROOT, "%04.1f", s)
+        val sign = if (seconds < 0) "-" else ""
+        val abs = kotlin.math.abs(seconds)
+        val m = (abs / 60).toInt()
+        val s = abs - m * 60
+        return "$sign$m:" + String.format(Locale.ROOT, "%04.1f", s)
     }
 }

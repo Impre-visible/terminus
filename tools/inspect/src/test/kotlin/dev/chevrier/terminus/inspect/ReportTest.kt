@@ -29,5 +29,6 @@ class ReportTest {
     fun clockFormat() {
         assertEquals("1:10.0", Report.clock(70.0))
         assertEquals("0:05.5", Report.clock(5.5))
+        assertEquals("-0:11.5", Report.clock(-11.5))
     }
 }
