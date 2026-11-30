@@ -29,7 +29,7 @@ SF Symbols only (`gearshape`, `bell`, `plus`, `chevron.right`, `tram.fill`). Hap
 ## Screens
 
 1. Home: monitoring status, list of trips (a trip covers both directions), "Alert me before a stop" button.
-2. Add a trip: modal sheet, stops A and B, then the suggested itineraries (0, 1, 2 or more transfers, without buses first) to check: a trip keeps every variant taken depending on the day. Alert timing, and optionally an alert before each transfer.
+2. Add a trip: modal sheet, stops A and B, then the suggested itineraries (0, 1, 2 or more transfers, without buses first) to check: a trip keeps every variant taken depending on the day. Alert timing (1 to 3 stops before), used both for the arrival and before the last stop of every leg when the trip has transfers.
 3. Trip in progress: number of stops left over the whole itinerary, line of the current leg, next transfer, list of stops, "This Isn't My Trip".
 4. Alert: Time Sensitive notification and Live Activity on the lock screen.
 5. One-off: stop search with recent stops, never an empty search screen.

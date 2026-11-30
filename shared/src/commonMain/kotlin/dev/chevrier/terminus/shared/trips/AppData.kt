@@ -22,7 +22,8 @@ data class Variant(val legs: List<LegRef>) {
  *   will recognize the one of the day
  * @param lineId legacy format (a single direct line), read through [effectiveVariants]
  * @param alertStopsBefore 1 = alert at the stop before arrival
- * @param alertBeforeTransfer also alert before each transfer
+ * @param alertBeforeTransfer kept for compatibility: transfer alerts are now always on, before the
+ *   last stop of every leg, with the same [alertStopsBefore] distance as the arrival alert
  */
 @Serializable
 data class Trip(
@@ -36,7 +37,7 @@ data class Trip(
     val active: Boolean = true,
     val createdAt: Double,
     val variants: List<Variant> = emptyList(),
-    val alertBeforeTransfer: Boolean = false,
+    val alertBeforeTransfer: Boolean = true,
 ) {
     /** Variants, converting the legacy single-line format. */
     val effectiveVariants: List<Variant>

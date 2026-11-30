@@ -15,7 +15,6 @@ struct TripEditorView: View {
     @State private var plans: [Itinerary] = []
     @State private var selected: [String] = []
     @State private var alertBefore = 1
-    @State private var alertBeforeTransfer = false
     @State private var loaded = false
 
     private var chosen: [Itinerary] { plans.filter { selected.contains($0.signature) } }
@@ -80,9 +79,6 @@ struct TripEditorView: View {
                     Stepper(value: $alertBefore, in: 1...3) {
                         LabeledContent(L10n.alertNotifyMe, value: L10n.alertStopsBefore(count: alertBefore))
                     }
-                    if chosen.contains(where: { $0.transfers > 0 }) {
-                        Toggle(L10n.alertBeforeTransfer, isOn: $alertBeforeTransfer)
-                    }
                 } header: {
                     Text(L10n.editorAlert)
                 } footer: {
@@ -118,7 +114,6 @@ struct TripEditorView: View {
             stopA = trip.stopA
             stopB = trip.stopB
             alertBefore = Int(trip.alertStopsBefore)
-            alertBeforeTransfer = trip.alertBeforeTransfer
             replan()
             selected = store.routes(for: trip).map(\.signature).filter { s in plans.contains { $0.signature == s } }
             if selected.isEmpty, let first = plans.first { selected = [first.signature] }
@@ -153,7 +148,8 @@ struct TripEditorView: View {
             active: trip?.active ?? true,
             createdAt: trip?.createdAt ?? Date().timeIntervalSince1970,
             variants: chosen.map { TripRoutes.shared.variant(itinerary: $0) },
-            alertBeforeTransfer: alertBeforeTransfer
+            // Transfer alerts are always on: the setting is kept in the data for compatibility.
+            alertBeforeTransfer: true
         ))
         Task { await Notifier.requestAuthorization() }
         dismiss()
