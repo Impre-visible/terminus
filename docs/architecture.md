@@ -72,3 +72,10 @@ Native apps in Kotlin and Jetpack Compose (Material 3, the phone's dynamic color
 - The Android modules are only included in the build if an SDK is configured: `./gradlew :shared:jvmTest` stays usable without an SDK.
 - Android Recorder: foreground service of type `location`, GPS at 1 Hz (`LocationManager`, without Google services), linear acceleration, gravity and magnetic field at 20 Hz, barometer, battery. Accelerations are converted to g and sensor timestamps to Unix seconds to stay comparable with the iPhone. Known differences: `activity.csv` stays empty (no equivalent of CMMotionActivity without Google services) and `stationary` is always 0.
 - Test APKs are signed with the debug key so they install directly; publishing on the Play Store will require a dedicated release key.
+
+## Trip in progress (background)
+
+"Try the alert" runs the same path a detected trip will take, so it works with the app in the background and the screen off.
+
+- **iOS**: `LiveTripController` (main actor) advances the trip. A `CLBackgroundActivitySession` plus a `CLLocationUpdate.liveUpdates` loop keeps the app alive while locked. Every alert (before the end of each leg and before the destination) is scheduled up front as a time-sensitive local notification, so it fires even if iOS suspends the app. The trip is mirrored in a Live Activity (`TripActivityAttributes` in `apps/ios/Common`, UI in the `TerminusWidgets` extension): lock screen banner, and a Dynamic Island showing the line and the number of stops left.
+- **Android**: `LiveTrip` holds the state, `LiveTripService` (foreground service, `specialUse` type) advances it. The notification is a Live Update on Android 16+ (`setRequestPromotedOngoing`, `ProgressStyle` with one segment per leg in the line color, status bar chip with the stops left through `setShortCriticalText`); older versions show it as a plain ongoing notification.
