@@ -59,8 +59,7 @@ struct TripDetailView: View {
                         NavigationLink {
                             LiveTripView(
                                 itinerary: route,
-                                alertStopsBefore: Int(trip.alertStopsBefore),
-                                alertBeforeTransfer: trip.alertBeforeTransfer
+                                alertStopsBefore: Int(trip.alertStopsBefore)
                             )
                         } label: {
                             Label(L10n.tripTryAlert, systemImage: "play.circle")
@@ -80,12 +79,6 @@ struct TripDetailView: View {
                         set: { store.update(trip, alertStopsBefore: $0) }
                     ), in: 1...3) {
                         LabeledContent(L10n.alertNotifyMe, value: L10n.alertStopsBefore(count: Int(trip.alertStopsBefore)))
-                    }
-                    if routes.contains(where: { $0.transfers > 0 }) {
-                        Toggle(L10n.alertBeforeTransfer, isOn: Binding(
-                            get: { trip.alertBeforeTransfer },
-                            set: { store.update(trip, alertBeforeTransfer: $0) }
-                        ))
                     }
                 } footer: {
                     Text(L10n.tripDetectionFooter)

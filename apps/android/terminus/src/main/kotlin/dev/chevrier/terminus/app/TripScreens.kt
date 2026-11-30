@@ -96,7 +96,6 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
     var stopA by rememberSaveable { mutableStateOf(existing?.stopA) }
     var stopB by rememberSaveable { mutableStateOf(existing?.stopB) }
     var alertBefore by rememberSaveable { mutableIntStateOf(existing?.alertStopsBefore ?: store.data.settings.defaultAlertStopsBefore) }
-    var alertBeforeTransfer by rememberSaveable { mutableStateOf(existing?.alertBeforeTransfer ?: false) }
     var picking by rememberSaveable { mutableStateOf<String?>(null) }
     var selected by rememberSaveable { mutableStateOf(existing?.let { t -> store.routes(t).map { it.signature } } ?: emptyList()) }
     val askNotifications = rememberNotificationPermission()
@@ -124,7 +123,7 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
         topBar = {
             BackTopBar(stringResource(if (existing == null) R.string.terminus_editor_new_title else R.string.terminus_editor_edit_title), onDone, icon = false) {
                 TextButton(enabled = canSave, onClick = {
-                    store.upsert(store.newTrip(name, a!!, b!!, chosen, alertBefore, alertBeforeTransfer, existing))
+                    store.upsert(store.newTrip(name, a!!, b!!, chosen, alertBefore, true, existing))
                     askNotifications()
                     onDone()
                 }) { Text(stringResource(if (existing == null) R.string.terminus_editor_add else R.string.terminus_editor_save)) }
@@ -178,12 +177,6 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
             item {
                 SectionTitle(stringResource(R.string.terminus_editor_alert))
                 AlertStepper(alertBefore) { alertBefore = it }
-                if (chosen.any { it.transfers > 0 }) {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.terminus_alert_before_transfer)) },
-                        trailingContent = { Switch(checked = alertBeforeTransfer, onCheckedChange = { alertBeforeTransfer = it }) },
-                    )
-                }
                 Hint(stringResource(R.string.terminus_editor_local_phone))
             }
         }
@@ -303,12 +296,6 @@ fun TripDetailScreen(store: AppStore, tripId: String, onBack: () -> Unit, onEdit
                     trailingContent = { Switch(checked = trip.active, onCheckedChange = { store.update(trip, active = it) }) },
                 )
                 AlertStepper(trip.alertStopsBefore) { store.update(trip, alertStopsBefore = it) }
-                if (routes.any { it.transfers > 0 }) {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.terminus_alert_before_transfer)) },
-                        trailingContent = { Switch(checked = trip.alertBeforeTransfer, onCheckedChange = { store.update(trip, alertBeforeTransfer = it) }) },
-                    )
-                }
                 Hint(stringResource(R.string.terminus_trip_detection_footer))
                 TextButton(onClick = { confirmDelete = true }, modifier = Modifier.padding(horizontal = 8.dp)) {
                     Text(stringResource(R.string.terminus_trip_delete), color = MaterialTheme.colorScheme.error)
@@ -366,7 +353,8 @@ fun LiveTripScreen(store: AppStore, tripId: String, variant: Int, onBack: () -> 
             delay(3000)
             current++
             val t = nextTransfer()
-            if (trip.alertBeforeTransfer && t != null && t.index - current == 1 && alertedTransfers.add(t.index)) {
+            // Before the last stop of every leg (each transfer), with the same distance as the arrival alert.
+            if (t != null && (t.index - current) in 1..maxOf(1, trip.alertStopsBefore) && alertedTransfers.add(t.index)) {
                 if (store.data.settings.vibrate) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 Notifier.transferAlert(context, store.stopName(t.value.stopId), itinerary.legs[t.value.leg + 1].line.shortName)
             }

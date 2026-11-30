@@ -9,7 +9,6 @@ struct LiveTripView: View {
 
     let itinerary: Itinerary
     let alertStopsBefore: Int
-    let alertBeforeTransfer: Bool
 
     /// One step = one stop of a leg. The last stop of a leg is a transfer.
     private struct Step: Hashable {
@@ -121,7 +120,8 @@ struct LiveTripView: View {
             try? await Task.sleep(for: .seconds(3))
             if Task.isCancelled { return }
             current += 1
-            if alertBeforeTransfer, let t = nextTransfer, t.index - current == 1, !alertedTransfers.contains(t.index) {
+            // Before the last stop of every leg (each transfer), with the same distance as the arrival alert.
+            if let t = nextTransfer, (1...max(1, alertStopsBefore)).contains(t.index - current), !alertedTransfers.contains(t.index) {
                 alertedTransfers.insert(t.index)
                 vibrate()
                 await Notifier.transferAlert(stopName: store.stopName(t.step.stopId), nextLine: itinerary.legs[t.step.leg + 1].line.shortName)
