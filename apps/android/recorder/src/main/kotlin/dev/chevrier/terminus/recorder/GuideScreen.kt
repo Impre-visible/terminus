@@ -21,7 +21,7 @@ import dev.chevrier.terminus.shared.MarkerKind
 @Composable
 fun GuideScreen(onClose: () -> Unit) {
     val markers = listOf(
-        MarkerKind.MONTE to "Dès que les portes se ferment et que tu es à bord.",
+        MarkerKind.MONTE to "Dès que les portes se ferment et que tu es à bord. Recorder te demande dans quoi tu montes.",
         MarkerKind.A_QUAI to "À chaque station, quand le véhicule est complètement immobile.",
         MarkerKind.REPART to "Quand il se remet à rouler après l'arrêt.",
         MarkerKind.DESCENDU to "Une fois sur le quai ou le trottoir d'arrivée.",
@@ -50,7 +50,7 @@ fun GuideScreen(onClose: () -> Unit) {
             markers.forEach { (kind, text) ->
                 item { ListItem(headlineContent = { Text(kind.label) }, supportingContent = { Text(text) }) }
             }
-            item { Para("Un repère en retard de quelques secondes reste utile. Si tu en rates un, touche-le dès que tu y penses.") }
+            item { Para("Avec une correspondance, garde le même enregistrement : Descendu en sortant, puis Monté dans le véhicule suivant. Un repère en retard de quelques secondes reste utile ; si tu en rates un, touche-le dès que tu y penses.") }
             item { Section("À l'arrivée") }
             item { Para("Touche Arrêter une fois sorti, puis Exporter pour envoyer le zip. Objectif : environ 10 trajets par ligne et par sens, en heures creuses et de pointe.") }
         }
