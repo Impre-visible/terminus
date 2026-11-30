@@ -7,6 +7,7 @@ struct ContentView: View {
     @State private var shareItem: ShareItem?
     @State private var showGuide = false
     @State private var choosingBoardingMode = false
+    @State private var pendingDelete: URL?
     @AppStorage("guideSeen") private var guideSeen = false
 
     private let modes: [TransportMode] = [.metro, .tram, .bus, .train]
@@ -93,6 +94,16 @@ struct ContentView: View {
                                 if let zip = recorder.zipFolder(url) { shareItem = ShareItem(url: zip) }
                             }
                             .buttonStyle(.bordered)
+                            if !recorder.isCurrent(url) {
+                                // buttonStyle explicite : sinon les deux boutons de la ligne se déclenchent ensemble.
+                                Button(role: .destructive) {
+                                    pendingDelete = url
+                                } label: {
+                                    Image(systemName: "trash")
+                                }
+                                .buttonStyle(.bordered)
+                                .accessibilityLabel("Supprimer")
+                            }
                         }
                     }
                     .onDelete { recorder.deleteSessions(at: $0) }
@@ -115,6 +126,16 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showGuide, onDismiss: { guideSeen = true }) {
                 GuideView()
+            }
+            .confirmationDialog(
+                "Supprimer cet enregistrement ?",
+                isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
+                titleVisibility: .visible,
+                presenting: pendingDelete
+            ) { url in
+                Button("Supprimer", role: .destructive) { recorder.deleteSession(url) }
+            } message: { url in
+                Text("\(url.lastPathComponent)\nPense à l'exporter avant si tu veux le garder.")
             }
             .confirmationDialog("Monté dans", isPresented: $choosingBoardingMode, titleVisibility: .visible) {
                 ForEach(modes, id: \.self) { mode in
