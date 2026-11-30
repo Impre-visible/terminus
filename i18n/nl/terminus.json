@@ -143,5 +143,8 @@
   "terminus.live.channel_name": "Rit bezig",
   "terminus.live.channel_description": "Resterende haltes tijdens een rit",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus gebruikt je locatie tijdens een rit om te weten waar je bent en je te waarschuwen vóór je halte.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus volgt je rit ook als je telefoon vergrendeld is, zodat je vóór je halte gewaarschuwd wordt."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus volgt je rit ook als je telefoon vergrendeld is, zodat je vóór je halte gewaarschuwd wordt.",
+  "terminus.live.activity_disabled": "Live-activiteiten staan uit voor Terminus: Instellingen > Terminus > Live-activiteiten.",
+  "terminus.live.activity_missing": "Deze installatie heeft geen module voor live-activiteiten. Installeer Terminus opnieuw en behoud de extensies als het installatieprogramma erom vraagt.",
+  "terminus.live.activity_failed": "De live-activiteit kon niet starten: {error}"
 }

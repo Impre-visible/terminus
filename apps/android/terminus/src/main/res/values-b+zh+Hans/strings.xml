@@ -80,6 +80,9 @@
     </plurals>
     <string name="terminus_itinerary_via">途经%1$s</string>
     <string name="terminus_itinerary_walk">站间步行</string>
+    <string name="terminus_live_activity_disabled">Terminus 的实时活动已关闭：设置 &gt; Terminus &gt; 实时活动。</string>
+    <string name="terminus_live_activity_failed">无法启动实时活动：%1$s</string>
+    <string name="terminus_live_activity_missing">此安装缺少实时活动模块。请重新安装 Terminus，安装程序询问时保留扩展。</string>
     <string name="terminus_live_arrived">已到达</string>
     <string name="terminus_live_background_hint">你可以锁定手机：实时活动和提醒会继续运行。</string>
     <string name="terminus_live_channel_description">行程中剩余的站点</string>

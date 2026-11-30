@@ -85,6 +85,9 @@
     </plurals>
     <string name="terminus_itinerary_via">via %1$s</string>
     <string name="terminus_itinerary_walk">a piedi tra le stazioni</string>
+    <string name="terminus_live_activity_disabled">Le attività in tempo reale sono disattivate per Terminus: Impostazioni &gt; Terminus &gt; Attività in tempo reale.</string>
+    <string name="terminus_live_activity_failed">Impossibile avviare l\'attività in tempo reale: %1$s</string>
+    <string name="terminus_live_activity_missing">Questa installazione non ha il modulo delle attività in tempo reale. Reinstalla Terminus e mantieni le estensioni se l\'installer lo chiede.</string>
     <string name="terminus_live_arrived">Arrivato</string>
     <string name="terminus_live_background_hint">Puoi bloccare il telefono: l\'Attività in tempo reale e gli avvisi continuano.</string>
     <string name="terminus_live_channel_description">Fermate rimanenti durante un tragitto</string>

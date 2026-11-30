@@ -143,5 +143,8 @@
   "terminus.live.channel_name": "Trajecte en curs",
   "terminus.live.channel_description": "Parades que queden durant un trajecte",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus fa servir la teva ubicació durant un trajecte per saber on ets i avisar-te abans de la teva parada.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continua seguint el teu trajecte amb el telèfon bloquejat per avisar-te abans de la teva parada."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continua seguint el teu trajecte amb el telèfon bloquejat per avisar-te abans de la teva parada.",
+  "terminus.live.activity_disabled": "Les activitats en directe estan desactivades per a Terminus: Configuració > Terminus > Activitats en directe.",
+  "terminus.live.activity_missing": "Aquesta instal·lació no té el mòdul d'activitat en directe. Reinstal·la Terminus i conserva les extensions si l'instal·lador ho demana.",
+  "terminus.live.activity_failed": "No s'ha pogut iniciar l'activitat en directe: {error}"
 }

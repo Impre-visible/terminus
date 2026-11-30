@@ -159,5 +159,8 @@
   "terminus.live.channel_name": "Маршрут триває",
   "terminus.live.channel_description": "Зупинки, що залишилися під час маршруту",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus використовує твоє місцезнаходження під час маршруту, щоб знати, де ти, і сповістити тебе перед твоєю зупинкою.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus продовжує відстежувати твій маршрут із заблокованим телефоном, щоб сповістити тебе перед твоєю зупинкою."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus продовжує відстежувати твій маршрут із заблокованим телефоном, щоб сповістити тебе перед твоєю зупинкою.",
+  "terminus.live.activity_disabled": "Активності наживо вимкнено для Terminus: Параметри > Terminus > Активності наживо.",
+  "terminus.live.activity_missing": "У цьому встановленні немає модуля активності наживо. Перевстанови Terminus і залиш розширення, якщо інсталятор запитає.",
+  "terminus.live.activity_failed": "Не вдалося запустити активність наживо: {error}"
 }

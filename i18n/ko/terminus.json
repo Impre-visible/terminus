@@ -135,5 +135,8 @@
   "terminus.live.channel_name": "이동 중",
   "terminus.live.channel_description": "이동 중 남은 정류장",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus는 이동 중 현재 위치를 파악하고 내릴 정류장 전에 알려 드리기 위해 위치를 사용해요.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus는 휴대폰이 잠겨 있어도 이동 경로를 계속 추적해 내릴 정류장 전에 알려 드려요."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus는 휴대폰이 잠겨 있어도 이동 경로를 계속 추적해 내릴 정류장 전에 알려 드려요.",
+  "terminus.live.activity_disabled": "Terminus의 실시간 현황이 꺼져 있습니다: 설정 > Terminus > 실시간 현황.",
+  "terminus.live.activity_missing": "이 설치에는 실시간 현황 모듈이 없습니다. Terminus를 다시 설치하고, 설치 프로그램이 물으면 확장 프로그램을 유지하세요.",
+  "terminus.live.activity_failed": "실시간 현황을 시작할 수 없습니다: {error}"
 }

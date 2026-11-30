@@ -16,6 +16,14 @@ struct LiveTripView: View {
     /// Changes at each alert, only when vibration is enabled.
     private var buzz: Int { store.data.settings.vibrate ? live.alertTick : 0 }
 
+    private func problemText(_ problem: LiveTripController.ActivityProblem) -> String {
+        switch problem {
+        case .disabled: L10n.liveActivityDisabled
+        case .missingExtension: L10n.liveActivityMissing
+        case .failed(let error): L10n.liveActivityFailed(error: error)
+        }
+    }
+
     var body: some View {
         List {
             if let leg = live.currentLeg, live.isRunning(itinerary) || live.itinerary?.signature == itinerary.signature {
@@ -42,7 +50,13 @@ struct LiveTripView: View {
                     .padding(.vertical, 4)
                     .listRowBackground(Color.clear)
                 } footer: {
-                    if live.running { Text(L10n.liveBackgroundHint) }
+                    VStack(alignment: .leading, spacing: 6) {
+                        if live.running { Text(L10n.liveBackgroundHint) }
+                        if let problem = live.activityProblem {
+                            Label(problemText(problem), systemImage: "exclamationmark.triangle")
+                                .foregroundStyle(.orange)
+                        }
+                    }
                 }
 
                 Section {

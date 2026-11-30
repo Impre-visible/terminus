@@ -143,5 +143,8 @@
   "terminus.live.channel_name": "Tragitto in corso",
   "terminus.live.channel_description": "Fermate rimanenti durante un tragitto",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus usa la tua posizione durante un tragitto per sapere dove sei e avvisarti prima della tua fermata.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continua a seguire il tuo tragitto con il telefono bloccato per avvisarti prima della tua fermata."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continua a seguire il tuo tragitto con il telefono bloccato per avvisarti prima della tua fermata.",
+  "terminus.live.activity_disabled": "Le attività in tempo reale sono disattivate per Terminus: Impostazioni > Terminus > Attività in tempo reale.",
+  "terminus.live.activity_missing": "Questa installazione non ha il modulo delle attività in tempo reale. Reinstalla Terminus e mantieni le estensioni se l'installer lo chiede.",
+  "terminus.live.activity_failed": "Impossibile avviare l'attività in tempo reale: {error}"
 }

@@ -80,6 +80,9 @@
     </plurals>
     <string name="terminus_itinerary_via">%1$s 경유</string>
     <string name="terminus_itinerary_walk">역 사이 도보 이동</string>
+    <string name="terminus_live_activity_disabled">Terminus의 실시간 현황이 꺼져 있습니다: 설정 &gt; Terminus &gt; 실시간 현황.</string>
+    <string name="terminus_live_activity_failed">실시간 현황을 시작할 수 없습니다: %1$s</string>
+    <string name="terminus_live_activity_missing">이 설치에는 실시간 현황 모듈이 없습니다. Terminus를 다시 설치하고, 설치 프로그램이 물으면 확장 프로그램을 유지하세요.</string>
     <string name="terminus_live_arrived">도착</string>
     <string name="terminus_live_background_hint">휴대폰을 잠가도 돼요. 실시간 현황과 알림은 계속 작동해요.</string>
     <string name="terminus_live_channel_description">이동 중 남은 정류장</string>

@@ -95,6 +95,9 @@
     </plurals>
     <string name="terminus_itinerary_via">přes %1$s</string>
     <string name="terminus_itinerary_walk">pěšky mezi stanicemi</string>
+    <string name="terminus_live_activity_disabled">Živé aktivity jsou pro Terminus vypnuté: Nastavení &gt; Terminus &gt; Živé aktivity.</string>
+    <string name="terminus_live_activity_failed">Živou aktivitu se nepodařilo spustit: %1$s</string>
+    <string name="terminus_live_activity_missing">Tato instalace nemá modul živé aktivity. Přeinstaluj Terminus a ponech rozšíření, pokud se instalátor zeptá.</string>
     <string name="terminus_live_arrived">Na místě</string>
     <string name="terminus_live_background_hint">Telefon můžeš zamknout: živá aktivita i upozornění poběží dál.</string>
     <string name="terminus_live_channel_description">Zbývající zastávky během trasy</string>

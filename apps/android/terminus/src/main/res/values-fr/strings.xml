@@ -85,6 +85,9 @@
     </plurals>
     <string name="terminus_itinerary_via">via %1$s</string>
     <string name="terminus_itinerary_walk">à pied entre stations</string>
+    <string name="terminus_live_activity_disabled">Les activités en direct sont désactivées pour Terminus : Réglages &gt; Terminus &gt; Activités en direct.</string>
+    <string name="terminus_live_activity_failed">L\'activité en direct n\'a pas pu démarrer : %1$s</string>
+    <string name="terminus_live_activity_missing">Cette installation n\'a pas le module d\'activité en direct. Réinstalle Terminus en gardant les extensions si l\'installateur le demande.</string>
     <string name="terminus_live_arrived">Arrivé</string>
     <string name="terminus_live_background_hint">Tu peux verrouiller ton téléphone : l\'activité en direct et les alertes continuent.</string>
     <string name="terminus_live_channel_description">Arrêts restants pendant un trajet</string>

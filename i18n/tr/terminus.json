@@ -143,5 +143,8 @@
   "terminus.live.channel_name": "Devam eden yolculuk",
   "terminus.live.channel_description": "Yolculuk sırasında kalan duraklar",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus, yolculuk sırasında nerede olduğunu bilmek ve durağından önce seni uyarmak için konumunu kullanır.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus, durağından önce seni uyarabilmek için telefon kilitliyken de yolculuğunu takip etmeye devam eder."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus, durağından önce seni uyarabilmek için telefon kilitliyken de yolculuğunu takip etmeye devam eder.",
+  "terminus.live.activity_disabled": "Terminus için Canlı Etkinlikler kapalı: Ayarlar > Terminus > Canlı Etkinlikler.",
+  "terminus.live.activity_missing": "Bu kurulumda Canlı Etkinlik modülü yok. Terminus'u yeniden yükle ve yükleyici sorarsa uzantıları koru.",
+  "terminus.live.activity_failed": "Canlı Etkinlik başlatılamadı: {error}"
 }

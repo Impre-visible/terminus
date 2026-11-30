@@ -143,5 +143,8 @@
   "terminus.live.channel_name": "Trip in progress",
   "terminus.live.channel_description": "Stops left during a trip",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus uses your location during a trip to know where you are and alert you before your stop.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus keeps following your trip with the phone locked so it can alert you before your stop."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus keeps following your trip with the phone locked so it can alert you before your stop.",
+  "terminus.live.activity_disabled": "Live Activities are turned off for Terminus: Settings > Terminus > Live Activities.",
+  "terminus.live.activity_missing": "This install has no Live Activity module. Reinstall Terminus and keep its app extensions if the installer asks.",
+  "terminus.live.activity_failed": "The Live Activity could not start: {error}"
 }

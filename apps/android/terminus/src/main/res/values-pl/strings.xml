@@ -95,6 +95,9 @@
     </plurals>
     <string name="terminus_itinerary_via">przez %1$s</string>
     <string name="terminus_itinerary_walk">przejście pieszo między stacjami</string>
+    <string name="terminus_live_activity_disabled">Aktywności na żywo są wyłączone dla Terminus: Ustawienia &gt; Terminus &gt; Aktywności na żywo.</string>
+    <string name="terminus_live_activity_failed">Nie udało się uruchomić aktywności na żywo: %1$s</string>
+    <string name="terminus_live_activity_missing">Ta instalacja nie ma modułu aktywności na żywo. Zainstaluj Terminus ponownie i zachowaj rozszerzenia, jeśli instalator zapyta.</string>
     <string name="terminus_live_arrived">Na miejscu</string>
     <string name="terminus_live_background_hint">Możesz zablokować telefon: aktywność na żywo i powiadomienia działają dalej.</string>
     <string name="terminus_live_channel_description">Pozostałe przystanki podczas trasy</string>

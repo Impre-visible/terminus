@@ -85,6 +85,9 @@
     </plurals>
     <string name="terminus_itinerary_via">%1$s üzerinden</string>
     <string name="terminus_itinerary_walk">istasyonlar arası yürüyüş</string>
+    <string name="terminus_live_activity_disabled">Terminus için Canlı Etkinlikler kapalı: Ayarlar &gt; Terminus &gt; Canlı Etkinlikler.</string>
+    <string name="terminus_live_activity_failed">Canlı Etkinlik başlatılamadı: %1$s</string>
+    <string name="terminus_live_activity_missing">Bu kurulumda Canlı Etkinlik modülü yok. Terminus\'u yeniden yükle ve yükleyici sorarsa uzantıları koru.</string>
     <string name="terminus_live_arrived">Varıldı</string>
     <string name="terminus_live_background_hint">Telefonunu kilitleyebilirsin: Canlı Etkinlik ve uyarılar devam eder.</string>
     <string name="terminus_live_channel_description">Yolculuk sırasında kalan duraklar</string>

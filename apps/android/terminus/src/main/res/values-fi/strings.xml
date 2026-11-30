@@ -85,6 +85,9 @@
     </plurals>
     <string name="terminus_itinerary_via">%1$s kautta</string>
     <string name="terminus_itinerary_walk">kävely asemien välillä</string>
+    <string name="terminus_live_activity_disabled">Live-toiminnot ovat pois päältä Terminukselle: Asetukset &gt; Terminus &gt; Live-toiminnot.</string>
+    <string name="terminus_live_activity_failed">Live-toimintoa ei voitu käynnistää: %1$s</string>
+    <string name="terminus_live_activity_missing">Tästä asennuksesta puuttuu live-toimintojen moduuli. Asenna Terminus uudelleen ja säilytä laajennukset, jos asennusohjelma kysyy.</string>
     <string name="terminus_live_arrived">Perillä</string>
     <string name="terminus_live_background_hint">Voit lukita puhelimen: Live-toiminto ja muistutukset jatkuvat.</string>
     <string name="terminus_live_channel_description">Jäljellä olevat pysäkit matkan aikana</string>

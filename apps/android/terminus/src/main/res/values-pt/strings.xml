@@ -85,6 +85,9 @@
     </plurals>
     <string name="terminus_itinerary_via">via %1$s</string>
     <string name="terminus_itinerary_walk">a pé entre estações</string>
+    <string name="terminus_live_activity_disabled">As atividades ao vivo estão desativadas para o Terminus: Ajustes &gt; Terminus &gt; Atividades ao vivo.</string>
+    <string name="terminus_live_activity_failed">Não foi possível iniciar a atividade ao vivo: %1$s</string>
+    <string name="terminus_live_activity_missing">Esta instalação não tem o módulo de atividade ao vivo. Reinstale o Terminus e mantenha as extensões se o instalador perguntar.</string>
     <string name="terminus_live_arrived">Chegou</string>
     <string name="terminus_live_background_hint">Você pode bloquear o celular: a Atividade ao Vivo e os alertas continuam.</string>
     <string name="terminus_live_channel_description">Paradas restantes durante um trajeto</string>

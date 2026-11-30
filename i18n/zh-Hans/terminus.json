@@ -135,5 +135,8 @@
   "terminus.live.channel_name": "行程进行中",
   "terminus.live.channel_description": "行程中剩余的站点",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus 在行程中使用你的位置，以了解你所在的位置，并在你到站前提醒你。",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus 会在手机锁定时继续跟踪你的行程，以便在你到站前提醒你。"
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus 会在手机锁定时继续跟踪你的行程，以便在你到站前提醒你。",
+  "terminus.live.activity_disabled": "Terminus 的实时活动已关闭：设置 > Terminus > 实时活动。",
+  "terminus.live.activity_missing": "此安装缺少实时活动模块。请重新安装 Terminus，安装程序询问时保留扩展。",
+  "terminus.live.activity_failed": "无法启动实时活动：{error}"
 }

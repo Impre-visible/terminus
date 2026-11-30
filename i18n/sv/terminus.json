@@ -143,5 +143,8 @@
   "terminus.live.channel_name": "Pågående resa",
   "terminus.live.channel_description": "Återstående hållplatser under en resa",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus använder din plats under en resa för att veta var du är och varna dig före din hållplats.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus fortsätter följa din resa när telefonen är låst så att den kan varna dig före din hållplats."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus fortsätter följa din resa när telefonen är låst så att den kan varna dig före din hållplats.",
+  "terminus.live.activity_disabled": "Live-aktiviteter är avstängda för Terminus: Inställningar > Terminus > Live-aktiviteter.",
+  "terminus.live.activity_missing": "Den här installationen saknar modulen för live-aktiviteter. Installera om Terminus och behåll tilläggen om installationsprogrammet frågar.",
+  "terminus.live.activity_failed": "Live-aktiviteten kunde inte starta: {error}"
 }
