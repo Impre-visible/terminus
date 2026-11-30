@@ -2,8 +2,8 @@ import Foundation
 import Observation
 import Shared
 
-/// État de l'appli : réseau embarqué et données de l'utilisateur, stockées en local
-/// dans Documents/terminus.json (format `AppData` du module Shared).
+/// App state: bundled network and user data, stored locally
+/// in Documents/terminus.json (`AppData` format from the Shared module).
 @MainActor
 @Observable
 final class AppStore {
@@ -29,7 +29,7 @@ final class AppStore {
         save(data.recordOpen())
     }
 
-    /// Vrai une seule fois, quand l'appli a déjà servi (règle partagée avec Android).
+    /// True only once, after the app has been used for a while (rule shared with Android).
     var shouldOfferDonation: Bool { DonationPolicy.shared.shouldOffer(data: data) }
 
     func markDonationOffered() { save(data.markDonationOffered()) }
@@ -37,7 +37,7 @@ final class AppStore {
     var trips: [Trip] { data.trips }
     var networkId: String { network?.id ?? "" }
 
-    // MARK: - Écriture
+    // MARK: - Writing
 
     private func save(_ new: AppData) {
         data = new
@@ -87,11 +87,11 @@ final class AppStore {
         )))
     }
 
-    // MARK: - Lecture du réseau
+    // MARK: - Network lookups
 
     func stop(_ id: String) -> Stop? { index?.stop(id: id) }
 
-    func stopName(_ id: String) -> String { stop(id)?.name ?? "Arrêt inconnu" }
+    func stopName(_ id: String) -> String { stop(id)?.name ?? L10n.stopUnknown }
 
     func line(_ id: String?) -> Line? { id.flatMap { index?.line(id: $0) } }
 
@@ -99,12 +99,12 @@ final class AppStore {
 
     func lines(at stopId: String) -> [Line] { index?.linesAt(stopId: stopId) ?? [] }
 
-    /// Itinéraires de `a` vers `b` : sans bus d'abord, puis le moins de correspondances (planificateur partagé).
+    /// Itineraries from `a` to `b`: bus-free first, then fewest transfers (shared planner).
     func itineraries(from a: String, to b: String) -> [Itinerary] {
         index?.itineraries(from: a, to: b, maxTransfers: 3, limit: 8) ?? []
     }
 
-    /// Itinéraires enregistrés d'un trajet (variantes), dans le sens A vers B.
+    /// Saved itineraries of a trip (variants), in the A to B direction.
     func routes(for trip: Trip) -> [Itinerary] {
         guard let index else { return [] }
         return TripRoutes.shared.itineraries(index: index, trip: trip)

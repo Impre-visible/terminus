@@ -1,5 +1,6 @@
 package dev.chevrier.terminus.app
 
+import dev.chevrier.terminus.R
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -56,6 +57,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.chevrier.terminus.shared.network.Stop
@@ -78,15 +81,15 @@ fun BackTopBar(title: String, onBack: () -> Unit, icon: Boolean = true, actions:
         title = { Text(title) },
         navigationIcon = {
             IconButton(onClick = onBack) {
-                if (icon) Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
-                else Icon(Icons.Default.Close, contentDescription = "Fermer")
+                if (icon) Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.terminus_a11y_back))
+                else Icon(Icons.Default.Close, contentDescription = stringResource(R.string.terminus_a11y_close))
             }
         },
         actions = { actions() },
     )
 }
 
-/** Création ou modification d'un trajet : arrêts A et B, puis une ou plusieurs variantes d'itinéraire. */
+/** Creates or edits a trip: stops A and B, then one or more itinerary variants. */
 @Composable
 fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
     var name by rememberSaveable { mutableStateOf(existing?.name.orEmpty()) }
@@ -100,7 +103,7 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
 
     val a = stopA
     val b = stopB
-    // Calcul seulement quand les arrêts changent.
+    // Computed only when the stops change.
     val plans = remember(a, b) { if (a != null && b != null && a != b) store.itineraries(a, b) else emptyList() }
     LaunchedEffect(plans) {
         selected = selected.filter { s -> plans.any { it.signature == s } }
@@ -109,7 +112,7 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
     val chosen = plans.filter { it.signature in selected }
 
     picking?.let { which ->
-        StopPickerScreen(store, title = if (which == "A") "Arrêt A" else "Arrêt B", onBack = { picking = null }) { stop ->
+        StopPickerScreen(store, title = stringResource(if (which == "A") R.string.terminus_editor_stop_a else R.string.terminus_editor_stop_b), onBack = { picking = null }) { stop ->
             if (which == "A") stopA = stop.id else stopB = stop.id
             picking = null
         }
@@ -119,12 +122,12 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
     val canSave = a != null && b != null && a != b && chosen.isNotEmpty()
     Scaffold(
         topBar = {
-            BackTopBar(if (existing == null) "Nouveau trajet" else "Modifier le trajet", onDone, icon = false) {
+            BackTopBar(stringResource(if (existing == null) R.string.terminus_editor_new_title else R.string.terminus_editor_edit_title), onDone, icon = false) {
                 TextButton(enabled = canSave, onClick = {
                     store.upsert(store.newTrip(name, a!!, b!!, chosen, alertBefore, alertBeforeTransfer, existing))
                     askNotifications()
                     onDone()
-                }) { Text(if (existing == null) "Ajouter" else "Enregistrer") }
+                }) { Text(stringResource(if (existing == null) R.string.terminus_editor_add else R.string.terminus_editor_save)) }
             }
         },
     ) { padding ->
@@ -133,8 +136,8 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Nom") },
-                    placeholder = { Text("Maison ⇄ Travail") },
+                    label = { Text(stringResource(R.string.terminus_editor_name)) },
+                    placeholder = { Text(stringResource(R.string.terminus_editor_name_example)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
                 )
@@ -142,21 +145,21 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
             item {
                 ListItem(
                     modifier = Modifier.clickable { picking = "A" },
-                    overlineContent = { Text("Arrêt A") },
-                    headlineContent = { Text(a?.let(store::stopName) ?: "Choisir un arrêt") },
+                    overlineContent = { Text(stringResource(R.string.terminus_editor_stop_a)) },
+                    headlineContent = { Text(a?.let(store::stopName) ?: stringResource(R.string.terminus_editor_choose_stop)) },
                 )
                 ListItem(
                     modifier = Modifier.clickable { picking = "B" },
-                    overlineContent = { Text("Arrêt B") },
-                    headlineContent = { Text(b?.let(store::stopName) ?: "Choisir un arrêt") },
+                    overlineContent = { Text(stringResource(R.string.terminus_editor_stop_b)) },
+                    headlineContent = { Text(b?.let(store::stopName) ?: stringResource(R.string.terminus_editor_choose_stop)) },
                 )
-                Hint("Un trajet vaut dans les deux sens : Terminus reconnaît l'aller et le retour.")
+                Hint(stringResource(R.string.terminus_editor_both_ways))
             }
             if (a != null && b != null) {
-                item { SectionTitle("Itinéraires") }
+                item { SectionTitle(stringResource(R.string.terminus_editor_routes)) }
                 when {
-                    a == b -> item { Hint("Choisis deux arrêts différents.") }
-                    plans.isEmpty() -> item { Hint("Aucun itinéraire trouvé entre ces deux arrêts.") }
+                    a == b -> item { Hint(stringResource(R.string.terminus_editor_same_stop)) }
+                    plans.isEmpty() -> item { Hint(stringResource(R.string.terminus_editor_no_route)) }
                     else -> {
                         items(plans, key = { it.signature }) { plan ->
                             val checked = plan.signature in selected
@@ -168,20 +171,20 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
                                 trailingContent = { Checkbox(checked = checked, onCheckedChange = null) },
                             )
                         }
-                        item { Hint("Coche tous ceux que tu prends selon les jours : Terminus reconnaîtra celui du moment.") }
+                        item { Hint(stringResource(R.string.terminus_editor_routes_footer)) }
                     }
                 }
             }
             item {
-                SectionTitle("Alerte")
+                SectionTitle(stringResource(R.string.terminus_editor_alert))
                 AlertStepper(alertBefore) { alertBefore = it }
                 if (chosen.any { it.transfers > 0 }) {
                     ListItem(
-                        headlineContent = { Text("Aussi avant chaque correspondance") },
+                        headlineContent = { Text(stringResource(R.string.terminus_alert_before_transfer)) },
                         trailingContent = { Switch(checked = alertBeforeTransfer, onCheckedChange = { alertBeforeTransfer = it }) },
                     )
                 }
-                Hint("Tes trajets restent sur ce téléphone.")
+                Hint(stringResource(R.string.terminus_editor_local_phone))
             }
         }
     }
@@ -190,7 +193,7 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
 @Composable
 fun AlertStepper(value: Int, onChange: (Int) -> Unit) {
     ListItem(
-        headlineContent = { Text("Me prévenir ${stopsText(value)} avant") },
+        headlineContent = { Text(pluralStringResource(R.plurals.terminus_alert_notify_me_stops_before, value, value)) },
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(enabled = value > 1, onClick = { onChange(value - 1) }) { Text("−") }
@@ -221,7 +224,7 @@ fun Hint(text: String) {
     )
 }
 
-/** Recherche d'arrêt par nom (sans accents), avec les lignes qui le desservent. */
+/** Stop search by name (accent-insensitive), with the lines serving each stop. */
 @Composable
 fun StopPickerScreen(store: AppStore, title: String, onBack: () -> Unit, onPick: (Stop) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
@@ -231,16 +234,16 @@ fun StopPickerScreen(store: AppStore, title: String, onBack: () -> Unit, onPick:
                 value = query,
                 onValueChange = { query = it },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                placeholder = { Text("Nom de l'arrêt") },
+                placeholder = { Text(stringResource(R.string.terminus_picker_prompt)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
             )
             val results = remember(query) { store.search(query) }
             LazyColumn {
                 if (query.isBlank()) {
-                    item { Hint("Tape le nom de l'arrêt, par exemple « Bellecour » ou « part dieu ».") }
+                    item { Hint(stringResource(R.string.terminus_picker_hint)) }
                 } else if (results.isEmpty()) {
-                    item { Hint("Aucun arrêt ne correspond à « $query ».") }
+                    item { Hint(stringResource(R.string.terminus_picker_no_match, query)) }
                 }
                 items(results, key = { it.id }) { stop ->
                     ListItem(
@@ -260,65 +263,70 @@ fun TripDetailScreen(store: AppStore, tripId: String, onBack: () -> Unit, onEdit
     var confirmDelete by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
-            BackTopBar(trip?.name ?: "Trajet", onBack) {
-                TextButton(onClick = onEdit, enabled = trip != null) { Text("Modifier") }
+            BackTopBar(trip?.name ?: stringResource(R.string.terminus_trip_title), onBack) {
+                TextButton(onClick = onEdit, enabled = trip != null) { Text(stringResource(R.string.common_edit)) }
             }
         },
     ) { padding ->
         if (trip == null) return@Scaffold
         val routes = store.routes(trip)
         LazyColumn(contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = 32.dp)) {
-            if (routes.isEmpty()) item { Hint("Plus aucun itinéraire ne relie ces arrêts. Modifie le trajet.") }
+            if (routes.isEmpty()) item { Hint(stringResource(R.string.terminus_trip_no_route)) }
             routes.forEachIndexed { n, route ->
-                item { SectionTitle(if (routes.size > 1) "Itinéraire ${n + 1}" else "Itinéraire") }
+                item { SectionTitle(if (routes.size > 1) stringResource(R.string.terminus_trip_route_number, "${n + 1}") else stringResource(R.string.terminus_trip_route)) }
                 route.legs.forEachIndexed { j, leg ->
                     item {
                         if (j > 0) {
                             val walk = leg.fromStop != route.legs[j - 1].toStop
-                            Hint(if (walk) "À pied jusqu'à ${store.stopName(leg.fromStop)}" else "Correspondance à ${store.stopName(leg.fromStop)}")
+                            Hint(stringResource(if (walk) R.string.terminus_trip_walk_to else R.string.terminus_trip_transfer_at, store.stopName(leg.fromStop)))
                         }
                         ListItem(
                             leadingContent = { LineBadge(leg.line, 40.dp) },
                             headlineContent = { Text("${store.stopName(leg.fromStop)} → ${store.stopName(leg.toStop)}") },
-                            supportingContent = { Text("vers ${leg.direction.headsign} · ${stopsText(leg.stopCount)}") },
+                            supportingContent = {
+                                Text(
+                                    stringResource(R.string.terminus_trip_towards, leg.direction.headsign) + " · " +
+                                        pluralStringResource(R.plurals.common_stops, leg.stopCount, leg.stopCount),
+                                )
+                            },
                         )
                     }
                 }
                 item {
-                    FilledTonalButton(onClick = { onLive(n) }, modifier = Modifier.padding(horizontal = 16.dp)) { Text("Essayer l'alerte") }
+                    FilledTonalButton(onClick = { onLive(n) }, modifier = Modifier.padding(horizontal = 16.dp)) { Text(stringResource(R.string.terminus_trip_try_alert)) }
                 }
             }
             item {
                 HorizontalDivider(Modifier.padding(vertical = 8.dp))
                 ListItem(
-                    headlineContent = { Text("Suivre ce trajet") },
+                    headlineContent = { Text(stringResource(R.string.terminus_trip_follow)) },
                     trailingContent = { Switch(checked = trip.active, onCheckedChange = { store.update(trip, active = it) }) },
                 )
                 AlertStepper(trip.alertStopsBefore) { store.update(trip, alertStopsBefore = it) }
                 if (routes.any { it.transfers > 0 }) {
                     ListItem(
-                        headlineContent = { Text("Aussi avant chaque correspondance") },
+                        headlineContent = { Text(stringResource(R.string.terminus_alert_before_transfer)) },
                         trailingContent = { Switch(checked = trip.alertBeforeTransfer, onCheckedChange = { store.update(trip, alertBeforeTransfer = it) }) },
                     )
                 }
-                Hint("La détection automatique arrive avec le moteur de détection. En attendant, « Essayer l'alerte » fait défiler les arrêts.")
+                Hint(stringResource(R.string.terminus_trip_detection_footer))
                 TextButton(onClick = { confirmDelete = true }, modifier = Modifier.padding(horizontal = 8.dp)) {
-                    Text("Supprimer le trajet", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.terminus_trip_delete), color = MaterialTheme.colorScheme.error)
                 }
             }
         }
         if (confirmDelete) {
             AlertDialog(
                 onDismissRequest = { confirmDelete = false },
-                title = { Text("Supprimer « ${trip.name} » ?") },
-                confirmButton = { TextButton(onClick = { store.delete(trip); confirmDelete = false; onBack() }) { Text("Supprimer") } },
-                dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Annuler") } },
+                title = { Text(stringResource(R.string.terminus_trip_delete_confirm, trip.name)) },
+                confirmButton = { TextButton(onClick = { store.delete(trip); confirmDelete = false; onBack() }) { Text(stringResource(R.string.common_delete)) } },
+                dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.common_cancel)) } },
             )
         }
     }
 }
 
-/** Une étape de simulation : un arrêt d'un tronçon ; la fin d'un tronçon est une correspondance. */
+/** One simulation step: a stop of a leg; the end of a leg is a transfer. */
 private data class Step(val stopId: String, val leg: Int, val isLegEnd: Boolean)
 
 private fun stepsOf(it: dev.chevrier.terminus.shared.network.Itinerary): List<Step> = buildList {
@@ -330,7 +338,7 @@ private fun stepsOf(it: dev.chevrier.terminus.shared.network.Itinerary): List<St
     }
 }
 
-/** Simulation : les arrêts défilent toutes les 3 s pour essayer les alertes (correspondances et arrivée). */
+/** Simulation: stops advance every 3 s to try the alerts (transfers and arrival). */
 @Composable
 fun LiveTripScreen(store: AppStore, tripId: String, variant: Int, onBack: () -> Unit) {
     val trip = store.trips.firstOrNull { it.id == tripId }
@@ -372,24 +380,24 @@ fun LiveTripScreen(store: AppStore, tripId: String, variant: Int, onBack: () -> 
 
     val transfer = nextTransfer()
     val status = when {
-        alertedFinal -> "Descends au prochain arrêt"
+        alertedFinal -> stringResource(R.string.terminus_live_get_off_next)
         transfer != null -> {
             val nextLine = itinerary.legs[transfer.value.leg + 1].line.shortName
-            if (transfer.index - current == 1) "Prochain arrêt : correspondance avec la ligne $nextLine"
-            else "Correspondance à ${store.stopName(transfer.value.stopId)} avec la ligne $nextLine"
+            if (transfer.index - current == 1) stringResource(R.string.terminus_live_next_transfer, nextLine)
+            else stringResource(R.string.terminus_live_transfer_at, store.stopName(transfer.value.stopId), nextLine)
         }
-        else -> "Je te préviens ${stopsText(trip.alertStopsBefore)} avant $destination"
+        else -> pluralStringResource(R.plurals.terminus_live_will_alert, trip.alertStopsBefore, trip.alertStopsBefore, destination)
     }
 
-    Scaffold(topBar = { BackTopBar("Simulation", onBack) }) { padding ->
+    Scaffold(topBar = { BackTopBar(stringResource(R.string.terminus_live_title), onBack) }) { padding ->
         LazyColumn(contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = 32.dp)) {
             item {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         LineBadge(leg.line, 32.dp)
-                        Text("vers ${leg.direction.headsign}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.terminus_trip_towards, leg.direction.headsign), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Text(if (left == 0) "Arrivé" else "Encore ${stopsText(left)}", style = MaterialTheme.typography.displaySmall)
+                    Text(if (left == 0) stringResource(R.string.terminus_live_arrived) else pluralStringResource(R.plurals.terminus_live_stops_left, left, left), style = MaterialTheme.typography.displaySmall)
                     Text(status, color = if (alertedFinal) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -412,13 +420,13 @@ fun LiveTripScreen(store: AppStore, tripId: String, variant: Int, onBack: () -> 
                     },
                     trailingContent = {
                         if (step.isLegEnd && step.leg < itinerary.legs.lastIndex) LineBadge(itinerary.legs[step.leg + 1].line, 24.dp)
-                        else if (i == current) Text("ici", style = MaterialTheme.typography.labelMedium)
+                        else if (i == current) Text(stringResource(R.string.terminus_live_here), style = MaterialTheme.typography.labelMedium)
                     },
                 )
             }
             item {
                 TextButton(onClick = onBack, modifier = Modifier.padding(8.dp)) {
-                    Text("Ce n'est pas mon trajet", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.terminus_live_not_my_trip), color = MaterialTheme.colorScheme.error)
                 }
             }
         }
@@ -428,7 +436,7 @@ fun LiveTripScreen(store: AppStore, tripId: String, variant: Int, onBack: () -> 
 @Composable
 fun OneShotScreen(store: AppStore, onBack: () -> Unit) {
     val askNotifications = rememberNotificationPermission()
-    StopPickerScreen(store, title = "Préviens-moi avant…", onBack = onBack) { stop ->
+    StopPickerScreen(store, title = stringResource(R.string.terminus_one_shot_picker_title), onBack = onBack) { stop ->
         store.setOneShot(stop.id)
         askNotifications()
         onBack()
@@ -442,52 +450,63 @@ fun SettingsScreen(store: AppStore, tipJar: TipJar, onBack: () -> Unit) {
     val version = remember {
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).let { "${it.versionName} (${it.longVersionCode})" } }.getOrDefault("?")
     }
-    Scaffold(topBar = { BackTopBar("Réglages", onBack) }) { padding ->
+    Scaffold(topBar = { BackTopBar(stringResource(R.string.terminus_settings_title), onBack) }) { padding ->
         LazyColumn(contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = 32.dp)) {
             store.network?.let { n ->
                 item {
-                    SectionTitle("Réseau")
-                    ListItem(headlineContent = { Text("${n.name}, ${n.city}") }, supportingContent = { Text("${n.lines.size} lignes, ${n.stops.size} arrêts") })
-                    Hint("D'autres villes arriveront avec le catalogue de réseaux.")
+                    SectionTitle(stringResource(R.string.terminus_settings_network))
+                    ListItem(headlineContent = { Text("${n.name}, ${n.city}") }, supportingContent = {
+                            Text(
+                                stringResource(
+                                    R.string.terminus_settings_network_counts,
+                                    pluralStringResource(R.plurals.terminus_settings_lines_count, n.lines.size, n.lines.size),
+                                    pluralStringResource(R.plurals.common_stops, n.stops.size, n.stops.size),
+                                ),
+                            )
+                        })
+                    Hint(stringResource(R.string.terminus_settings_network_footer))
                 }
             }
             item {
-                SectionTitle("Alertes")
+                SectionTitle(stringResource(R.string.terminus_settings_alerts))
                 AlertStepper(store.data.settings.defaultAlertStopsBefore) { store.updateSettings(defaultAlertStopsBefore = it) }
                 ListItem(
-                    headlineContent = { Text("Vibrer") },
+                    headlineContent = { Text(stringResource(R.string.terminus_settings_vibrate)) },
                     trailingContent = { Switch(checked = store.data.settings.vibrate, onCheckedChange = { store.updateSettings(vibrate = it) }) },
                 )
                 ListItem(
-                    headlineContent = { Text("Notifications") },
-                    supportingContent = { Text(if (Notifier.canNotify(context)) "Autorisées" else "Non autorisées") },
+                    headlineContent = { Text(stringResource(R.string.terminus_settings_notifications)) },
+                    supportingContent = { Text(stringResource(if (Notifier.canNotify(context)) R.string.terminus_settings_notifications_allowed else R.string.terminus_settings_notifications_denied)) },
                 )
             }
             item {
-                SectionTitle("Données")
-                ListItem(headlineContent = { Text("Stockage") }, supportingContent = { Text("Sur ce téléphone uniquement, aucun compte") })
+                SectionTitle(stringResource(R.string.terminus_settings_data))
+                ListItem(headlineContent = { Text(stringResource(R.string.terminus_settings_storage)) }, supportingContent = { Text(stringResource(R.string.terminus_settings_storage_phone)) })
                 TextButton(onClick = { confirmErase = true }, modifier = Modifier.padding(horizontal = 8.dp)) {
-                    Text("Effacer tous mes trajets", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.terminus_settings_erase_all), color = MaterialTheme.colorScheme.error)
                 }
             }
             item {
-                SectionTitle("Soutenir Terminus")
+                SectionTitle(stringResource(R.string.terminus_donation_title))
                 Column(Modifier.padding(horizontal = 16.dp)) { DonationContent(tipJar) }
             }
             item {
-                SectionTitle("À propos")
-                ListItem(headlineContent = { Text("Version") }, supportingContent = { Text(version) })
+                SectionTitle(stringResource(R.string.terminus_settings_about))
+                ListItem(headlineContent = { Text(stringResource(R.string.terminus_settings_version)) }, supportingContent = { Text(version) })
                 store.network?.source?.let { s ->
-                    ListItem(headlineContent = { Text("Données du réseau") }, supportingContent = { Text("${s.attribution}, licence ${s.license}") })
+                    ListItem(
+                        headlineContent = { Text(stringResource(R.string.terminus_settings_network_data)) },
+                        supportingContent = { Text(stringResource(R.string.terminus_settings_attribution, s.attribution, s.license)) },
+                    )
                 }
             }
         }
         if (confirmErase) {
             AlertDialog(
                 onDismissRequest = { confirmErase = false },
-                title = { Text("Effacer tous les trajets ?") },
-                confirmButton = { TextButton(onClick = { store.deleteAll(); confirmErase = false }) { Text("Effacer") } },
-                dismissButton = { TextButton(onClick = { confirmErase = false }) { Text("Annuler") } },
+                title = { Text(stringResource(R.string.terminus_settings_erase_confirm)) },
+                confirmButton = { TextButton(onClick = { store.deleteAll(); confirmErase = false }) { Text(stringResource(R.string.terminus_settings_erase)) } },
+                dismissButton = { TextButton(onClick = { confirmErase = false }) { Text(stringResource(R.string.common_cancel)) } },
             )
         }
     }

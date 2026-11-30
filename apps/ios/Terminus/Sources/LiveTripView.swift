@@ -1,8 +1,8 @@
 import Shared
 import SwiftUI
 
-/// Trajet en cours, sur plusieurs tronçons. Sans moteur de détection, les arrêts défilent en
-/// simulation (toutes les 3 s) pour essayer les alertes de correspondance et d'arrivée.
+/// Trip in progress, over several legs. Without a detection engine, stops advance in a
+/// simulation (every 3 s) to try the transfer and arrival alerts.
 struct LiveTripView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -11,7 +11,7 @@ struct LiveTripView: View {
     let alertStopsBefore: Int
     let alertBeforeTransfer: Bool
 
-    /// Une étape = un arrêt d'un tronçon. Le dernier arrêt d'un tronçon est une correspondance.
+    /// One step = one stop of a leg. The last stop of a leg is a transfer.
     private struct Step: Hashable {
         let stopId: String
         let leg: Int
@@ -28,7 +28,7 @@ struct LiveTripView: View {
         for (i, leg) in itinerary.legs.enumerated() {
             let ids = leg.stopIds
             for (k, id) in ids.enumerated() {
-                // L'arrêt de montée d'un tronçon suivant est déjà compté comme fin du précédent.
+                // The boarding stop of a following leg is already counted as the end of the previous one.
                 if i > 0 && k == 0 && id == itinerary.legs[i - 1].toStop { continue }
                 out.append(Step(stopId: id, leg: i, isLegEnd: k == ids.count - 1))
             }
@@ -41,21 +41,21 @@ struct LiveTripView: View {
     private var leg: Leg { itinerary.legs[legIndex] }
     private var destination: String { store.stopName(steps.last?.stopId ?? "") }
 
-    /// Prochaine correspondance encore devant nous, si elle existe.
+    /// Next transfer still ahead, if any.
     private var nextTransfer: (index: Int, step: Step)? {
         steps.enumerated().first { $0.offset >= current && $0.element.isLegEnd && $0.element.leg < itinerary.legs.count - 1 }
             .map { (index: $0.offset, step: $0.element) }
     }
 
     private var status: String {
-        if alertedFinal { return "Descends au prochain arrêt" }
+        if alertedFinal { return L10n.liveGetOffNext }
         if let t = nextTransfer {
             let nextLine = itinerary.legs[t.step.leg + 1].line.shortName
             return t.index - current == 1
-                ? "Prochain arrêt : correspondance avec la ligne \(nextLine)"
-                : "Correspondance à \(store.stopName(t.step.stopId)) avec la ligne \(nextLine)"
+                ? L10n.liveNextTransfer(line: nextLine)
+                : L10n.liveTransferAt(stop: store.stopName(t.step.stopId), line: nextLine)
         }
-        return "Je te préviens \(alertStopsBefore.stopsText) avant \(destination)"
+        return L10n.liveWillAlert(count: alertStopsBefore, destination: destination)
     }
 
     var body: some View {
@@ -64,11 +64,11 @@ struct LiveTripView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 8) {
                         LineBadge(line: leg.line)
-                        Text("vers \(leg.direction.headsign)")
+                        Text(L10n.tripTowards(headsign: leg.direction.headsign))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
-                    Text(left == 0 ? "Arrivé" : "Encore \(left.stopsText)")
+                    Text(left == 0 ? L10n.liveArrived : L10n.liveStopsLeft(count: left))
                         .font(.largeTitle.bold())
                         .monospacedDigit()
                         .contentTransition(.numericText())
@@ -98,17 +98,17 @@ struct LiveTripView: View {
                         if step.isLegEnd && step.leg < itinerary.legs.count - 1 {
                             LineBadge(line: itinerary.legs[step.leg + 1].line, size: 20)
                         } else if i == current {
-                            Text("ici").font(.footnote).foregroundStyle(.secondary)
+                            Text(L10n.liveHere).font(.footnote).foregroundStyle(.secondary)
                         }
                     }
                 }
             }
 
             Section {
-                Button("Ce n'est pas mon trajet", role: .destructive) { dismiss() }
+                Button(L10n.liveNotMyTrip, role: .destructive) { dismiss() }
             }
         }
-        .navigationTitle("Simulation")
+        .navigationTitle(L10n.liveTitle)
         .navigationBarTitleDisplayMode(.inline)
         .animation(.default, value: current)
         .sensoryFeedback(.impact(weight: .heavy), trigger: buzz)

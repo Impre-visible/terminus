@@ -17,7 +17,7 @@ struct TripDetailView: View {
                 let routes = store.routes(for: trip)
                 if routes.isEmpty {
                     Section {
-                        Text("Plus aucun itinéraire ne relie ces arrêts. Modifie le trajet.")
+                        Text(L10n.tripNoRoute)
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -27,8 +27,8 @@ struct TripDetailView: View {
                             if j > 0 {
                                 Label(
                                     leg.fromStop == route.legs[j - 1].toStop
-                                        ? "Correspondance à \(store.stopName(leg.fromStop))"
-                                        : "À pied jusqu'à \(store.stopName(leg.fromStop))",
+                                        ? L10n.tripTransferAt(stop: store.stopName(leg.fromStop))
+                                        : L10n.tripWalkTo(stop: store.stopName(leg.fromStop)),
                                     systemImage: "figure.walk"
                                 )
                                 .font(.subheadline)
@@ -49,7 +49,7 @@ struct TripDetailView: View {
                                     LineBadge(line: leg.line)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text("\(store.stopName(leg.fromStop)) → \(store.stopName(leg.toStop))")
-                                        Text("vers \(leg.direction.headsign) · \(Int(leg.stopCount).stopsText)")
+                                        Text(L10n.tripTowards(headsign: leg.direction.headsign) + " · " + L10n.commonStops(count: Int(leg.stopCount)))
                                             .font(.footnote)
                                             .foregroundStyle(.secondary)
                                     }
@@ -63,15 +63,15 @@ struct TripDetailView: View {
                                 alertBeforeTransfer: trip.alertBeforeTransfer
                             )
                         } label: {
-                            Label("Essayer l'alerte", systemImage: "play.circle")
+                            Label(L10n.tripTryAlert, systemImage: "play.circle")
                         }
                     } header: {
-                        Text(routes.count > 1 ? "Itinéraire \(i + 1)" : "Itinéraire")
+                        Text(routes.count > 1 ? L10n.tripRouteNumber(number: String(i + 1)) : L10n.tripRoute)
                     }
                 }
 
                 Section {
-                    Toggle("Suivre ce trajet", isOn: Binding(
+                    Toggle(L10n.tripFollow, isOn: Binding(
                         get: { trip.active },
                         set: { store.update(trip, active: $0) }
                     ))
@@ -79,33 +79,33 @@ struct TripDetailView: View {
                         get: { Int(trip.alertStopsBefore) },
                         set: { store.update(trip, alertStopsBefore: $0) }
                     ), in: 1...3) {
-                        LabeledContent("Me prévenir", value: "\(Int(trip.alertStopsBefore).stopsText) avant")
+                        LabeledContent(L10n.alertNotifyMe, value: L10n.alertStopsBefore(count: Int(trip.alertStopsBefore)))
                     }
                     if routes.contains(where: { $0.transfers > 0 }) {
-                        Toggle("Aussi avant chaque correspondance", isOn: Binding(
+                        Toggle(L10n.alertBeforeTransfer, isOn: Binding(
                             get: { trip.alertBeforeTransfer },
                             set: { store.update(trip, alertBeforeTransfer: $0) }
                         ))
                     }
                 } footer: {
-                    Text("La détection automatique arrive avec le moteur de détection. En attendant, « Essayer l'alerte » fait défiler les arrêts.")
+                    Text(L10n.tripDetectionFooter)
                 }
 
                 Section {
-                    Button("Supprimer le trajet", role: .destructive) { confirmDelete = true }
+                    Button(L10n.tripDelete, role: .destructive) { confirmDelete = true }
                 }
-                .confirmationDialog("Supprimer « \(trip.name) » ?", isPresented: $confirmDelete, titleVisibility: .visible) {
-                    Button("Supprimer", role: .destructive) {
+                .confirmationDialog(L10n.tripDeleteConfirm(name: trip.name), isPresented: $confirmDelete, titleVisibility: .visible) {
+                    Button(L10n.commonDelete, role: .destructive) {
                         store.delete(trip)
                         dismiss()
                     }
                 }
             }
         }
-        .navigationTitle(trip?.name ?? "Trajet")
+        .navigationTitle(trip?.name ?? L10n.tripTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            Button("Modifier") { showEdit = true }
+            Button(L10n.commonEdit) { showEdit = true }
                 .disabled(trip == nil)
         }
         .sheet(isPresented: $showEdit) { TripEditorView(trip: trip) }

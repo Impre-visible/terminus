@@ -19,7 +19,7 @@ class GtfsConverterTest {
         return f
     }
 
-    private val info = NetworkInfo("xx-test", "Test", "Ville", "FR", Source("https://example.org", "ODbL-1.0", "Test"))
+    private val info = NetworkInfo("xx-test", "Test", "City", "FR", Source("https://example.org", "ODbL-1.0", "Test"))
 
     @Test
     fun convertsLinesDirectionsAndMergesPlatforms() {
@@ -69,10 +69,10 @@ class GtfsConverterTest {
         assertEquals("metro", d.mode)
         assertEquals(2, d.directions.size)
         val name = n.stops.associate { it.id to it.name }
-        // Sens 0 : le voyage le plus long (m2) ; quais fusionnés entre les deux sens.
+        // Direction 0: the longest trip (m2); platforms merged across both directions.
         assertEquals(listOf("Gare", "Centre, Place", "Terminus Station"), d.directions[0].stopIds.map { name.getValue(it) })
         assertEquals(d.directions[0].stopIds.reversed(), d.directions[1].stopIds)
-        // « Gare » à 50 km n'est pas fusionnée avec l'autre « Gare ».
+        // The "Gare" 50 km away is not merged with the other "Gare".
         val bus = n.lines.single { it.shortName == "12" }
         assertEquals(2, bus.directions[0].stopIds.toSet().size)
         assertEquals("4B5563", bus.color)

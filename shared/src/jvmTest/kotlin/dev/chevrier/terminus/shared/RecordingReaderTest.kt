@@ -19,7 +19,7 @@ class RecordingReaderTest {
         assertEquals(listOf(MarkerKind.MONTE, MarkerKind.A_QUAI, MarkerKind.REPART, MarkerKind.MONTE, MarkerKind.DESCENDU),
             r.markers.map { it.kind })
         assertEquals(7, r.battery.size)
-        assertEquals("D vers Gare de Vénissieux", r.meta?.note)
+        assertEquals("D to Gare de Vénissieux", r.meta?.note)
         assertEquals(3, r.meta?.schemaVersion)
         assertEquals(listOf("metro", null, null, "tram", null), r.markers.map { it.mode })
         assertEquals(TransportMode.METRO, r.meta?.transportMode)
@@ -49,7 +49,7 @@ class RecordingReaderTest {
     fun zipEntriesAreInsideARootFolder() {
         ZipFile(fixture).use { zip ->
             val names = zip.entries().asSequence().map { it.name }.toList()
-            assertEquals(true, names.all { it.startsWith("2026-11-28_08-15-00_d-vers-gare-de-venissieux/") })
+            assertEquals(true, names.all { it.startsWith("2026-11-28_08-15-00_d-to-gare-de-venissieux/") })
         }
     }
 }

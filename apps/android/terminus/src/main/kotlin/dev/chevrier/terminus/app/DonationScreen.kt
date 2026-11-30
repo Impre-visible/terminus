@@ -1,5 +1,6 @@
 package dev.chevrier.terminus.app
 
+import dev.chevrier.terminus.R
 import android.app.Activity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -19,20 +20,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 
-private const val PITCH =
-    "Terminus est gratuit, sans publicité et open source. Si l'appli t'aide au quotidien, tu peux participer aux frais " +
-        "(comptes développeur, mise à jour des données des réseaux). C'est facultatif et ça ne change rien à l'appli."
-
-/** Contenu commun à l'invitation unique et à l'écran des Réglages. */
+/** Content shared by the one-time prompt and the Settings screen. */
 @Composable
 fun DonationContent(tipJar: TipJar) {
     val activity = LocalContext.current as? Activity
     LaunchedEffect(Unit) { tipJar.load() }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(PITCH, style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.terminus_donation_headline), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.terminus_donation_body), style = MaterialTheme.typography.bodyMedium)
         when {
-            tipJar.thanked -> Text("Merci beaucoup pour ton soutien !", color = MaterialTheme.colorScheme.primary)
+            tipJar.thanked -> Text(stringResource(R.string.terminus_donation_thanks), color = MaterialTheme.colorScheme.primary)
             tipJar.available -> tipJar.products.forEach { product ->
                 ListItem(
                     modifier = Modifier.clickable(enabled = activity != null) { activity?.let { tipJar.buy(it, product) } },
@@ -41,7 +40,7 @@ fun DonationContent(tipJar: TipJar) {
                 )
             }
             tipJar.loaded -> Text(
-                "Les dons seront possibles dans la version Play Store de Terminus.",
+                stringResource(R.string.terminus_donation_unavailable, "Play Store"),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             else -> CircularProgressIndicator(Modifier.padding(8.dp))
@@ -49,14 +48,14 @@ fun DonationContent(tipJar: TipJar) {
     }
 }
 
-/** Invitation affichée une seule fois. */
+/** Prompt shown only once. */
 @Composable
 fun DonationDialog(tipJar: TipJar, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Default.Favorite, contentDescription = null) },
-        title = { Text("Soutenir Terminus") },
+        title = { Text(stringResource(R.string.terminus_donation_title)) },
         text = { DonationContent(tipJar) },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(if (tipJar.thanked) "OK" else "Plus tard") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(if (tipJar.thanked) R.string.common_ok else R.string.common_later)) } },
     )
 }

@@ -3,23 +3,23 @@ package dev.chevrier.terminus.shared
 import kotlin.math.abs
 
 /**
- * Formatage des nombres des CSV, équivalent à `String(format: "%.Nf")` du prototype :
- * point décimal, nombre fixe de décimales, arrondi au plus proche (moitié vers le haut
- * en valeur absolue, sur la représentation décimale la plus courte du Double).
- * `nan`, `inf` et `-inf` sont écrits comme printf.
+ * Number formatting for the CSV files, equivalent to the prototype's `String(format: "%.Nf")`:
+ * decimal point, fixed number of decimals, round half up (in absolute value, on the
+ * shortest decimal representation of the Double).
+ * `nan`, `inf` and `-inf` are written like printf.
  */
 object Fmt {
-    /** Horodatage en secondes Unix, 3 décimales. */
+    /** Unix timestamp in seconds, 3 decimals. */
     fun time(t: Double): String = num(t, 3)
 
     fun num(value: Double, digits: Int): String {
-        require(digits in 0..15) { "digits hors limites : $digits" }
+        require(digits in 0..15) { "digits out of range: $digits" }
         if (value.isNaN()) return "nan"
         if (value.isInfinite()) return if (value > 0) "inf" else "-inf"
         val negative = value < 0.0 || (value == 0.0 && 1.0 / value < 0.0)
         val (intDigits, fracDigits) = decimalDigits(abs(value))
 
-        // Chiffres à conserver : partie entière + `digits` décimales, puis arrondi.
+        // Digits to keep: integer part + `digits` decimals, then round.
         val frac = fracDigits.padEnd(digits + 1, '0')
         val kept = (intDigits + frac.substring(0, digits)).toCharArray()
         if (frac[digits] >= '5') {
@@ -45,7 +45,7 @@ object Fmt {
         return if (digits == 0) sign + intPart else "$sign$intPart.$fracPart"
     }
 
-    /** Décompose un Double positif en chiffres entiers et décimaux, sans notation scientifique. */
+    /** Splits a positive Double into integer and fractional digits, without scientific notation. */
     private fun decimalDigits(v: Double): Pair<String, String> {
         val s = v.toString().lowercase()
         val ePos = s.indexOf('e')
@@ -61,7 +61,7 @@ object Fmt {
         }
     }
 
-    /** Lecture tolérante d'un champ numérique : vide devient null, `nan`/`inf` acceptés. */
+    /** Lenient numeric field parsing: empty becomes null, `nan`/`inf` accepted. */
     fun parseDouble(field: String): Double? = when (val f = field.trim()) {
         "" -> null
         "nan" -> Double.NaN
@@ -75,6 +75,6 @@ object Fmt {
     fun parseFlag(field: String): Boolean = when (field.trim()) {
         "1" -> true
         "0" -> false
-        else -> throw IllegalArgumentException("booléen attendu (0/1) : '$field'")
+        else -> throw IllegalArgumentException("expected a boolean (0/1): '$field'")
     }
 }

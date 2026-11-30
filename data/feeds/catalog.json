@@ -1,14 +1,14 @@
 {
  "generatedAt": "2026-11-28",
  "formatVersion": 1,
- "description": "Inventaire des GTFS statiques officiels (France, Europe, monde), vérifié le 28/11/2026. Les URL contenant une clé sont masquées (<CLÉ>).",
+ "description": "Inventory of official static GTFS feeds (France, Europe, world), checked on 28/11/2026. URLs containing a key are masked (<KEY>).",
  "feeds": [
   {
    "id": "fr-aixmarseille-amp",
    "region": "france",
    "country": "FR",
    "city": "Aix-en-Provence",
-   "network": "La Métropole Mobilité (tous réseaux AMP: RTM, Aix en bus, lecar, Les lignes de l'agglo...)",
+   "network": "La Métropole Mobilité (all AMP networks: RTM, Aix en bus, lecar, Les lignes de l'agglo...)",
    "modes": [
     "metro",
     "tram",
@@ -18,14 +18,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/0d9a808a-9a9b-4fa1-b04f-339bbf2cfeb1",
    "pageUrl": "https://transport.data.gouv.fr/datasets/reseaux-de-transports-en-commun-de-la-metropole-daix-marseille-provence-et-des-bouches-du-rhone",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": "2027-06-16",
    "sizeBytes": 34735903,
    "realtime": true,
    "verified": true,
-   "notes": "Référentiel complet de la Métropole Aix-Marseille-Provence, couvre Aix, Aubagne, Marseille. Doublonne les GTFS par réseau du même dataset. La source finale (Mecatran) porte une clé API publique dans l'URL: passer par l'URL data.gouv.fr."
+   "notes": "Complete Aix-Marseille-Provence Metropolis dataset, covers Aix, Aubagne, Marseille. Duplicates the per-network GTFS of the same dataset. The final source (Mecatran) carries a public API key in its URL: use the data.gouv.fr URL."
   },
   {
    "id": "fr-amiens-ametis",
@@ -39,14 +39,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/571e3014-066d-4bd6-9f73-fb8065c928c6",
    "pageUrl": "https://transport.data.gouv.fr/datasets/ametis",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-18",
    "validUntil": "2027-03-13",
    "sizeBytes": 2271115,
    "realtime": true,
    "verified": true,
-   "notes": "Deux GTFS: complet (TAD + scolaire + shapes) et un pour usage avec le GTFS-RT (80705)."
+   "notes": "Two GTFS: full (on-demand transport + school + shapes) and one for use with the GTFS-RT (80705)."
   },
   {
    "id": "fr-angers-irigo",
@@ -67,7 +67,7 @@
    "sizeBytes": 4788404,
    "realtime": true,
    "verified": true,
-   "notes": "Bacs fluviaux dans un dataset séparé."
+   "notes": "River ferries in a separate dataset."
   },
   {
    "id": "fr-annecy-sibra",
@@ -87,28 +87,28 @@
    "sizeBytes": 3415807,
    "realtime": false,
    "verified": true,
-   "notes": "Fenêtre courte (fin 2026-12-27). Aussi dans OùRA."
+   "notes": "Short window (ends 2026-12-27). Also in OùRA."
   },
   {
    "id": "fr-aubagne-lignesdelagglo",
    "region": "france",
    "country": "FR",
    "city": "Aubagne",
-   "network": "Les lignes de l'agglo (tram d'Aubagne)",
+   "network": "Les lignes de l'agglo (Aubagne tram)",
    "modes": [
     "tram",
     "bus"
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/cde22673-d7e4-4cbd-837f-3c8bd9fb2f9b",
    "pageUrl": "https://transport.data.gouv.fr/datasets/reseaux-de-transports-en-commun-de-la-metropole-daix-marseille-provence-et-des-bouches-du-rhone",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-10-30",
    "validUntil": "2027-01-03",
    "sizeBytes": 1148479,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS 'Agglobus' du dataset AMP. Fenêtre courte (fin 2027-01-03). La source finale (Mecatran) porte une clé API publique dans l'URL: passer par l'URL data.gouv.fr."
+   "notes": "'Agglobus' GTFS from the AMP dataset. Short window (ends 2027-01-03). The final source (Mecatran) carries a public API key in its URL: use the data.gouv.fr URL."
   },
   {
    "id": "fr-avignon-orizo",
@@ -122,14 +122,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/40b26c33-9be2-47ea-a46c-8bda9f63273e",
    "pageUrl": "https://transport.data.gouv.fr/datasets/reseau-orizo-grand-avignon",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-17",
    "validUntil": "2026-12-31",
    "sizeBytes": 2648413,
    "realtime": true,
    "verified": true,
-   "notes": "Validité courte (fin 2026-12-31)."
+   "notes": "Short validity (ends 2026-12-31)."
   },
   {
    "id": "fr-bayonne-txiktxak",
@@ -150,7 +150,7 @@
    "sizeBytes": 4874708,
    "realtime": true,
    "verified": true,
-   "notes": "Syndicat des mobilités Pays Basque-Adour. Tram'bus = BHNS. La source finale (Mecatran) porte une clé API publique dans l'URL: passer par l'URL data.gouv.fr."
+   "notes": "Syndicat des mobilités Pays Basque-Adour. Tram'bus = BRT. The final source (Mecatran) carries a public API key in its URL: use the data.gouv.fr URL."
   },
   {
    "id": "fr-besancon-ginko",
@@ -164,14 +164,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/e18e0aeb-8805-47fd-bcdb-c226d21c96fe",
    "pageUrl": "https://transport.data.gouv.fr/datasets/gtfs-et-siri-du-reseau-ginko-besancon-lignes-urbaines-et-periurbaines",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": "2027-07-04",
    "sizeBytes": 3545258,
    "realtime": false,
    "verified": true,
-   "notes": "Temps réel SIRI uniquement."
+   "notes": "Real-time in SIRI only."
   },
   {
    "id": "fr-bordeaux-tbm",
@@ -186,14 +186,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/10b87ffe-e6bb-494d-93df-bb6019e223d9",
    "pageUrl": "https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite",
-   "license": "Licence Ouverte 1.0 (Etalab)",
+   "license": "Licence Ouverte 1.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-28",
    "validUntil": "2027-07-02",
    "sizeBytes": 19575614,
    "realtime": true,
    "verified": true,
-   "notes": "Inclut BatCub (ferry) et scolaire. Licence Ouverte (fr-lo). Aussi présent dans l'agrégat NA Mobilités. La source finale (Mecatran) porte une clé API publique dans l'URL: passer par l'URL data.gouv.fr."
+   "notes": "Includes BatCub (ferry) and school services. Licence Ouverte (fr-lo). Also in the NA Mobilités aggregate. The final source (Mecatran) carries a public API key in its URL: use the data.gouv.fr URL."
   },
   {
    "id": "fr-brest-bibus",
@@ -208,14 +208,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/583d1419-058b-481b-b378-449cab744c82",
    "pageUrl": "https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-des-bus-et-tramways-circulant-sur-le-territoire-de-brest-metropole",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-20",
    "validUntil": "2027-01-03",
    "sizeBytes": 2110984,
    "realtime": true,
    "verified": true,
-   "notes": "Inclut le téléphérique urbain."
+   "notes": "Includes the urban cable car."
   },
   {
    "id": "fr-caen-twisto",
@@ -229,14 +229,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/a5a8f046-e282-4010-91c5-82bc1f70ff73",
    "pageUrl": "https://transport.data.gouv.fr/datasets/caen-la-mer-reseau-twisto-gtfs-siri-3",
-   "license": "Non spécifiée",
+   "license": "Not specified",
    "apiKeyRequired": false,
    "updated": "2026-09-08",
    "validUntil": "2026-12-31",
    "sizeBytes": 4359789,
    "realtime": false,
    "verified": true,
-   "notes": "Licence non spécifiée sur le PAN: clarifier avant usage. Dernière MAJ septembre 2026."
+   "notes": "Licence not specified on the national access point (transport.data.gouv.fr): clarify before use. Last update September 2026."
   },
   {
    "id": "fr-chambery-synchro",
@@ -256,7 +256,7 @@
    "sizeBytes": 1516227,
    "realtime": true,
    "verified": true,
-   "notes": "Validité courte (fin 2026-12-20). La source finale (Mecatran) porte une clé API publique dans l'URL: passer par l'URL data.gouv.fr."
+   "notes": "Short validity (ends 2026-12-20). The final source (Mecatran) carries a public API key in its URL: use the data.gouv.fr URL."
   },
   {
    "id": "fr-clermontferrand-t2c",
@@ -270,14 +270,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/08e7e625-12cb-4732-9b85-6ee50a7ce733",
    "pageUrl": "https://transport.data.gouv.fr/datasets/syndicat-mixte-des-transports-en-commun-de-lagglomeration-clermontoise-smtc-ac-reseau-t2c-gtfs-gtfs-rt",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-20",
    "validUntil": "2026-12-31",
    "sizeBytes": 5133273,
    "realtime": true,
    "verified": true,
-   "notes": "Deux ressources GTFS, une indisponible (83465). Tram sur pneus (Translohr). Validité courte."
+   "notes": "Two GTFS resources, one unavailable (83465). Rubber-tyred tram (Translohr). Short validity."
   },
   {
    "id": "fr-dijon-divia",
@@ -291,7 +291,7 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/e0dbd217-15cd-4e28-9459-211a27511a34",
    "pageUrl": "https://transport.data.gouv.fr/datasets/gtfs-diviamobilites",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-18",
    "validUntil": "2027-01-31",
@@ -339,7 +339,7 @@
    "sizeBytes": 2319116,
    "realtime": true,
    "verified": true,
-   "notes": "Validité courte (fin 2026-12-31)."
+   "notes": "Short validity (ends 2026-12-31)."
   },
   {
    "id": "fr-france-eurostar",
@@ -352,14 +352,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/bfd97acd-63f3-4ea4-bfe8-70e4c7fd8d13",
    "pageUrl": "https://transport.data.gouv.fr/datasets/eurostar-gtfs-plan-de-transport-et-temps-reel",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": "2027-02-25",
    "sizeBytes": 641053,
    "realtime": true,
    "verified": true,
-   "notes": "Paris, Lille. Opérateur privé."
+   "notes": "Paris, Lille. Private operator."
   },
   {
    "id": "fr-france-renfeave",
@@ -372,14 +372,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/eae0fa46-087a-4018-ada9-d8add124e635",
    "pageUrl": "https://transport.data.gouv.fr/datasets/horaires-ave-espagne-france",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": "2027-01-24",
    "sizeBytes": 8063,
    "realtime": true,
    "verified": true,
-   "notes": "Lyon/Marseille/Montpellier-Barcelone-Madrid."
+   "notes": "Lyon/Marseille/Montpellier-Barcelona-Madrid."
   },
   {
    "id": "fr-france-trenitalia",
@@ -392,7 +392,7 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/bdecea2c-ebc9-4f22-812d-927e4a2e4bad",
    "pageUrl": "https://transport.data.gouv.fr/datasets/horaires-des-trains-trenitalia-france",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": "2027-05-28",
@@ -421,7 +421,7 @@
    "sizeBytes": 5537593,
    "realtime": true,
    "verified": true,
-   "notes": "Feed national consolidé SNCF (trip_id stables, 'NewTripId'). Inclut cars TER et tram-trains. GTFS-RT trip updates/alerts via proxy PAN."
+   "notes": "Consolidated SNCF national feed (stable trip_id, 'NewTripId'). Includes TER coaches and tram-trains. GTFS-RT trip updates/alerts via the national access point (transport.data.gouv.fr) proxy."
   },
   {
    "id": "fr-grenoble-bastille",
@@ -441,7 +441,7 @@
    "sizeBytes": 3968,
    "realtime": false,
    "verified": true,
-   "notes": "Feed séparé, 1 ligne."
+   "notes": "Separate feed, 1 line."
   },
   {
    "id": "fr-grenoble-mreso",
@@ -462,7 +462,7 @@
    "sizeBytes": 6133106,
    "realtime": true,
    "verified": true,
-   "notes": "Téléphérique de la Bastille dans un feed séparé (fr-grenoble-bastille). Validité courte (fin 2026-12-31)."
+   "notes": "Bastille cable car in a separate feed (fr-grenoble-bastille). Short validity (ends 2026-12-31)."
   },
   {
    "id": "fr-larochelle-yelo",
@@ -483,7 +483,7 @@
    "sizeBytes": 2000767,
    "realtime": true,
    "verified": true,
-   "notes": "Publié par NA Mobilités. Bus de mer inclus."
+   "notes": "Published by NA Mobilités. Sea buses included."
   },
   {
    "id": "fr-lehavre-lia",
@@ -519,14 +519,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/dee9adc5-044c-4f68-9cd3-eefbdf7a6abd",
    "pageUrl": "https://transport.data.gouv.fr/datasets/gtfs-du-reseau-des-transports-bus-et-tramway-setram-circulant-sur-le-territoire-le-mans-metropole",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": "2027-02-21",
    "sizeBytes": 2636472,
    "realtime": true,
    "verified": true,
-   "notes": "La source finale (Mecatran) porte une clé API publique dans l'URL: passer par l'URL data.gouv.fr."
+   "notes": "The final source (Mecatran) carries a public API key in its URL: use the data.gouv.fr URL."
   },
   {
    "id": "fr-lens-tadao",
@@ -547,7 +547,7 @@
    "sizeBytes": 19124136,
    "realtime": true,
    "verified": true,
-   "notes": "Couvre Lens, Béthune, Liévin, Hénin (Artois). BHNS Bulles."
+   "notes": "Covers Lens, Béthune, Liévin, Hénin (Artois). Bulles BRT."
   },
   {
    "id": "fr-lille-ilevia",
@@ -562,14 +562,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/c9e5dd3f-8eed-4ad7-aec2-915240599cf6",
    "pageUrl": "https://transport.data.gouv.fr/datasets/ilevia-localisation-des-arrets-bus-metro-et-tram-gtfs",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": "2027-08-29",
    "sizeBytes": 9835286,
    "realtime": true,
    "verified": true,
-   "notes": "Source media.ilevia.fr. GTFS-RT et SIRI via proxy PAN."
+   "notes": "Source media.ilevia.fr. GTFS-RT and SIRI via the national access point (transport.data.gouv.fr) proxy."
   },
   {
    "id": "fr-limoges-tcl",
@@ -589,7 +589,7 @@
    "sizeBytes": 2586834,
    "realtime": false,
    "verified": true,
-   "notes": "Publié par NA Mobilités (agrégateur régional). Trolleybus."
+   "notes": "Published by NA Mobilités (regional aggregator). Trolleybus."
   },
   {
    "id": "fr-lorient-izilo",
@@ -603,14 +603,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/c32dc40b-3538-4796-a6c6-fd239d6c1364",
    "pageUrl": "https://transport.data.gouv.fr/datasets/horaires-theoriques-du-reseau-izilo-format-gtfs-de-lorient-agglomeration",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-09-18",
    "validUntil": "2027-01-03",
    "sizeBytes": 3812317,
    "realtime": true,
    "verified": true,
-   "notes": "Batobus inclus."
+   "notes": "Batobus included."
   },
   {
    "id": "fr-lyon-tcl",
@@ -626,14 +626,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/2f1e1bfc-d378-4e3d-a175-e26f14abc3e6",
    "pageUrl": "https://transport.data.gouv.fr/datasets/horaires-theoriques-du-reseau-transports-en-commun-lyonnais",
-   "license": "Licence Mobilités (variante ODbL, ex-licence IDFM)",
+   "license": "Licence Mobilités (ODbL variant, formerly IDFM licence)",
    "apiKeyRequired": false,
    "updated": "2025-01-22",
    "validUntil": "2022-07-12",
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "INUTILISABLE: la ressource officielle (download.data.grandlyon.com) répond 401 et est marquée indisponible sur le PAN, données périmées (fin 2022). Seul un 'GTFS modifié' Google de juillet 2024 subsiste (obsolète, URL avec clé API). Données TCL désormais derrière compte data.grandlyon.com (licence Mobilités). Terminus utilise l'export ODbL listé sur transport.data.gouv.fr (« GTFS modifié »), à jour au 28/11/2026 : voir data/networks."
+   "notes": "UNUSABLE: the official resource (download.data.grandlyon.com) returns 401 and is marked unavailable on the national access point (transport.data.gouv.fr), data expired (end 2022). Only a Google 'modified GTFS' from July 2024 remains (obsolete, URL with API key). TCL data now behind a data.grandlyon.com account (Licence Mobilités). Terminus uses the ODbL export listed on transport.data.gouv.fr (\"GTFS modifié\"), up to date as of 28/11/2026: see data/networks."
   },
   {
    "id": "fr-marseille-rtm",
@@ -649,14 +649,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/7eef6ec9-9ebb-44f2-becb-2efc522522d6",
    "pageUrl": "https://transport.data.gouv.fr/datasets/reseaux-de-transports-en-commun-de-la-metropole-daix-marseille-provence-et-des-bouches-du-rhone",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": "2027-01-26",
    "sizeBytes": 8866314,
    "realtime": true,
    "verified": true,
-   "notes": "Dataset AMP multi-fichiers (un GTFS par réseau). Voir aussi fr-aixmarseille-amp pour le référentiel complet. La source finale (Mecatran) porte une clé API publique dans l'URL: passer par l'URL data.gouv.fr."
+   "notes": "Multi-file AMP dataset (one GTFS per network). See also fr-aixmarseille-amp for the complete dataset. The final source (Mecatran) carries a public API key in its URL: use the data.gouv.fr URL."
   },
   {
    "id": "fr-metz-lemet",
@@ -670,14 +670,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/92af6161-1b1a-4e0b-8f60-d97f213d993a",
    "pageUrl": "https://transport.data.gouv.fr/datasets/fichiers-gtfs-eurometropole-de-metz",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": "2026-12-27",
    "sizeBytes": 6971162,
    "realtime": true,
    "verified": true,
-   "notes": "Mettis = BHNS. Fenêtre courte (fin 2026-12-27)."
+   "notes": "Mettis = BRT. Short window (ends 2026-12-27)."
   },
   {
    "id": "fr-montpellier-tam",
@@ -698,7 +698,7 @@
    "sizeBytes": 7522491,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS commun urbain et suburbain."
+   "notes": "Shared urban and suburban GTFS."
   },
   {
    "id": "fr-mulhouse-solea",
@@ -712,14 +712,14 @@
    ],
    "gtfsUrl": "https://transport.data.gouv.fr/resources/80787/download",
    "pageUrl": "https://transport.data.gouv.fr/datasets/fr-200052264-t0014-0000-1",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-18",
    "validUntil": "2027-06-25",
    "sizeBytes": 4354282,
    "realtime": true,
    "verified": true,
-   "notes": "Deux datasets Soléa (un avec tram-train, 80492). Aussi dans l'agrégat Grand Est."
+   "notes": "Two Soléa datasets (one with tram-train, 80492). Also in the Grand Est aggregate."
   },
   {
    "id": "fr-nancy-stan",
@@ -733,14 +733,14 @@
    ],
    "gtfsUrl": "https://transport.data.gouv.fr/resources/83710/download",
    "pageUrl": "https://transport.data.gouv.fr/datasets/fr-200052264-t0034-0000-1",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-10-28",
    "validUntil": "2027-02-24",
    "sizeBytes": 6184468,
    "realtime": true,
    "verified": true,
-   "notes": "Plus de tram depuis 2023 (ligne 1 en trolleybus/BHNS). Réseau SUB séparé (80431)."
+   "notes": "No tram since 2023 (line 1 as trolleybus/BRT). Separate SUB network (80431)."
   },
   {
    "id": "fr-nantes-naolib",
@@ -756,14 +756,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/65bdd7e4-a8e7-4a54-893a-808e71c34d68",
    "pageUrl": "https://transport.data.gouv.fr/datasets/reseau-de-transports-collectifs-naolib",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": "2027-02-28",
    "sizeBytes": 23454390,
    "realtime": true,
    "verified": true,
-   "notes": "Inclut Busway/Chronobus et Navibus. Aussi dans l'agrégat Destineo Pays de la Loire."
+   "notes": "Includes Busway/Chronobus and Navibus. Also in the Destineo Pays de la Loire aggregate."
   },
   {
    "id": "fr-nice-cpzou",
@@ -776,14 +776,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/764d6d5b-d04e-4aa7-94b7-f8b2274d2964",
    "pageUrl": "https://transport.data.gouv.fr/datasets/zou",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-16",
    "validUntil": "2027-06-11",
    "sizeBytes": 177543,
    "realtime": true,
    "verified": true,
-   "notes": "Ligne Nice-Digne."
+   "notes": "Nice-Digne line."
   },
   {
    "id": "fr-nice-lignesdazur",
@@ -797,7 +797,7 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/f5678ab2-c863-4b48-ba1f-9021c7d97634",
    "pageUrl": "https://transport.data.gouv.fr/datasets/donnees-statiques-et-dynamiques-du-reseau-de-transport-lignes-dazur",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": "2027-02-07",
@@ -818,14 +818,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/15aeb8a5-1cca-4bb9-ae5f-b6e67e4ff2ab",
    "pageUrl": "https://transport.data.gouv.fr/datasets/offre-de-transport-du-reseau-tango-de-nimes-metropole-gtfs-gtfs-rt",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-19",
    "validUntil": "2026-12-31",
    "sizeBytes": 4176793,
    "realtime": true,
    "verified": true,
-   "notes": "Validité courte (fin 2026-12-31)."
+   "notes": "Short validity (ends 2026-12-31)."
   },
   {
    "id": "fr-orleans-tao",
@@ -839,7 +839,7 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/b2dfbaa3-47e9-4749-b6a4-750bebd760e7",
    "pageUrl": "https://transport.data.gouv.fr/datasets/gtfs-netex-et-gtfs-rt-reseau-tao-orleans-metropole",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": "2027-01-03",
@@ -853,7 +853,7 @@
    "region": "france",
    "country": "FR",
    "city": "Paris",
-   "network": "Île-de-France Mobilités (metro, RER, Transilien, tram, bus, câble)",
+   "network": "Île-de-France Mobilités (metro, RER, Transilien, tram, bus, cable car)",
    "modes": [
     "metro",
     "tram",
@@ -864,14 +864,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/413988ed-d340-467b-8be2-7b999fcd207a",
    "pageUrl": "https://transport.data.gouv.fr/datasets/reseau-urbain-et-interurbain-dile-de-france-mobilites",
-   "license": "Licence Mobilités (variante ODbL, ex-licence IDFM)",
+   "license": "Licence Mobilités (ODbL variant, formerly IDFM licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": "2026-12-27",
    "sizeBytes": 144437662,
    "realtime": false,
    "verified": true,
-   "notes": "Feed régional unique très volumineux (toute l'IDF, ~1 800 lignes). Fenêtre courte (~1 mois), republié quotidiennement. Inclut RER et Transilien. Licence Mobilités IDFM (ODbL-like avec clauses propres)."
+   "notes": "Single, very large regional feed (all of IDF, ~1,800 lines). Short window (~1 month), republished daily. Includes RER and Transilien. Licence Mobilités IDFM (ODbL-like with its own clauses)."
   },
   {
    "id": "fr-pau-idelis",
@@ -885,14 +885,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/25c5caff-fb19-4358-bb83-7f18d320bea8",
    "pageUrl": "https://transport.data.gouv.fr/datasets/fichier-des-donnees-theoriques-du-reseau-idelis-au-format-gtfs",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-21",
    "validUntil": "2027-07-04",
    "sizeBytes": 2145437,
    "realtime": false,
    "verified": true,
-   "notes": "Fébus (BHNS hydrogène). Scolaire séparé (83631)."
+   "notes": "Fébus (hydrogen BRT). School services separate (83631)."
   },
   {
    "id": "fr-perpignan-sankeo",
@@ -905,14 +905,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/2afffa1f-aa4a-4fe4-9802-4b5f82bb96c6",
    "pageUrl": "https://transport.data.gouv.fr/datasets/gtfs-sankeo",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-07-24",
    "validUntil": "2026-12-31",
    "sizeBytes": 5145295,
    "realtime": true,
    "verified": true,
-   "notes": "Trois GTFS (lignes régulières, scolaires, LR+TSR). Lignes régulières seules: 82900."
+   "notes": "Three GTFS (regular lines, school, LR+TSR). Regular lines only: 82900."
   },
   {
    "id": "fr-poitiers-vitalis",
@@ -946,14 +946,14 @@
    ],
    "gtfsUrl": "https://transport.data.gouv.fr/resources/80594/download",
    "pageUrl": "https://transport.data.gouv.fr/datasets/offre-de-transport-du-reseau-grand-reims-mobilites-communaute-urbaine-du-grand-reims",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-20",
    "validUntil": "2027-01-03",
    "sizeBytes": 3156654,
    "realtime": true,
    "verified": true,
-   "notes": "Fenêtre courte (fin 2027-01-03)."
+   "notes": "Short window (ends 2027-01-03)."
   },
   {
    "id": "fr-rennes-star",
@@ -974,7 +974,7 @@
    "sizeBytes": 14746975,
    "realtime": true,
    "verified": true,
-   "notes": "Deux GTFS: version en cours et 'version à venir' (facultative). Prendre 'en cours'."
+   "notes": "Two GTFS: current version and 'upcoming version' (optional). Use 'current'."
   },
   {
    "id": "fr-rouen-astuce",
@@ -990,14 +990,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/c0ebcf01-954a-4d24-b2d8-a00333ffe937",
    "pageUrl": "https://transport.data.gouv.fr/datasets/donnees-statiques-et-temps-reel-du-reseau-astuce-metropole-rouen-normandie",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-28",
    "validUntil": "2027-08-29",
    "sizeBytes": 4033870,
    "realtime": true,
    "verified": true,
-   "notes": "Le 'métro' de Rouen est un tramway (route_type 1 dans le feed). TEOR = BHNS. Un second GTFS 'enrichi' existe (84182)."
+   "notes": "The Rouen 'metro' is a tramway (route_type 1 in the feed). TEOR = BRT. A second 'enriched' GTFS exists (84182)."
   },
   {
    "id": "fr-saintlouis-distribus",
@@ -1011,14 +1011,14 @@
    ],
    "gtfsUrl": "https://transport.data.gouv.fr/resources/80437/download",
    "pageUrl": "https://transport.data.gouv.fr/datasets/fr-200052264-t0017-0000-1",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-09-16",
    "validUntil": "2027-08-31",
    "sizeBytes": 262056,
    "realtime": true,
    "verified": true,
-   "notes": "Prolongement du tram 3 bâlois."
+   "notes": "Extension of Basel tram line 3."
   },
   {
    "id": "fr-saintnazaire-stran",
@@ -1032,14 +1032,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/a1867718-7921-42a6-b672-c53b8c583aa3",
    "pageUrl": "https://transport.data.gouv.fr/datasets/yceo-arrets-horaires-et-lignes-urbaines-et-scolaires-gtfs-1",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": "2027-07-02",
    "sizeBytes": 2148960,
    "realtime": false,
    "verified": true,
-   "notes": "hélYce = BHNS. Mecatran. La source finale (Mecatran) porte une clé API publique dans l'URL: passer par l'URL data.gouv.fr."
+   "notes": "hélYce = BRT. Mecatran. The final source (Mecatran) carries a public API key in its URL: use the data.gouv.fr URL."
   },
   {
    "id": "fr-saintetienne-stas",
@@ -1053,14 +1053,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/fc66b270-658c-4678-9794-229a1a8a4938",
    "pageUrl": "https://transport.data.gouv.fr/datasets/horaires-du-reseau-stas",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": "2027-02-28",
    "sizeBytes": 7046329,
    "realtime": true,
    "verified": true,
-   "notes": "Aussi dans l'agrégat OùRA."
+   "notes": "Also in the OùRA aggregate."
   },
   {
    "id": "fr-strasbourg-cts",
@@ -1075,14 +1075,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/eeea9e52-4f8a-459e-aef5-a093a3b05356",
    "pageUrl": "https://transport.data.gouv.fr/datasets/donnees-theoriques-gtfs-et-temps-reel-siri-lite-du-reseau-cts",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": "2027-05-25",
    "sizeBytes": 8307673,
    "realtime": false,
    "verified": true,
-   "notes": "Temps réel en SIRI Lite seulement (pas de GTFS-RT)."
+   "notes": "Real-time in SIRI Lite only (no GTFS-RT)."
   },
   {
    "id": "fr-toulon-mistral",
@@ -1096,14 +1096,14 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/b0789d9e-5077-4124-b6b2-773353ada8cf",
    "pageUrl": "https://transport.data.gouv.fr/datasets/reseau-de-transport-urbain-de-la-metropole-toulon-provence-mediterranee",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-19",
    "validUntil": "2027-09-04",
    "sizeBytes": 4421389,
    "realtime": true,
    "verified": true,
-   "notes": "Pas de tram. Bateaux-bus inclus. Téléphérique du Faron dans un feed séparé (83739)."
+   "notes": "No tram. Boat-buses included. Faron cable car in a separate feed (83739)."
   },
   {
    "id": "fr-toulouse-tisseo",
@@ -1126,7 +1126,7 @@
    "sizeBytes": 13358291,
    "realtime": true,
    "verified": true,
-   "notes": "Inclut le téléphérique Téléo. Validité courte (fin 2026-12-31), republié souvent."
+   "notes": "Includes the Téléo cable car. Short validity (ends 2026-12-31), republished often."
   },
   {
    "id": "fr-tours-filbleu",
@@ -1140,7 +1140,7 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/198b7602-5e74-4d88-b6bc-483af85a2430",
    "pageUrl": "https://transport.data.gouv.fr/datasets/fil-bleu-syndicat-des-mobilites-gtfs-gtfs-rt",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": "2027-06-28",
@@ -1181,7 +1181,7 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/982e0826-4118-42d9-9b73-c3d3b455cd4f",
    "pageUrl": "https://transport.data.gouv.fr/datasets/simouv-horaires-theoriques-format-gtfs-et-temps-reel-format-siri-transvilles-valenciennes",
-   "license": "Licence Ouverte 2.0 (Etalab)",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-10-29",
    "validUntil": "2027-08-31",
@@ -1209,7 +1209,7 @@
    "sizeBytes": 10622356,
    "realtime": false,
    "verified": true,
-   "notes": "Redondant avec le feed IDFM (qui inclut RER/Transilien)."
+   "notes": "Redundant with the IDFM feed (which includes RER/Transilien)."
   },
   {
    "id": "ae-abudhabi-itc",
@@ -1222,14 +1222,14 @@
    ],
    "gtfsUrl": "https://pubftp.dmt.gov.ae/main.html?download&weblink=18511ae7285412ca93169260c239d119&realfilename=itc-abudhabi-ae_itc-abudhabi-ae_1651205153_itc-abudhabi-ae.zip",
    "pageUrl": "https://www.dmt.gov.ae/",
-   "license": "Non précisée",
+   "license": "Not specified",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Renvoie une page HTML de 39 octets : lien probablement mort (fichier de 2022)."
+   "notes": "Returns a 39-byte HTML page: link probably dead (2022 file)."
   },
   {
    "id": "ae-dubai-rta",
@@ -1252,7 +1252,7 @@
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Officiel en 7z sur Dubai Pulse, accès par \"Request Permission\" (compte). Miroir communautaire actif : https://www.gitlab.com/Lach-anonym/dubai-gtfs/-/jobs/artifacts/main/raw/gtfs.zip?job=download-republish-gtfs (mdb-3359, 16 Mo, OK)."
+   "notes": "Official in 7z on Dubai Pulse, access via \"Request Permission\" (account). Active community mirror: https://www.gitlab.com/Lach-anonym/dubai-gtfs/-/jobs/artifacts/main/raw/gtfs.zip?job=download-republish-gtfs (mdb-3359, 16 MB, OK)."
   },
   {
    "id": "al-tirana",
@@ -1292,7 +1292,7 @@
    "sizeBytes": null,
    "realtime": true,
    "verified": false,
-   "notes": "client_id/client_secret gratuits. 401 sans identifiants confirmé. Le zip statique CDN de 2019 (mdb-1220) est périmé."
+   "notes": "Free client_id/client_secret. 401 without credentials confirmed. The 2019 static CDN zip (mdb-1220) is stale."
   },
   {
    "id": "ar-buenosaires-subte",
@@ -1313,7 +1313,7 @@
    "sizeBytes": 44907,
    "realtime": false,
    "verified": true,
-   "notes": "Fichier daté de 2023-02 : périmé. Portail data.buenosaires.gob.ar refuse la connexion depuis l'étranger (reset)."
+   "notes": "File dated 2023-02: stale. Portal data.buenosaires.gob.ar refuses connections from abroad (reset)."
   },
   {
    "id": "ar-buenosaires-trenes",
@@ -1333,7 +1333,7 @@
    "sizeBytes": 1926476,
    "realtime": false,
    "verified": true,
-   "notes": "Daté de 2020 : périmé."
+   "notes": "Dated 2020: stale."
   },
   {
    "id": "at-national-mobilitaetsverbuende",
@@ -1421,7 +1421,7 @@
    "sizeBytes": null,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT sans clé. Flux scolaire séparé SEQ_SCH_GTFS.zip."
+   "notes": "GTFS-RT without key. Separate school feed SEQ_SCH_GTFS.zip."
   },
   {
    "id": "au-melbourne-ptv",
@@ -1443,7 +1443,7 @@
    "sizeBytes": 294363511,
    "realtime": true,
    "verified": true,
-   "notes": "Zip de zips (un sous-zip par mode). GTFS-RT avec clé gratuite."
+   "notes": "Zip of zips (one sub-zip per mode). GTFS-RT with free key."
   },
   {
    "id": "au-perth-transperth",
@@ -1458,7 +1458,7 @@
    ],
    "gtfsUrl": "http://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip",
    "pageUrl": "https://www.transperth.wa.gov.au/About/Spatial-Data-Access",
-   "license": "Transperth GTFS licence (conditions d'usage)",
+   "license": "Transperth GTFS licence (terms of use)",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": null,
@@ -1472,7 +1472,7 @@
    "region": "world",
    "country": "AU",
    "city": "Sydney",
-   "network": "Transport for NSW (Greater Sydney, tous modes)",
+   "network": "Transport for NSW (Greater Sydney, all modes)",
    "modes": [
     "metro",
     "tram",
@@ -1489,7 +1489,7 @@
    "sizeBytes": 291170586,
    "realtime": true,
    "verified": true,
-   "notes": "Ce téléchargement est sans clé (291 Mo). Les endpoints API (api.transport.nsw.gov.au, flux par mode, complete/gtfs) et le GTFS-RT exigent une clé gratuite (401 confirmé)."
+   "notes": "This download needs no key (291 MB). The API endpoints (api.transport.nsw.gov.au, per-mode feeds, complete/gtfs) and GTFS-RT require a free key (401 confirmed)."
   },
   {
    "id": "be-flanders-delijn",
@@ -1652,7 +1652,7 @@
    ],
    "gtfsUrl": "https://ckan.pbh.gov.br/dataset/77764a7e-63fc-4111-ace3-fb7d3037953a/resource/f0fa78dc-74c3-49fa-8971-c310a76a07fa/download/gtfsfiles.zip",
    "pageUrl": "https://dados.pbh.gov.br/",
-   "license": "Licence données ouvertes PBH (CC BY)",
+   "license": "PBH open data licence (CC BY)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": null,
@@ -1681,27 +1681,27 @@
    "sizeBytes": 25321196,
    "realtime": false,
    "verified": true,
-   "notes": "Métro (MetrôRio) et trains (SuperVia) non garantis dans ce flux."
+   "notes": "Metro (MetrôRio) and trains (SuperVia) not guaranteed in this feed."
   },
   {
    "id": "br-saopaulo-sptrans",
    "region": "world",
    "country": "BR",
    "city": "São Paulo",
-   "network": "SPTrans (bus municipaux)",
+   "network": "SPTrans (municipal buses)",
    "modes": [
     "bus"
    ],
    "gtfsUrl": "https://www.sptrans.com.br/umbraco/Surface/PerfilDesenvolvedor/BaixarGTFS?memberName=sptrans",
    "pageUrl": "https://www.sptrans.com.br/desenvolvedores/",
-   "license": "Termos de uso SPTrans (inscription développeur)",
+   "license": "Termos de uso SPTrans (developer registration)",
    "apiKeyRequired": false,
    "updated": "2026-11-28",
    "validUntil": null,
    "sizeBytes": 14341892,
    "realtime": true,
    "verified": true,
-   "notes": "Téléchargement direct OK le 2026-11-28 mais nécessitait historiquement un compte. Metrô, CPTM et EMTU : pas de GTFS officiel ouvert trouvé (temps réel SPTrans Olho Vivo avec clé, non GTFS-RT)."
+   "notes": "Direct download OK on 2026-11-28 but historically required an account. Metrô, CPTM and EMTU: no open official GTFS found (SPTrans Olho Vivo real-time with key, not GTFS-RT)."
   },
   {
    "id": "ca-calgary-transit",
@@ -1750,20 +1750,20 @@
    "region": "world",
    "country": "CA",
    "city": "Montreal",
-   "network": "exo (trains de banlieue)",
+   "network": "exo (commuter trains)",
    "modes": [
     "rail"
    ],
    "gtfsUrl": "https://exo.quebec/xdata/trains/google_transit.zip",
    "pageUrl": "https://exo.quebec/fr/a-propos/donnees-ouvertes",
-   "license": "Licence Données Québec (CC BY 4.0)",
+   "license": "Données Québec licence (CC BY 4.0)",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": true,
    "verified": false,
-   "notes": "L'URL directe redirige maintenant vers la page données ouvertes : nouvelle URL à relever. Bus exo découpés en ~10 flux par secteur."
+   "notes": "The direct URL now redirects to the open data page: new URL to be found. exo buses split into ~10 feeds by sector."
   },
   {
    "id": "ca-montreal-rem",
@@ -1776,7 +1776,7 @@
    ],
    "gtfsUrl": "https://gtfs.gpmmom.ca/gtfs/gtfs.zip",
    "pageUrl": "https://rem.info/",
-   "license": "Non précisée",
+   "license": "Not specified",
    "apiKeyRequired": false,
    "updated": "2026-05-25",
    "validUntil": null,
@@ -1797,14 +1797,14 @@
    ],
    "gtfsUrl": "https://www.stm.info/sites/default/files/gtfs/gtfs_stm.zip",
    "pageUrl": "https://www.stm.info/en/about/developers",
-   "license": "STM conditions d'utilisation (CC BY 4.0)",
+   "license": "STM terms of use (CC BY 4.0)",
    "apiKeyRequired": false,
    "updated": "2026-11-03",
    "validUntil": null,
    "sizeBytes": 69093778,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT avec clé gratuite (portail développeurs STM)."
+   "notes": "GTFS-RT with free key (STM developer portal)."
   },
   {
    "id": "ca-ottawa-octranspo",
@@ -1825,7 +1825,7 @@
    "sizeBytes": 42077282,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT avec clé."
+   "notes": "GTFS-RT with key."
   },
   {
    "id": "ca-toronto-go",
@@ -1846,7 +1846,7 @@
    "sizeBytes": 15839261,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT GO avec inscription."
+   "notes": "GO GTFS-RT with registration."
   },
   {
    "id": "ca-toronto-ttc",
@@ -1868,7 +1868,7 @@
    "sizeBytes": 29042816,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT TTC en beta (flux statique distinct mdb-2253)."
+   "notes": "TTC GTFS-RT in beta (separate static feed mdb-2253)."
   },
   {
    "id": "ca-toronto-upexpress",
@@ -1911,7 +1911,7 @@
    "sizeBytes": 16199996,
    "realtime": true,
    "verified": true,
-   "notes": "SkyTrain, SeaBus, West Coast Express, bus. GTFS-RT avec clé gratuite."
+   "notes": "SkyTrain, SeaBus, West Coast Express, bus. GTFS-RT with free key."
   },
   {
    "id": "ch-national-opentransportdata",
@@ -1958,7 +1958,7 @@
    "sizeBytes": 12829198,
    "realtime": false,
    "verified": true,
-   "notes": "Le nom de fichier change à chaque version : scraper la page gtfs-vigente."
+   "notes": "The filename changes with each version: scrape the gtfs-vigente page."
   },
   {
    "id": "co-bogota-transmilenio",
@@ -1973,14 +1973,14 @@
    ],
    "gtfsUrl": "https://storage.googleapis.com/gtfs-estaticos/GTFS_20260929.zip",
    "pageUrl": "https://datosabiertos-transmilenio.hub.arcgis.com/",
-   "license": "Datos abiertos TransMilenio (licence à confirmer)",
+   "license": "Datos abiertos TransMilenio (licence to be confirmed)",
    "apiKeyRequired": false,
    "updated": "2026-09-29",
    "validUntil": null,
    "sizeBytes": 120071811,
    "realtime": true,
    "verified": true,
-   "notes": "URL datée qui change ; métro de Bogotá pas encore en service. Variante SIMUR GTFS-2026-04-29 (mdb-3358)."
+   "notes": "Dated URL that changes; Bogotá metro not yet in service. Variant SIMUR GTFS-2026-04-29 (mdb-3358)."
   },
   {
    "id": "cy-nicosia-npt",
@@ -2390,21 +2390,21 @@
    "region": "world",
    "country": "EG",
    "city": "Cairo",
-   "network": "Transport for Cairo (CTA bus, paratransit, métro)",
+   "network": "Transport for Cairo (CTA bus, paratransit, metro)",
    "modes": [
     "bus",
     "metro"
    ],
    "gtfsUrl": "https://data.transportforcairo.com/documents/88/link",
    "pageUrl": "https://transportforcairo.com/",
-   "license": "CC BY-NC-SA 2.0 (pas d'usage commercial)",
+   "license": "CC BY-NC-SA 2.0 (no commercial use)",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": true,
-   "notes": "Données de recherche, anciennes (catalogue inactif). Métro seul : documents/87/link. Licence NC incompatible avec une appli commerciale."
+   "notes": "Research data, old (inactive in catalogue). Metro only: documents/87/link. NC licence incompatible with a commercial app."
   },
   {
    "id": "es-barcelona-amb",
@@ -2484,7 +2484,7 @@
     "funicular",
     "cablecar"
    ],
-   "gtfsUrl": "https://api.tmb.cat/v1/static/datasets/gtfs.zip?app_id=YOUR_ID&app_key=<CLÉ>",
+   "gtfsUrl": "https://api.tmb.cat/v1/static/datasets/gtfs.zip?app_id=YOUR_ID&app_key=<KEY>",
    "pageUrl": "https://developer.tmb.cat/",
    "license": "TMB open data terms (attribution)",
    "apiKeyRequired": true,
@@ -3130,14 +3130,14 @@
    ],
    "gtfsUrl": "https://static.data.gov.hk/td/pt-headway-en/gtfs.zip",
    "pageUrl": "https://data.gov.hk/en-data/dataset/hk-td-tis_11-pt-headway-en",
-   "license": "DATA.GOV.HK Terms and Conditions (usage libre, attribution)",
+   "license": "DATA.GOV.HK Terms and Conditions (free use, attribution)",
    "apiKeyRequired": false,
    "updated": "2026-11-18",
    "validUntil": null,
    "sizeBytes": 13774300,
    "realtime": false,
    "verified": true,
-   "notes": "Vérifié par téléchargement : 2466 lignes (KMB, Citybus, GMB, HK Tramways, ferries, Peak Tram, MTR Bus) mais AUCUNE ligne MTR ferré (route_type 0 = 6 tram, pas de 1/2). Horaires en fréquences. Versions TC/SC aussi."
+   "notes": "Verified by download: 2466 routes (KMB, Citybus, GMB, HK Tramways, ferries, Peak Tram, MTR Bus) but NO MTR rail route (route_type 0 = 6 tram, no 1/2). Frequency-based schedules. TC/SC versions too."
   },
   {
    "id": "hr-zagreb-zet",
@@ -3258,14 +3258,14 @@
    ],
    "gtfsUrl": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
    "pageUrl": "https://transjakarta.co.id/",
-   "license": "Non précisée",
+   "license": "Not specified",
    "apiKeyRequired": false,
    "updated": "2026-11-20",
    "validUntil": null,
    "sizeBytes": 2499759,
    "realtime": false,
    "verified": true,
-   "notes": "MRT Jakarta, LRT, KRL Commuterline : pas de GTFS officiel trouvé."
+   "notes": "MRT Jakarta, LRT, KRL Commuterline: no official GTFS found."
   },
   {
    "id": "ie-dublin-dublinbus",
@@ -3335,7 +3335,7 @@
    "region": "world",
    "country": "IL",
    "city": "Tel Aviv",
-   "network": "Israel Ministry of Transport (national, tous opérateurs)",
+   "network": "Israel Ministry of Transport (national, all operators)",
    "modes": [
     "bus",
     "rail",
@@ -3344,27 +3344,27 @@
    ],
    "gtfsUrl": "https://gtfs.mot.gov.il/gtfsfiles/israel-public-transportation.zip",
    "pageUrl": "https://www.gov.il/he/pages/gtfs_general_transit_feed_specifications",
-   "license": "Conditions MoT Israël (usage libre)",
+   "license": "MoT Israel terms (free use)",
    "apiKeyRequired": false,
    "updated": "2026-11-27",
    "validUntil": null,
    "sizeBytes": 170805443,
    "realtime": true,
    "verified": true,
-   "notes": "National : Dan, Egged, Israel Railways, Light Rail Tel Aviv (Red/Purple), Jerusalem LRT. Temps réel SIRI (inscription), pas GTFS-RT."
+   "notes": "National: Dan, Egged, Israel Railways, Light Rail Tel Aviv (Red/Purple), Jerusalem LRT. Real-time in SIRI (registration), not GTFS-RT."
   },
   {
    "id": "in-bangalore-bmrcl-community",
    "region": "world",
    "country": "IN",
    "city": "Bangalore",
-   "network": "Namma Metro BMRCL (flux communautaire)",
+   "network": "Namma Metro BMRCL (community feed)",
    "modes": [
     "metro"
    ],
    "gtfsUrl": "https://raw.githubusercontent.com/Vonter/bmrcl-gtfs/main/gtfs/bmrcl.zip",
    "pageUrl": "https://github.com/Vonter/bmrcl-gtfs",
-   "license": "Non précisée (non officiel)",
+   "license": "Not specified (unofficial)",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
@@ -3378,27 +3378,27 @@
    "region": "world",
    "country": "IN",
    "city": "Bangalore",
-   "network": "BMTC (flux communautaire)",
+   "network": "BMTC (community feed)",
    "modes": [
     "bus"
    ],
    "gtfsUrl": "https://github.com/Vonter/bmtc-gtfs/raw/refs/heads/main/gtfs/bmtc.zip",
    "pageUrl": "https://github.com/Vonter/bmtc-gtfs",
-   "license": "Non précisée (non officiel)",
+   "license": "Not specified (unofficial)",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Pas de GTFS officiel BMTC."
+   "notes": "No official BMTC GTFS."
   },
   {
    "id": "in-chennai-community",
    "region": "world",
    "country": "IN",
    "city": "Chennai",
-   "network": "MTC, Chennai Metro, suburban (flux communautaire)",
+   "network": "MTC, Chennai Metro, suburban (community feed)",
    "modes": [
     "bus",
     "metro",
@@ -3406,7 +3406,7 @@
    ],
    "gtfsUrl": "https://raw.githubusercontent.com/ungalsoththu/ChennaiGTFS/main/data/chennai-unified-gtfs.zip",
    "pageUrl": "https://github.com/ungalsoththu/ChennaiGTFS",
-   "license": "Non précisée (non officiel)",
+   "license": "Not specified (unofficial)",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
@@ -3420,7 +3420,7 @@
    "region": "world",
    "country": "IN",
    "city": "Delhi",
-   "network": "DTC et cluster buses (Delhi)",
+   "network": "DTC and cluster buses (Delhi)",
    "modes": [
     "bus"
    ],
@@ -3433,7 +3433,7 @@
    "sizeBytes": 30058932,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT avec inscription OTD (clé)."
+   "notes": "GTFS-RT with OTD registration (key)."
   },
   {
    "id": "in-delhi-dmrc",
@@ -3453,7 +3453,7 @@
    "sizeBytes": 1134673,
    "realtime": false,
    "verified": true,
-   "notes": "Portail Open Transit Data (IIIT-Delhi). HEAD 401 mais GET OK. Catalogue le marque inactif."
+   "notes": "Open Transit Data portal (IIIT-Delhi). HEAD 401 but GET OK. Catalogue marks it inactive."
   },
   {
    "id": "in-delhi-ncrtc",
@@ -3493,27 +3493,27 @@
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Lien Google Drive renvoyant du HTML : URL fragile."
+   "notes": "Google Drive link returning HTML: fragile URL."
   },
   {
    "id": "in-mumbai-best-community",
    "region": "world",
    "country": "IN",
    "city": "Mumbai",
-   "network": "BEST, KDMT (flux communautaire)",
+   "network": "BEST, KDMT (community feed)",
    "modes": [
     "bus"
    ],
    "gtfsUrl": "https://github.com/croyla/mumbai-gtfs/raw/refs/heads/main/gtfs_compat.zip",
    "pageUrl": "https://github.com/croyla/mumbai-gtfs",
-   "license": "Non précisée (non officiel)",
+   "license": "Not specified (unofficial)",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Aucun GTFS officiel à Mumbai (BEST, Metro, Suburban). Téléchargement GitHub refusé par notre proxy (403)."
+   "notes": "No official GTFS in Mumbai (BEST, Metro, Suburban). GitHub download refused by our proxy (403)."
   },
   {
    "id": "is-reykjavik-straeto",
@@ -3840,14 +3840,14 @@
    ],
    "gtfsUrl": "https://api.odpt.org/api/v4/files/odpt/KyotoMunicipalTransportation/Kyoto_City_Subway_GTFS.zip?date=current",
    "pageUrl": "https://developer.odpt.org/",
-   "license": "Licence ODPT",
+   "license": "ODPT licence",
    "apiKeyRequired": true,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Clé ODPT requise. Bus municipaux : Kyoto_City_Bus_GTFS.zip."
+   "notes": "ODPT key required. Municipal buses: Kyoto_City_Bus_GTFS.zip."
   },
   {
    "id": "jp-tokyo-toei-bus",
@@ -3867,7 +3867,7 @@
    "sizeBytes": 7887716,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT bus Toei disponible via ODPT."
+   "notes": "Toei bus GTFS-RT available via ODPT."
   },
   {
    "id": "jp-tokyo-toei-train",
@@ -3888,7 +3888,7 @@
    "sizeBytes": 779776,
    "realtime": false,
    "verified": true,
-   "notes": "Métro Toei, Arakawa, Nippori-Toneri. Distribué via ODPT public (sans clé). HEAD refusé, GET partiel OK."
+   "notes": "Toei subway, Arakawa, Nippori-Toneri. Distributed via public ODPT (no key). HEAD refused, partial GET OK."
   },
   {
    "id": "jp-tokyo-tokyometro",
@@ -3901,14 +3901,14 @@
    ],
    "gtfsUrl": "https://api.odpt.org/api/v4/files/TokyoMetro/data/TokyoMetro-Train-GTFS.zip",
    "pageUrl": "https://developer.odpt.org/",
-   "license": "Licence ODPT (inscription, conditions de redistribution)",
+   "license": "ODPT licence (registration, redistribution conditions)",
    "apiKeyRequired": true,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Clé ODPT (acl:consumerKey) après inscription ; 403 sans clé confirmé. JR East, Tokyu, Odakyu, Keio etc. : pas de GTFS ouvert, seulement données ODPT (format ODPT JSON) ou rien."
+   "notes": "ODPT key (acl:consumerKey) after registration; 403 without key confirmed. JR East, Tokyu, Odakyu, Keio etc.: no open GTFS, only ODPT data (ODPT JSON format) or nothing."
   },
   {
    "id": "jp-yokohama-municipal-subway",
@@ -3921,14 +3921,14 @@
    ],
    "gtfsUrl": "https://api.odpt.org/api/v4/files/odpt/YokohamaMunicipal/Train.zip?date=current",
    "pageUrl": "https://developer.odpt.org/",
-   "license": "Licence ODPT",
+   "license": "ODPT licence",
    "apiKeyRequired": true,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Clé ODPT requise (absent de api-public, 404). Bus municipaux : .../YokohamaMunicipal/Bus.zip, même régime."
+   "notes": "ODPT key required (absent from api-public, 404). Municipal buses: .../YokohamaMunicipal/Bus.zip, same terms."
   },
   {
    "id": "lt-vilnius",
@@ -4041,21 +4041,21 @@
    "region": "world",
    "country": "MA",
    "city": "Casablanca",
-   "network": "Casatramway (flux communautaire)",
+   "network": "Casatramway (community feed)",
    "modes": [
     "tram",
     "brt"
    ],
    "gtfsUrl": "https://raw.githubusercontent.com/SpaghettDev/CasaTransport-GTFS/master/gtfs-tramway/gtfs-tramway.zip",
    "pageUrl": "https://github.com/SpaghettDev/CasaTransport-GTFS",
-   "license": "Non précisée (non officiel)",
+   "license": "Not specified (unofficial)",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
    "sizeBytes": 56728,
    "realtime": false,
    "verified": true,
-   "notes": "Aucun flux officiel Casa Transport/ONCF."
+   "notes": "No official Casa Transport/ONCF feed."
   },
   {
    "id": "mc-monaco-cam",
@@ -4068,7 +4068,7 @@
    ],
    "gtfsUrl": "https://www.data.gouv.fr/api/1/datasets/r/2f510784-2957-48e3-b01c-b0e4f9938da7",
    "pageUrl": "https://transport.data.gouv.fr/",
-   "license": "Licence Ouverte / Etalab 2.0",
+   "license": "Licence Ouverte 2.0 (Etalab Open Licence)",
    "apiKeyRequired": false,
    "updated": "2026-10-21",
    "validUntil": null,
@@ -4130,14 +4130,14 @@
    ],
    "gtfsUrl": "https://ualabee.com/api/v3/cities/35/gtfs-feeds/public",
    "pageUrl": "https://setran.jalisco.gob.mx/",
-   "license": "Non précisée",
+   "license": "Not specified",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": null,
    "sizeBytes": 52783739,
    "realtime": false,
    "verified": true,
-   "notes": "Publié via la plateforme Ualabee pour le gouvernement de Jalisco."
+   "notes": "Published via the Ualabee platform for the Jalisco government."
   },
   {
    "id": "mx-mexicocity-semovi",
@@ -4154,14 +4154,14 @@
    ],
    "gtfsUrl": "https://datos.cdmx.gob.mx/dataset/75538d96-3ade-4bc5-ae7d-d85595e4522d/resource/32ed1b6b-41cd-49b3-b7f0-b57acb0eb819/download/gtfs-2.zip",
    "pageUrl": "https://datos.cdmx.gob.mx/dataset/gtfs",
-   "license": "Licence Datos Abiertos CDMX (attribution)",
+   "license": "Datos Abiertos CDMX licence (attribution)",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Flux marqué inactif dans le catalogue ; le serveur n'a pas répondu (timeout) le 2026-11-28. Pas de bus concessionnés complets."
+   "notes": "Feed marked inactive in the catalogue; server did not respond (timeout) on 2026-11-28. Concession buses not fully covered."
   },
   {
    "id": "my-kualalumpur-ktmb",
@@ -4201,7 +4201,7 @@
    "sizeBytes": 1699138,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT positions véhicules sans clé (api.data.gov.my/gtfs-realtime)."
+   "notes": "GTFS-RT vehicle positions without key (api.data.gov.my/gtfs-realtime)."
   },
   {
    "id": "my-kualalumpur-rapidrail",
@@ -4292,7 +4292,7 @@
    "sizeBytes": 31983440,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT avec clé gratuite."
+   "notes": "GTFS-RT with free key."
   },
   {
    "id": "nz-wellington-metlink",
@@ -4315,14 +4315,14 @@
    "sizeBytes": 13233162,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT avec clé."
+   "notes": "GTFS-RT with key."
   },
   {
    "id": "ph-manila-sakay-community",
    "region": "world",
    "country": "PH",
    "city": "Manila",
-   "network": "LRT, MRT, PNR, jeepneys (Sakay.ph, communautaire)",
+   "network": "LRT, MRT, PNR, jeepneys (Sakay.ph, community)",
    "modes": [
     "metro",
     "bus",
@@ -4330,14 +4330,14 @@
    ],
    "gtfsUrl": "https://github.com/sakayph/gtfs/archive/master.zip",
    "pageUrl": "https://github.com/sakayph/gtfs",
-   "license": "Non précisée (non officiel)",
+   "license": "Not specified (unofficial)",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Ancien et non maintenu. Proxy 403."
+   "notes": "Old and unmaintained. Proxy 403."
   },
   {
    "id": "pl-gdansk-ztm",
@@ -4915,7 +4915,7 @@
     "rail",
     "ferry"
    ],
-   "gtfsUrl": "https://opendata.samtrafiken.se/gtfs/vt/vt.zip?key=<CLÉ>",
+   "gtfsUrl": "https://opendata.samtrafiken.se/gtfs/vt/vt.zip?key=<KEY>",
    "pageUrl": "https://www.trafiklab.se/api/gtfs-datasets/gtfs-regional/",
    "license": "Trafiklab terms",
    "apiKeyRequired": true,
@@ -4937,7 +4937,7 @@
     "bus",
     "rail"
    ],
-   "gtfsUrl": "https://opendata.samtrafiken.se/gtfs/skane/skane.zip?key=<CLÉ>",
+   "gtfsUrl": "https://opendata.samtrafiken.se/gtfs/skane/skane.zip?key=<KEY>",
    "pageUrl": "https://www.trafiklab.se/api/gtfs-datasets/gtfs-regional/",
    "license": "Trafiklab terms",
    "apiKeyRequired": true,
@@ -4961,7 +4961,7 @@
     "rail",
     "ferry"
    ],
-   "gtfsUrl": "https://opendata.samtrafiken.se/gtfs/sl/sl.zip?key=<CLÉ>",
+   "gtfsUrl": "https://opendata.samtrafiken.se/gtfs/sl/sl.zip?key=<KEY>",
    "pageUrl": "https://www.trafiklab.se/api/gtfs-datasets/gtfs-regional/",
    "license": "Trafiklab terms",
    "apiKeyRequired": true,
@@ -4985,7 +4985,7 @@
     "rail",
     "ferry"
    ],
-   "gtfsUrl": "https://opendata.samtrafiken.se/gtfs-sweden/sweden.zip?key=<CLÉ>",
+   "gtfsUrl": "https://opendata.samtrafiken.se/gtfs-sweden/sweden.zip?key=<KEY>",
    "pageUrl": "https://www.trafiklab.se/api/gtfs-datasets/gtfs-sweden/",
    "license": "Trafiklab terms (CC0 / CC BY per dataset page, check)",
    "apiKeyRequired": true,
@@ -5001,21 +5001,21 @@
    "region": "world",
    "country": "SG",
    "city": "Singapore",
-   "network": "LTA (MRT, LRT, bus) - flux communautaire",
+   "network": "LTA (MRT, LRT, bus) - community feed",
    "modes": [
     "metro",
     "bus"
    ],
    "gtfsUrl": "https://github.com/Vorld/singapore-gtfs/releases/download/v2026-07-12/singapore-gtfs.zip",
    "pageUrl": "https://github.com/Vorld/singapore-gtfs",
-   "license": "Dérivé de LTA DataMall (Singapore Open Data Licence)",
+   "license": "Derived from LTA DataMall (Singapore Open Data Licence)",
    "apiKeyRequired": false,
    "updated": "2026-07-11",
    "validUntil": null,
    "sizeBytes": 348712,
    "realtime": false,
    "verified": true,
-   "notes": "Pas de GTFS officiel : LTA DataMall fournit une API propriétaire (clé). Flux non officiel, horaires approximatifs."
+   "notes": "No official GTFS: LTA DataMall provides a proprietary API (key). Unofficial feed, approximate schedules."
   },
   {
    "id": "si-ljubljana-lpp",
@@ -5079,7 +5079,7 @@
    "sizeBytes": 41300842,
    "realtime": false,
    "verified": true,
-   "notes": "National, couvre BTS, MRT, Airport Rail Link, SRT, BMTA et bateaux à Bangkok."
+   "notes": "National, covers BTS, MRT, Airport Rail Link, SRT, BMTA and boats in Bangkok."
   },
   {
    "id": "tr-istanbul-iett",
@@ -5108,7 +5108,7 @@
    "region": "world",
    "country": "TR",
    "city": "Istanbul",
-   "network": "IETT / İBB (bus, Metrobüs, ferries ; métro selon version)",
+   "network": "IETT / İBB (bus, Metrobüs, ferries; metro depending on version)",
    "modes": [
     "bus",
     "brt",
@@ -5117,14 +5117,14 @@
    ],
    "gtfsUrl": "https://data.ibb.gov.tr/en/dataset/public-transport-gtfs-data",
    "pageUrl": "https://data.ibb.gov.tr/en/dataset/iett-gtfs-verisi",
-   "license": "İBB Açık Veri Lisansı (équiv. CC BY 4.0)",
+   "license": "İBB Açık Veri Lisansı (equiv. CC BY 4.0)",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Portail injoignable depuis l'étranger (connection reset) : URL de ressource zip à relever depuis la Turquie. Fichiers parfois fournis en txt séparés."
+   "notes": "Portal unreachable from abroad (connection reset): zip resource URL to be found from Turkey. Files sometimes provided as separate txt."
   },
   {
    "id": "tr-izmir-metro",
@@ -5144,7 +5144,7 @@
    "sizeBytes": 116277,
    "realtime": false,
    "verified": true,
-   "notes": ""
+   "notes": "ESHOT, İZBAN, Tram İzmir, İzdeniz also published (some inactive)."
   },
   {
    "id": "tr-izmir-metro",
@@ -5164,7 +5164,7 @@
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "ESHOT, İZBAN, Tram İzmir, İzdeniz aussi publiés (certains inactifs)."
+   "notes": "ESHOT, İZBAN, Tram İzmir, İzdeniz also published (some inactive)."
   },
   {
    "id": "tr-izmir-tram",
@@ -5206,7 +5206,7 @@
    "sizeBytes": null,
    "realtime": true,
    "verified": false,
-   "notes": "Inscription gratuite + client_id/secret (jeton 1 jour). Endpoint exact par mode à confirmer dans la doc TDX ; Transitland le récupère par script (f-tdx~tw)."
+   "notes": "Free registration + client_id/secret (1-day token). Exact per-mode endpoint to confirm in the TDX docs; Transitland fetches it by script (f-tdx~tw)."
   },
   {
    "id": "ua-kyiv",
@@ -5293,7 +5293,7 @@
    "sizeBytes": 19260088,
    "realtime": true,
    "verified": true,
-   "notes": "Flux unique tous modes. GTFS-RT sans clé."
+   "notes": "Single all-mode feed. GTFS-RT without key."
   },
   {
    "id": "us-chicago-cta",
@@ -5314,7 +5314,7 @@
    "sizeBytes": 51360701,
    "realtime": true,
    "verified": true,
-   "notes": "Temps réel via API Train/Bus Tracker propriétaires (clé gratuite), pas en GTFS-RT."
+   "notes": "Real-time via proprietary Train/Bus Tracker APIs (free key), not GTFS-RT."
   },
   {
    "id": "us-chicago-metra",
@@ -5334,7 +5334,7 @@
    "sizeBytes": 393580,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT avec clé (accord de licence)."
+   "notes": "GTFS-RT with key (license agreement)."
   },
   {
    "id": "us-chicago-pace",
@@ -5347,7 +5347,7 @@
    ],
    "gtfsUrl": "https://www.pacebus.com/gtfsdownload",
    "pageUrl": "https://www.pacebus.com/developers",
-   "license": "Non précisée",
+   "license": "Not specified",
    "apiKeyRequired": false,
    "updated": "2026-10-27",
    "validUntil": null,
@@ -5415,7 +5415,7 @@
    "sizeBytes": 438470,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT avec clé."
+   "notes": "GTFS-RT with key."
   },
   {
    "id": "us-newyork-mta-bus-bronx",
@@ -5428,14 +5428,14 @@
    ],
    "gtfsUrl": "http://web.mta.info/developers/data/nyct/bus/google_transit_bronx.zip",
    "pageUrl": "https://new.mta.info/developers",
-   "license": "MTA Developer Data Terms (usage libre, attribution, sans aval)",
+   "license": "MTA Developer Data Terms (free use, attribution, no endorsement)",
    "apiKeyRequired": false,
    "updated": "2026-10-16",
    "validUntil": null,
    "sizeBytes": 8428753,
    "realtime": true,
    "verified": true,
-   "notes": "Bus NYCT découpés par borough. Temps réel bus (BusTime) : clé gratuite requise."
+   "notes": "NYCT buses split by borough. Bus real-time (BusTime): free key required."
   },
   {
    "id": "us-newyork-mta-bus-brooklyn",
@@ -5448,14 +5448,14 @@
    ],
    "gtfsUrl": "http://web.mta.info/developers/data/nyct/bus/google_transit_brooklyn.zip",
    "pageUrl": "https://new.mta.info/developers",
-   "license": "MTA Developer Data Terms (usage libre, attribution, sans aval)",
+   "license": "MTA Developer Data Terms (free use, attribution, no endorsement)",
    "apiKeyRequired": false,
    "updated": "2026-10-16",
    "validUntil": null,
    "sizeBytes": 17046285,
    "realtime": true,
    "verified": true,
-   "notes": "Bus NYCT découpés par borough. Temps réel bus (BusTime) : clé gratuite requise."
+   "notes": "NYCT buses split by borough. Bus real-time (BusTime): free key required."
   },
   {
    "id": "us-newyork-mta-bus-manhattan",
@@ -5468,14 +5468,14 @@
    ],
    "gtfsUrl": "http://web.mta.info/developers/data/nyct/bus/google_transit_manhattan.zip",
    "pageUrl": "https://new.mta.info/developers",
-   "license": "MTA Developer Data Terms (usage libre, attribution, sans aval)",
+   "license": "MTA Developer Data Terms (free use, attribution, no endorsement)",
    "apiKeyRequired": false,
    "updated": "2026-10-16",
    "validUntil": null,
    "sizeBytes": 8322100,
    "realtime": true,
    "verified": true,
-   "notes": "Bus NYCT découpés par borough. Temps réel bus (BusTime) : clé gratuite requise."
+   "notes": "NYCT buses split by borough. Bus real-time (BusTime): free key required."
   },
   {
    "id": "us-newyork-mta-bus-queens",
@@ -5488,14 +5488,14 @@
    ],
    "gtfsUrl": "http://web.mta.info/developers/data/nyct/bus/google_transit_queens.zip",
    "pageUrl": "https://new.mta.info/developers",
-   "license": "MTA Developer Data Terms (usage libre, attribution, sans aval)",
+   "license": "MTA Developer Data Terms (free use, attribution, no endorsement)",
    "apiKeyRequired": false,
    "updated": "2026-10-16",
    "validUntil": null,
    "sizeBytes": 5983145,
    "realtime": true,
    "verified": true,
-   "notes": "Bus NYCT découpés par borough. Temps réel bus (BusTime) : clé gratuite requise."
+   "notes": "NYCT buses split by borough. Bus real-time (BusTime): free key required."
   },
   {
    "id": "us-newyork-mta-bus-statenisland",
@@ -5508,14 +5508,14 @@
    ],
    "gtfsUrl": "http://web.mta.info/developers/data/nyct/bus/google_transit_staten_island.zip",
    "pageUrl": "https://new.mta.info/developers",
-   "license": "MTA Developer Data Terms (usage libre, attribution, sans aval)",
+   "license": "MTA Developer Data Terms (free use, attribution, no endorsement)",
    "apiKeyRequired": false,
    "updated": "2026-10-16",
    "validUntil": null,
    "sizeBytes": 6406562,
    "realtime": true,
    "verified": true,
-   "notes": "Bus NYCT découpés par borough. Temps réel bus (BusTime) : clé gratuite requise."
+   "notes": "NYCT buses split by borough. Bus real-time (BusTime): free key required."
   },
   {
    "id": "us-newyork-mta-busco",
@@ -5528,14 +5528,14 @@
    ],
    "gtfsUrl": "http://web.mta.info/developers/data/busco/google_transit.zip",
    "pageUrl": "https://new.mta.info/developers",
-   "license": "MTA Developer Data Terms (usage libre, attribution, sans aval)",
+   "license": "MTA Developer Data Terms (free use, attribution, no endorsement)",
    "apiKeyRequired": false,
    "updated": "2026-10-16",
    "validUntil": null,
    "sizeBytes": 8446523,
    "realtime": true,
    "verified": true,
-   "notes": "Lignes express et ex-privées. Temps réel via BusTime (clé)."
+   "notes": "Express and former private routes. Real-time via BusTime (key)."
   },
   {
    "id": "us-newyork-mta-lirr",
@@ -5548,7 +5548,7 @@
    ],
    "gtfsUrl": "http://web.mta.info/developers/data/lirr/google_transit.zip",
    "pageUrl": "https://new.mta.info/developers",
-   "license": "MTA Developer Data Terms (usage libre, attribution, sans aval)",
+   "license": "MTA Developer Data Terms (free use, attribution, no endorsement)",
    "apiKeyRequired": false,
    "updated": "2026-11-25",
    "validUntil": null,
@@ -5568,7 +5568,7 @@
    ],
    "gtfsUrl": "http://web.mta.info/developers/data/mnr/google_transit.zip",
    "pageUrl": "https://new.mta.info/developers",
-   "license": "MTA Developer Data Terms (usage libre, attribution, sans aval)",
+   "license": "MTA Developer Data Terms (free use, attribution, no endorsement)",
    "apiKeyRequired": false,
    "updated": "2026-11-26",
    "validUntil": null,
@@ -5588,14 +5588,14 @@
    ],
    "gtfsUrl": "http://web.mta.info/developers/data/nyct/subway/google_transit.zip",
    "pageUrl": "https://new.mta.info/developers",
-   "license": "MTA Developer Data Terms (usage libre, attribution, sans aval)",
+   "license": "MTA Developer Data Terms (free use, attribution, no endorsement)",
    "apiKeyRequired": false,
    "updated": "2026-10-28",
    "validUntil": null,
    "sizeBytes": 5606305,
    "realtime": true,
    "verified": true,
-   "notes": "GTFS-RT sans clé depuis 2023. Variante \"supplemented\" (changements de service 7 jours) : http://web.mta.info/developers/files/google_transit_supplemented.zip."
+   "notes": "GTFS-RT without key since 2023. \"Supplemented\" variant (7-day service changes): http://web.mta.info/developers/files/google_transit_supplemented.zip."
   },
   {
    "id": "us-newyork-mta-subway-supplemented",
@@ -5608,14 +5608,14 @@
    ],
    "gtfsUrl": "http://web.mta.info/developers/files/google_transit_supplemented.zip",
    "pageUrl": "https://new.mta.info/developers",
-   "license": "MTA Developer Data Terms (usage libre, attribution, sans aval)",
+   "license": "MTA Developer Data Terms (free use, attribution, no endorsement)",
    "apiKeyRequired": false,
    "updated": "2026-11-28",
    "validUntil": null,
    "sizeBytes": 19853831,
    "realtime": true,
    "verified": true,
-   "notes": "Inclut les travaux et changements des 7 prochains jours, régénéré toutes les heures."
+   "notes": "Includes planned work and service changes for the next 7 days, regenerated hourly."
   },
   {
    "id": "us-newyork-njtransit-bus",
@@ -5635,7 +5635,7 @@
    "sizeBytes": 73798445,
    "realtime": true,
    "verified": true,
-   "notes": "Redirection 301 depuis www.njtransit.com/bus_data.zip."
+   "notes": "301 redirect from www.njtransit.com/bus_data.zip."
   },
   {
    "id": "us-newyork-njtransit-rail",
@@ -5656,7 +5656,7 @@
    "sizeBytes": 3295223,
    "realtime": true,
    "verified": true,
-   "notes": "Ancienne URL www.njtransit.com/rail_data.zip redirige ici. Temps réel : inscription développeur."
+   "notes": "Old URL www.njtransit.com/rail_data.zip redirects here. Real-time: developer registration."
   },
   {
    "id": "us-newyork-nycferry",
@@ -5689,14 +5689,14 @@
    ],
    "gtfsUrl": "http://www.nyc.gov/html/dot/downloads/misc/siferry-gtfs.zip",
    "pageUrl": "https://www.nyc.gov/html/dot/html/ferrybus/staten-island-ferry.shtml",
-   "license": "Non précisée",
+   "license": "Not specified",
    "apiKeyRequired": false,
    "updated": null,
    "validUntil": null,
    "sizeBytes": null,
    "realtime": false,
    "verified": false,
-   "notes": "Réponse 403 depuis notre proxy (WAF nyc.gov probable). PATH (Port Authority) : flux Trillium marqué inactif dans le catalogue, pas de flux officiel actif trouvé."
+   "notes": "403 response through our proxy (probably nyc.gov WAF). PATH (Port Authority): Trillium feed marked inactive in the catalogue, no active official feed found."
   },
   {
    "id": "us-oakland-actransit",
@@ -5716,7 +5716,7 @@
    "sizeBytes": null,
    "realtime": true,
    "verified": false,
-   "notes": "Clé API (token en paramètre). Aussi disponible via 511."
+   "notes": "API key (token as parameter). Also available via 511."
   },
   {
    "id": "us-philadelphia-septa-bus",
@@ -5738,7 +5738,7 @@
    "sizeBytes": 25821343,
    "realtime": true,
    "verified": true,
-   "notes": "Le zip contient Market-Frankford/Broad Street et trolleys en plus des bus."
+   "notes": "The zip contains Market-Frankford/Broad Street and trolleys in addition to buses."
   },
   {
    "id": "us-philadelphia-septa-rail",
@@ -5765,7 +5765,7 @@
    "region": "world",
    "country": "US",
    "city": "San Francisco",
-   "network": "511 SF Bay regional feed (MTC, ~30 opérateurs)",
+   "network": "511 SF Bay regional feed (MTC, ~30 operators)",
    "modes": [
     "metro",
     "tram",
@@ -5783,7 +5783,7 @@
    "sizeBytes": null,
    "realtime": true,
    "verified": false,
-   "notes": "Clé API 511 gratuite (token). Réponse 401 sans clé confirmée. Agrège BART, Muni, Caltrain, AC Transit, SamTrans, VTA, ferries."
+   "notes": "Free 511 API key (token). 401 without key confirmed. Aggregates BART, Muni, Caltrain, AC Transit, SamTrans, VTA, ferries."
   },
   {
    "id": "us-sanfrancisco-bart",
@@ -5816,14 +5816,14 @@
    ],
    "gtfsUrl": "http://data.trilliumtransit.com/gtfs/caltrain-ca-us/caltrain-ca-us.zip",
    "pageUrl": "https://www.caltrain.com/developer-resources",
-   "license": "Non précisée",
+   "license": "Not specified",
    "apiKeyRequired": false,
    "updated": "2026-11-13",
    "validUntil": null,
    "sizeBytes": 173654,
    "realtime": true,
    "verified": true,
-   "notes": "Hébergé par Trillium pour l'agence."
+   "notes": "Hosted by Trillium for the agency."
   },
   {
    "id": "us-sanfrancisco-sfmta-muni",
@@ -5846,7 +5846,7 @@
    "sizeBytes": 8826905,
    "realtime": true,
    "verified": true,
-   "notes": "Temps réel via 511 (clé)."
+   "notes": "Real-time via 511 (key)."
   },
   {
    "id": "us-seattle-kcm",
@@ -5867,7 +5867,7 @@
    "sizeBytes": 13130354,
    "realtime": true,
    "verified": true,
-   "notes": "Miroir Puget Sound OBA. Temps réel OBA avec clé."
+   "notes": "Puget Sound OBA mirror. OBA real-time with key."
   },
   {
    "id": "us-seattle-soundtransit",
@@ -5889,7 +5889,7 @@
    "sizeBytes": 3154345,
    "realtime": true,
    "verified": true,
-   "notes": "Officiel aussi sur https://www.soundtransit.org/GTFS-rail/40_gtfs.zip."
+   "notes": "Also official at https://www.soundtransit.org/GTFS-rail/40_gtfs.zip."
   },
   {
    "id": "us-seattle-wsf",
@@ -5902,7 +5902,7 @@
    ],
    "gtfsUrl": "https://business.wsdot.wa.gov/Transit/csv_files/wsf/google_transit.zip",
    "pageUrl": "https://wsdot.wa.gov/travel/washington-state-ferries",
-   "license": "Non précisée",
+   "license": "Not specified",
    "apiKeyRequired": false,
    "updated": "2026-11-28",
    "validUntil": null,
@@ -5929,7 +5929,7 @@
    "sizeBytes": null,
    "realtime": true,
    "verified": false,
-   "notes": "Clé API gratuite."
+   "notes": "Free API key."
   },
   {
    "id": "us-washington-wmata-rail",
@@ -5949,7 +5949,7 @@
    "sizeBytes": null,
    "realtime": true,
    "verified": false,
-   "notes": "Clé API gratuite (header api_key). 401 sans clé confirmé."
+   "notes": "Free API key (header api_key). 401 without key confirmed."
   },
   {
    "id": "xk-pristina-showmebus",
@@ -6066,67 +6066,67 @@
   {
    "city": "Seoul",
    "country": "KR",
-   "notes": "Aucun GTFS officiel ; APIs TOPIS / TAGO (data.go.kr) propriétaires avec clé."
+   "notes": "No official GTFS; proprietary TOPIS / TAGO APIs (data.go.kr) with key."
   },
   {
    "city": "Busan",
    "country": "KR",
-   "notes": "Idem Séoul."
+   "notes": "Same as Seoul."
   },
   {
    "city": "Osaka",
    "country": "JP",
-   "notes": "Osaka Metro et JR West : pas de GTFS ouvert."
+   "notes": "Osaka Metro and JR West: no open GTFS."
   },
   {
    "city": "Nagoya",
    "country": "JP",
-   "notes": "Métro municipal : pas de GTFS ouvert trouvé."
+   "notes": "Municipal subway: no open GTFS found."
   },
   {
    "city": "Beijing, Shanghai, Guangzhou, Shenzhen, Chengdu, Wuhan...",
    "country": "CN",
-   "notes": "Aucun GTFS officiel en Chine continentale ; données dans Amap/Baidu (propriétaires). Seul Hong Kong (hors MTR ferré) est ouvert."
+   "notes": "No official GTFS in mainland China; data in Amap/Baidu (proprietary). Only Hong Kong (excluding MTR rail) is open."
   },
   {
    "city": "Lima",
    "country": "PE",
-   "notes": "ATU : pas de GTFS public trouvé."
+   "notes": "ATU: no public GTFS found."
   },
   {
    "city": "Riyadh",
    "country": "SA",
-   "notes": "Riyadh Metro (2024-25) : aucun GTFS public."
+   "notes": "Riyadh Metro (2024-25): no public GTFS."
   },
   {
    "city": "Johannesburg",
    "country": "ZA",
-   "notes": "Gautrain, Rea Vaya, Metrobus : pas de flux officiel."
+   "notes": "Gautrain, Rea Vaya, Metrobus: no official feed."
   },
   {
    "city": "Cape Town",
    "country": "ZA",
-   "notes": "MyCiTi : GTFS 2018 seulement, pas de flux courant public."
+   "notes": "MyCiTi: 2018 GTFS only, no current public feed."
   },
   {
    "city": "Mumbai",
    "country": "IN",
-   "notes": "Pas de GTFS officiel (BEST, Metro, Suburban)."
+   "notes": "No official GTFS (BEST, Metro, Suburban)."
   },
   {
    "city": "Singapore",
    "country": "SG",
-   "notes": "Pas de GTFS officiel, API LTA DataMall."
+   "notes": "No official GTFS, LTA DataMall API."
   },
   {
    "city": "Hong Kong (MTR)",
    "country": "HK",
-   "notes": "MTR ferré absent du GTFS TD ; données MTR en CSV/API séparés."
+   "notes": "MTR rail missing from the TD GTFS; MTR data in separate CSV/API."
   },
   {
    "city": "São Paulo (Metrô, CPTM)",
    "country": "BR",
-   "notes": "Pas de GTFS officiel ouvert."
+   "notes": "No open official GTFS."
   }
  ]
 }

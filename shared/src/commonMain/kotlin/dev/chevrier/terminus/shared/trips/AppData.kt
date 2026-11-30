@@ -3,26 +3,26 @@ package dev.chevrier.terminus.shared.trips
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/** Tronçon enregistré d'une variante : ligne, station de montée, station de descente. */
+/** Saved leg of a variant: line, boarding station, alighting station. */
 @Serializable
 data class LegRef(val lineId: String, val from: String, val to: String)
 
-/** Une façon de faire le trajet, dans le sens A vers B (0, 1, 2 correspondances ou plus). */
+/** One way to make the trip, in the A to B direction (0, 1, 2 or more transfers). */
 @Serializable
 data class Variant(val legs: List<LegRef>) {
-    /** La même variante dans le sens B vers A. */
+    /** The same variant in the B to A direction. */
     fun reversed(): Variant = Variant(legs.reversed().map { LegRef(it.lineId, it.to, it.from) })
 }
 
 /**
- * Trajet habituel. Il couvre les deux sens : `stopA` et `stopB` ne sont pas ordonnés,
- * la détection trouvera le sens toute seule.
+ * Usual trip. It covers both directions: `stopA` and `stopB` are not ordered,
+ * detection will find the direction on its own.
  *
- * @param variants itinéraires que l'utilisateur emprunte (sens A vers B) ; la détection
- *   reconnaîtra celui du jour
- * @param lineId ancien format (une seule ligne directe), lu via [effectiveVariants]
- * @param alertStopsBefore 1 = prévenir à l'arrêt précédant l'arrivée
- * @param alertBeforeTransfer prévenir aussi avant chaque correspondance
+ * @param variants itineraries the user takes (A to B direction); detection
+ *   will recognize the one of the day
+ * @param lineId legacy format (a single direct line), read through [effectiveVariants]
+ * @param alertStopsBefore 1 = alert at the stop before arrival
+ * @param alertBeforeTransfer also alert before each transfer
  */
 @Serializable
 data class Trip(
@@ -38,12 +38,12 @@ data class Trip(
     val variants: List<Variant> = emptyList(),
     val alertBeforeTransfer: Boolean = false,
 ) {
-    /** Variantes, en convertissant l'ancien format à une seule ligne. */
+    /** Variants, converting the legacy single-line format. */
     val effectiveVariants: List<Variant>
         get() = variants.ifEmpty { lineId?.let { listOf(Variant(listOf(LegRef(it, stopA, stopB)))) } ?: emptyList() }
 }
 
-/** Alerte ponctuelle « préviens-moi avant tel arrêt ». */
+/** One-off "alert me before this stop" alert. */
 @Serializable
 data class OneShotAlert(
     val networkId: String,
@@ -59,7 +59,7 @@ data class UserSettings(
     val vibrate: Boolean = true,
 )
 
-/** Compteurs locaux, uniquement pour décider de proposer le soutien au projet (jamais envoyés). */
+/** Local counters, only used to decide when to offer supporting the project (never sent). */
 @Serializable
 data class UsageStats(
     val opens: Int = 0,
@@ -67,8 +67,8 @@ data class UsageStats(
 )
 
 /**
- * Invitation au don : une seule fois, jamais au premier lancement, seulement quand
- * l'appli a déjà servi (au moins un trajet et [MIN_OPENS] ouvertures).
+ * Donation prompt: only once, never on first launch, only when the app has
+ * already been useful (at least one trip and [MIN_OPENS] opens).
  */
 object DonationPolicy {
     const val MIN_OPENS = 5
@@ -78,8 +78,8 @@ object DonationPolicy {
 }
 
 /**
- * Toutes les données de l'utilisateur, stockées en local dans un seul fichier JSON
- * (aucun compte, aucun serveur). Les modifications renvoient une nouvelle copie.
+ * All of the user's data, stored locally in a single JSON file
+ * (no account, no server). Changes return a new copy.
  */
 @Serializable
 data class AppData(
@@ -109,7 +109,7 @@ data class AppData(
         const val FILE_NAME = "terminus.json"
         private val json = Json { prettyPrint = true; ignoreUnknownKeys = true; encodeDefaults = true; explicitNulls = false }
 
-        /** Fichier absent ou illisible : on repart de données vides plutôt que de planter. */
+        /** Missing or unreadable file: start from empty data instead of crashing. */
         fun fromJsonOrEmpty(text: String?): AppData =
             if (text.isNullOrBlank()) AppData() else runCatching { json.decodeFromString(serializer(), text) }.getOrDefault(AppData())
 

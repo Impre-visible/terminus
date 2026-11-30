@@ -1,13 +1,13 @@
 import Foundation
 import Shared
 
-/// Un enregistrement = un dossier dans Documents avec un CSV par capteur et un meta.json.
-/// Les en-têtes, le format des lignes et meta.json viennent du module Kotlin `Shared`.
+/// One recording = one folder in Documents with one CSV per sensor and a meta.json.
+/// Headers, row format and meta.json come from the Kotlin `Shared` module.
 final class RecordingSession: Sendable {
     let folder: URL
     let start: Date
     let note: String
-    /// Code du mode de transport (TransportMode Kotlin), gardé en String pour rester Sendable.
+    /// Transport mode code (Kotlin TransportMode), kept as a String to stay Sendable.
     let modeCode: String
     let deviceModel: String
     let deviceSystem: String
@@ -20,7 +20,7 @@ final class RecordingSession: Sendable {
     let battery: CSVWriter
 
     init(note: String, modeCode: String, deviceModel: String, deviceSystem: String) throws {
-        // Variables locales : on ne touche pas aux propriétés avant qu'elles soient toutes initialisées.
+        // Local variables: properties are not read before they are all initialized.
         let now = Date()
         self.start = now
         self.note = note

@@ -1,12 +1,12 @@
 package dev.chevrier.terminus.shared
 
-/** Nommage des dossiers d'enregistrement : `yyyy-MM-dd_HH-mm-ss_<slug>`. */
+/** Recording folder naming: `yyyy-MM-dd_HH-mm-ss_<slug>`. */
 object SessionNaming {
     const val SLUG_MAX = 40
 
     /**
-     * Équivalent du prototype : suppression des accents, minuscules, tout caractère
-     * qui n'est ni lettre ni chiffre devient `-`, tronqué à 40 caractères.
+     * Same as the prototype: accents removed, lowercase, any character that is
+     * neither a letter nor a digit becomes `-`, truncated to 40 characters.
      */
     fun slug(note: String): String =
         TextNormalizer.foldDiacritics(note).lowercase()
@@ -14,7 +14,7 @@ object SessionNaming {
             .joinToString("")
             .take(SLUG_MAX)
 
-    /** @param timestamp date locale déjà formatée en `yyyy-MM-dd_HH-mm-ss`. */
+    /** @param timestamp local date already formatted as `yyyy-MM-dd_HH-mm-ss`. */
     fun folderName(timestamp: String, note: String): String {
         val s = slug(note)
         return if (s.isEmpty()) timestamp else "${timestamp}_$s"

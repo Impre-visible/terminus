@@ -3,7 +3,7 @@ package dev.chevrier.terminus.shared.network
 import kotlin.math.cos
 import kotlin.math.sqrt
 
-/** Un tronçon : une ligne, une direction, de l'arrêt `fromIndex` à l'arrêt `toIndex`. */
+/** A leg: one line, one direction, from stop `fromIndex` to stop `toIndex`. */
 data class Leg(
     val line: Line,
     val direction: Direction,
@@ -17,8 +17,8 @@ data class Leg(
 }
 
 /**
- * Itinéraire de A à B : un ou plusieurs tronçons. Entre deux tronçons, soit on reste à la
- * même station, soit on marche jusqu'à une station proche ([walkCount]).
+ * Itinerary from A to B: one or more legs. Between two legs, you either stay at the
+ * same station or walk to a nearby one ([walkCount]).
  */
 data class Itinerary(val legs: List<Leg>) {
     val transfers: Int get() = legs.size - 1
@@ -26,18 +26,18 @@ data class Itinerary(val legs: List<Leg>) {
     val walkCount: Int get() = legs.zipWithNext().count { (a, b) -> a.toStop != b.fromStop }
     val busLegs: Int get() = legs.count { it.line.mode == "bus" }
 
-    /** Identité de l'itinéraire : lignes et stations de montée et de descente. */
+    /** Itinerary identity: lines, boarding and alighting stations. */
     val signature: String get() = legs.joinToString("|") { "${it.line.id}:${it.fromStop}>${it.toStop}" }
 
-    /** Stations de correspondance (descente de chaque tronçon sauf le dernier). */
+    /** Transfer stations (where each leg but the last ends). */
     val transferStops: List<String> get() = legs.dropLast(1).map { it.toStop }
 }
 
 /**
- * Recherche d'itinéraires sans horaires, par tours successifs (principe de RAPTOR) :
- * tour 0 = lignes directes, tour k = k correspondances. On garde le minimum de
- * correspondances trouvé et, en variantes, une correspondance de plus.
- * Les correspondances à pied sont permises entre stations à moins de [walkRadiusM] mètres.
+ * Timetable-free itinerary search in successive rounds (RAPTOR style):
+ * round 0 = direct lines, round k = k transfers. Keeps the minimum number of
+ * transfers found and, as variants, one more transfer.
+ * Walking transfers are allowed between stations less than [walkRadiusM] meters apart.
  */
 class ItineraryPlanner(private val index: NetworkIndex, private val walkRadiusM: Double = 250.0) {
 
@@ -49,7 +49,7 @@ class ItineraryPlanner(private val index: NetworkIndex, private val walkRadiusM:
         if (from == to || index.stop(from) == null || index.stop(to) == null) return emptyList()
         val results = mutableMapOf<String, Itinerary>()
         var minTransfers: Int? = null
-        // Meilleur nombre de correspondances avec lequel chaque station a été atteinte.
+        // Best number of transfers with which each station was reached.
         val reachedRound = mutableMapOf<String, Int>()
         var boarding: Map<String, List<Label>> = mapOf(from to listOf(Label(emptyList(), emptySet(), 0)))
         reachedRound[from] = -1
@@ -82,7 +82,7 @@ class ItineraryPlanner(private val index: NetworkIndex, private val walkRadiusM:
                     }
                 }
             }
-            // Stations de départ du tour suivant : arrivées du tour, plus les stations proches à pied.
+            // Boarding stations for the next round: this round's arrivals, plus stations within walking distance.
             val next = mutableMapOf<String, MutableList<Label>>()
             for ((stop, labels) in arrivals) {
                 if (stop !in reachedRound) reachedRound[stop] = round
@@ -96,7 +96,7 @@ class ItineraryPlanner(private val index: NetworkIndex, private val walkRadiusM:
             if (boarding.isEmpty()) break
         }
         return results.values
-            // Sans bus d'abord (métro, tram, train), puis moins de correspondances, puis le plus court.
+            // No bus first (metro, tram, train), then fewer transfers, then shortest.
             .sortedWith(compareBy({ it.busLegs > 0 }, { it.transfers }, { it.busLegs }, { it.stopCount + WALK_PENALTY * it.walkCount }, { it.signature }))
             .take(limit)
     }
@@ -108,7 +108,7 @@ class ItineraryPlanner(private val index: NetworkIndex, private val walkRadiusM:
     }
 
     private fun buildNeighbors(): Map<String, List<String>> {
-        val cell = 0.004 // environ 300 à 450 m
+        val cell = 0.004 // about 300 to 450 m
         val grid = index.network.stops.groupBy { (it.lat / cell).toInt() to (it.lon / cell).toInt() }
         return index.network.stops.associate { s ->
             val (gx, gy) = (s.lat / cell).toInt() to (s.lon / cell).toInt()
@@ -120,7 +120,7 @@ class ItineraryPlanner(private val index: NetworkIndex, private val walkRadiusM:
     }
 
     companion object {
-        /** Une correspondance à pied « coûte » autant que 3 arrêts dans le classement. */
+        /** A walking transfer "costs" as much as 3 stops in the ranking. */
         const val WALK_PENALTY = 3
         private const val LABELS_PER_STOP = 3
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Génère la source SideStore/AltStore (format « versions[] ») pour une release.
+"""Generates the SideStore/AltStore source ("versions[]" format) for a release.
 
-Usage : python3 scripts/make-source.py <version> <build> <owner/repo> <App-version.ipa>... > sidestore-source.json
-Le nom de l'appli est le préfixe du fichier IPA (Recorder-2026.11.1.ipa -> Recorder).
-Ne contient pas de `marketplaceID` : SideStore refuserait alors la source.
+Usage: python3 scripts/make-source.py <version> <build> <owner/repo> <App-version.ipa>... > sidestore-source.json
+The app name is the IPA file prefix (Recorder-2026.11.1.ipa -> Recorder).
+Contains no `marketplaceID`: SideStore would reject the source otherwise.
 """
 import datetime, hashlib, json, os, sys
 
@@ -11,20 +11,20 @@ APPS = {
     "Recorder": {
         "name": "Terminus Recorder",
         "bundleIdentifier": "dev.chevrier.terminus.recorder",
-        "subtitle": "Enregistre les capteurs pendant tes trajets",
-        "localizedDescription": "Outil interne : enregistre GPS, mouvements, altitude et batterie pendant un trajet en transports, avec des repères de vérité terrain.",
+        "subtitle": "Records sensors during your trips",
+        "localizedDescription": "Internal tool: records GPS, motion, altitude and battery during a transit trip, with ground truth markers.",
         "icon": "apps/ios/Recorder/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
         "privacy": {
-            "NSLocationWhenInUseUsageDescription": "Recorder note ta position pendant tes trajets en transports pour entraîner la détection d'arrêts.",
-            "NSLocationAlwaysAndWhenInUseUsageDescription": "Recorder continue de noter ta position écran verrouillé pendant un enregistrement.",
-            "NSMotionUsageDescription": "Recorder note les mouvements du téléphone pour détecter les arrêts du métro, du tram et du bus.",
+            "NSLocationWhenInUseUsageDescription": "Recorder logs your location during your transit trips to train stop detection.",
+            "NSLocationAlwaysAndWhenInUseUsageDescription": "Recorder keeps logging your location with the screen locked during a recording.",
+            "NSMotionUsageDescription": "Recorder logs the phone's motion to detect metro, tram and bus stops.",
         },
     },
     "Terminus": {
         "name": "Terminus",
         "bundleIdentifier": "dev.chevrier.terminus",
-        "subtitle": "Te prévient avant ton arrêt",
-        "localizedDescription": "Enregistre tes trajets habituels en transports et te prévient juste avant ton arrêt. Version de test, sans le moteur de détection.",
+        "subtitle": "Alerts you before your stop",
+        "localizedDescription": "Saves your usual transit trips and alerts you just before your stop. Test build, without the detection engine.",
         "icon": "apps/ios/Terminus/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
         "privacy": {},
     },
@@ -32,7 +32,7 @@ APPS = {
 
 version, build, repo = sys.argv[1:4]
 ipas = sys.argv[4:]
-tag = version  # tags CalVer sans préfixe : 2026.11.1
+tag = version  # CalVer tags without prefix: 2026.11.1
 raw = f"https://raw.githubusercontent.com/{repo}/main"
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -66,8 +66,8 @@ for ipa in ipas:
 
 source = {
     "name": "Terminus (dev)",
-    "subtitle": "Builds de test de Terminus",
-    "description": "Builds de test de Terminus et de Terminus Recorder.",
+    "subtitle": "Terminus test builds",
+    "description": "Test builds of Terminus and Terminus Recorder.",
     "website": f"https://github.com/{repo}",
     "iconURL": f"{raw}/{APPS['Recorder']['icon']}",
     "tintColor": "#0066CC",

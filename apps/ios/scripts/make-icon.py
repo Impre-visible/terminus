@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Génère les icônes 1024x1024 des applis iOS (PNG, sans dépendance) et leurs Contents.json.
+"""Generates the 1024x1024 icons of the iOS apps (PNG, no dependency) and their Contents.json.
 
-- Recorder : fond bleu nuit, pastille rouge d'enregistrement, anneau blanc.
-- Terminus : fond bleu, panneau d'arrêt blanc (cercle) avec une barre verticale.
-Usage : python3 apps/ios/scripts/make-icon.py
+- Recorder: midnight blue background, red recording dot, white ring.
+- Terminus: blue background, white stop sign (circle) with a vertical bar.
+Usage: python3 apps/ios/scripts/make-icon.py
 """
 import json, os, struct, zlib
 

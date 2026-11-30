@@ -14,29 +14,29 @@ struct HomeView: View {
                 Section {
                     HStack(spacing: 12) {
                         Circle().fill(store.trips.isEmpty ? Color.secondary : Color.green).frame(width: 10, height: 10)
-                        Text(store.trips.isEmpty ? "Aucun trajet suivi" : "En veille")
+                        Text(store.trips.isEmpty ? L10n.homeNoTrips : L10n.homeStandby)
                         Spacer()
                         if !store.trips.isEmpty {
-                            Text(activeCount == 1 ? "1 trajet suivi" : "\(activeCount) trajets suivis")
+                            Text(L10n.homeTracked(count: activeCount))
                                 .foregroundStyle(.secondary)
                         }
                     }
                 } footer: {
-                    Text("Prends tes transports comme d'habitude : Terminus reconnaîtra le trajet et le sens, puis te préviendra avant ton arrêt.")
+                    Text(L10n.homeFooter)
                 }
 
                 if let alert = store.data.oneShot {
-                    Section("Alerte ponctuelle") {
+                    Section(L10n.homeOneShot) {
                         HStack {
                             Label(store.stopName(alert.stopId), systemImage: "bell.fill")
                             Spacer()
-                            Button("Annuler", role: .destructive) { store.setOneShot(stopId: nil) }
+                            Button(L10n.commonCancel, role: .destructive) { store.setOneShot(stopId: nil) }
                                 .buttonStyle(.borderless)
                         }
                     }
                 }
 
-                Section("Trajets") {
+                Section(L10n.homeTrips) {
                     ForEach(store.trips, id: \.id) { trip in
                         NavigationLink(value: trip.id) {
                             TripRow(trip: trip)
@@ -49,13 +49,13 @@ struct HomeView: View {
                     Button {
                         showAdd = true
                     } label: {
-                        Label("Ajouter un trajet", systemImage: "plus")
+                        Label(L10n.homeAddTrip, systemImage: "plus")
                     }
                 }
 
                 if store.index == nil {
                     Section {
-                        Text("Réseau introuvable dans l'appli.").foregroundStyle(.red)
+                        Text(L10n.homeNetworkMissing).foregroundStyle(.red)
                     }
                 }
             }
@@ -68,14 +68,14 @@ struct HomeView: View {
                     } label: {
                         Image(systemName: "gearshape")
                     }
-                    .accessibilityLabel("Réglages")
+                    .accessibilityLabel(L10n.settingsTitle)
                 }
             }
             .safeAreaInset(edge: .bottom) {
                 NavigationLink {
                     OneShotView()
                 } label: {
-                    Label("Préviens-moi avant un arrêt", systemImage: "bell")
+                    Label(L10n.homeAlertBeforeStop, systemImage: "bell")
                         .font(.headline)
                         .frame(maxWidth: .infinity, minHeight: 34)
                 }
@@ -89,7 +89,7 @@ struct HomeView: View {
             .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(isPresented: $showDonation) { DonationView(isPrompt: true) }
             .task {
-                // Invitation au don : une seule fois, et seulement si l'App Store propose les dons.
+                // Donation prompt: only once, and only if the App Store offers donations.
                 guard store.shouldOfferDonation else { return }
                 await tipJar.load()
                 guard tipJar.available else { return }
@@ -127,7 +127,7 @@ struct TripRow: View {
             }
             if !trip.active {
                 Spacer()
-                Text("En pause").font(.footnote).foregroundStyle(.secondary)
+                Text(L10n.homePaused).font(.footnote).foregroundStyle(.secondary)
             }
         }
         .padding(.vertical, 2)

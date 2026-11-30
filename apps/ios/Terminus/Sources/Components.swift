@@ -1,7 +1,7 @@
 import Shared
 import SwiftUI
 
-/// Pastille de ligne aux couleurs du réseau (GTFS route_color / route_text_color).
+/// Line badge in the network colors (GTFS route_color / route_text_color).
 struct LineBadge: View {
     let line: Line
     var size: CGFloat = 30
@@ -17,11 +17,11 @@ struct LineBadge: View {
             .padding(.horizontal, line.shortName.count > 2 ? size * 0.18 : 0)
             .frame(minWidth: size, minHeight: size, maxHeight: size)
             .background(Color(hex: line.color), in: isRound ? AnyShape(Capsule()) : AnyShape(RoundedRectangle(cornerRadius: size * 0.22)))
-            .accessibilityLabel("Ligne \(line.shortName)")
+            .accessibilityLabel(L10n.a11yLine(name: line.shortName))
     }
 }
 
-/// Rangée de pastilles (les premières lignes d'un arrêt).
+/// Row of badges (the first lines serving a stop).
 struct LineBadges: View {
     let lines: [Line]
     var max = 6
@@ -36,7 +36,7 @@ struct LineBadges: View {
     }
 }
 
-/// Itinéraire en une ligne : pastilles des lignes séparées par des chevrons, puis le détail.
+/// Itinerary on one line: line badges separated by chevrons, then the details.
 struct ItineraryLabel: View {
     @Environment(AppStore.self) private var store
     let itinerary: Itinerary
@@ -61,20 +61,20 @@ struct ItineraryLabel: View {
 
     private var details: String {
         let transfers = Int(itinerary.transfers)
-        var parts = [Int(itinerary.stopCount).stopsText]
+        var parts = [L10n.commonStops(count: Int(itinerary.stopCount))]
         if transfers == 0 {
-            parts.append("direct")
+            parts.append(L10n.itineraryDirect)
         } else {
-            parts.append(transfers == 1 ? "1 correspondance" : "\(transfers) correspondances")
-            parts.append("via " + itinerary.transferStops.map(store.stopName).joined(separator: ", "))
+            parts.append(L10n.itineraryTransfers(count: transfers))
+            parts.append(L10n.itineraryVia(stops: itinerary.transferStops.map(store.stopName).joined(separator: ", ")))
         }
-        if itinerary.walkCount > 0 { parts.append("à pied entre stations") }
+        if itinerary.walkCount > 0 { parts.append(L10n.itineraryWalk) }
         return parts.joined(separator: " · ")
     }
 }
 
 extension Color {
-    /// `RRGGBB` sans dièse ; gris si la valeur est invalide.
+    /// `RRGGBB` without a hash sign; gray if the value is invalid.
     init(hex: String) {
         let value = UInt32(hex.trimmingCharacters(in: CharacterSet(charactersIn: "#")), radix: 16) ?? 0x8E8E93
         self.init(
@@ -83,8 +83,4 @@ extension Color {
             blue: Double(value & 0xFF) / 255
         )
     }
-}
-
-extension Int {
-    var stopsText: String { self == 1 ? "1 arrêt" : "\(self) arrêts" }
 }

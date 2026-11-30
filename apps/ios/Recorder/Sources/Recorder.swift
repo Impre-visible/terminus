@@ -26,7 +26,7 @@ final class Recorder {
     @ObservationIgnored private let altimeter = CMAltimeter()
     @ObservationIgnored private let sensorQueue: OperationQueue = {
         let queue = OperationQueue()
-        queue.name = "capteurs"
+        queue.name = "sensors"
         queue.maxConcurrentOperationCount = 1
         return queue
     }()
@@ -45,14 +45,14 @@ final class Recorder {
         return String(format: "%.0f km/h", l.speed * 3.6)
     }
 
-    // MARK: - Démarrage / arrêt
+    // MARK: - Start / stop
 
     func start() {
         errorMessage = nil
         locationManager.requestWhenInUseAuthorization()
         UIDevice.current.isBatteryMonitoringEnabled = true
 
-        // UIDevice est isolé sur le main actor : on lit ses infos ici et on les passe en paramètre.
+        // UIDevice is isolated to the main actor: read its info here and pass it as parameters.
         let device = UIDevice.current
         let newSession: RecordingSession
         do {
@@ -63,7 +63,7 @@ final class Recorder {
                 deviceSystem: "\(device.systemName) \(device.systemVersion)"
             )
         } catch {
-            errorMessage = "Création du dossier impossible : \(error.localizedDescription)"
+            errorMessage = L10n.errorFolder(error: error.localizedDescription)
             return
         }
 
@@ -75,9 +75,9 @@ final class Recorder {
         isStationary = false
         isRecording = true
 
-        // Permet de continuer en arrière-plan avec la permission « Lorsque l'app est active ».
+        // Keeps running in the background with the "While Using the App" permission.
         backgroundSession = CLBackgroundActivitySession()
-        // La localisation d'abord : c'est elle qui garde l'appli en vie pour Core Motion.
+        // Location first: it is what keeps the app alive for Core Motion.
         startLocation(newSession)
         startSensors(newSession)
         logBattery(newSession, force: true)
@@ -102,7 +102,7 @@ final class Recorder {
         refreshSessions()
     }
 
-    /// `boardingMode` : mode du véhicule pour un repère « Monté » (correspondances).
+    /// `boardingMode`: vehicle mode for a "Boarded" marker (transfers).
     func mark(_ kind: MarkerKind, boardingMode: TransportMode? = nil) {
         guard let session else { return }
         markerCount += 1
@@ -129,13 +129,13 @@ final class Recorder {
                     self.handle(update, session: session)
                 }
             } catch {
-                self?.errorMessage = "GPS : \(error.localizedDescription)"
+                self?.errorMessage = L10n.errorGps(error: error.localizedDescription)
             }
         }
     }
 
     private func handle(_ update: CLLocationUpdate, session: RecordingSession) {
-        // `isStationary` est déprécié sur iOS 18 au profit de `stationary`.
+        // `isStationary` is deprecated on iOS 18 in favor of `stationary`.
         let stationary: Bool
         if #available(iOS 18.0, *) {
             stationary = update.stationary
@@ -163,10 +163,10 @@ final class Recorder {
         logBattery(session)
     }
 
-    // MARK: - Capteurs
+    // MARK: - Sensors
 
     private func startSensors(_ session: RecordingSession) {
-        // Les horodatages Core Motion partent du démarrage du téléphone : on les ramène en heure Unix.
+        // Core Motion timestamps count from phone boot: convert them to Unix time.
         let bootOffset = Date().timeIntervalSince1970 - ProcessInfo.processInfo.systemUptime
 
         if motionManager.isDeviceMotionAvailable {
@@ -191,7 +191,7 @@ final class Recorder {
         }
     }
 
-    // Les handlers tournent sur une file de fond : ils ne doivent pas être isolés sur le main actor.
+    // Handlers run on a background queue: they must not be isolated to the main actor.
     nonisolated private static func motionHandler(
         session: RecordingSession, bootOffset: TimeInterval
     ) -> CMDeviceMotionHandler {
@@ -240,16 +240,21 @@ final class Recorder {
             )
             session.activity.write(sample.toCsvRow())
             let flags = [a.stationary, a.walking, a.running, a.automotive, a.cycling, a.unknown]
-            let names = ["immobile", "marche", "course", "véhicule", "vélo", "inconnu"]
+            let names = [
+                L10n.activityStationary, L10n.activityWalking, L10n.activityRunning,
+                L10n.activityAutomotive, L10n.activityCycling, L10n.activityUnknown,
+            ]
             let active = zip(names, flags).filter { $0.1 }.map { $0.0 }
-            let confidence = ["faible", "moyenne", "haute"][min(a.confidence.rawValue, 2)]
-            let text = active.isEmpty ? "-" : active.joined(separator: " + ") + " (\(confidence))"
-            // File principale : on est déjà sur le main actor.
+            let confidence = [L10n.activityConfidenceLow, L10n.activityConfidenceMedium, L10n.activityConfidenceHigh][
+                min(a.confidence.rawValue, 2)
+            ]
+            let text = active.isEmpty ? "-" : L10n.activitySummary(activities: active.joined(separator: " + "), confidence: confidence)
+            // Main queue: we are already on the main actor.
             MainActor.assumeIsolated { recorder?.activityText = text }
         }
     }
 
-    // MARK: - Batterie
+    // MARK: - Battery
 
     private func logBattery(_ session: RecordingSession, force: Bool = false) {
         let now = Date()
@@ -265,7 +270,7 @@ final class Recorder {
         session.battery.write(sample.toCsvRow())
     }
 
-    // MARK: - Sessions enregistrées
+    // MARK: - Saved sessions
 
     func refreshSessions() {
         let fm = FileManager.default
@@ -277,7 +282,7 @@ final class Recorder {
             .sorted { $0.lastPathComponent > $1.lastPathComponent }
     }
 
-    /// Vrai pour le dossier de l'enregistrement en cours (jamais supprimable).
+    /// True for the folder of the recording in progress (never deletable).
     func isCurrent(_ url: URL) -> Bool {
         url.standardizedFileURL == session?.folder.standardizedFileURL
     }
@@ -291,15 +296,15 @@ final class Recorder {
     func deleteSessions(at offsets: IndexSet) {
         for index in offsets {
             let url = sessions[index]
-            // Jamais la session en cours.
+            // Never the session in progress.
             if url.standardizedFileURL == session?.folder.standardizedFileURL { continue }
             try? FileManager.default.removeItem(at: url)
         }
         refreshSessions()
     }
 
-    /// Crée un .zip du dossier (astuce NSFileCoordinator .forUploading, sans dépendance).
-    /// Nommée `zipFolder` pour ne pas masquer la fonction globale `zip`.
+    /// Creates a .zip of the folder (NSFileCoordinator .forUploading trick, no dependency).
+    /// Named `zipFolder` so it does not shadow the global `zip` function.
     func zipFolder(_ folder: URL) -> URL? {
         var result: URL?
         var coordinatorError: NSError?
@@ -313,13 +318,13 @@ final class Recorder {
                 result = dest
             }
         }
-        if result == nil { errorMessage = "Export impossible" }
+        if result == nil { errorMessage = L10n.errorExport }
         return result
     }
 }
 
-/// Accès à `isStationary` (iOS 17) sans avertissement de dépréciation : l'API est
-/// remplacée par `stationary` sur iOS 18, utilisée en priorité ci-dessus.
+/// Access to `isStationary` (iOS 17) without a deprecation warning: the API is
+/// replaced by `stationary` on iOS 18, which is preferred above.
 private protocol LegacyStationary {
     var isStationary: Bool { get }
 }

@@ -1,7 +1,7 @@
 import Foundation
 import UserNotifications
 
-/// Affiche les notifications de Terminus même quand l'appli est au premier plan.
+/// Shows Terminus notifications even when the app is in the foreground.
 final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter,
@@ -21,22 +21,22 @@ enum Notifier {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
-    /// Alerte « descends bientôt ». Time Sensitive si l'appareil l'autorise.
+    /// "Get off soon" alert. Time Sensitive if the device allows it.
     static func stopAlert(stopName: String, lineName: String) async {
         let content = UNMutableNotificationContent()
-        content.title = "Descends au prochain arrêt"
-        content.body = "\(stopName), ligne \(lineName)."
+        content.title = L10n.liveGetOffNext
+        content.body = L10n.notificationStopBody(stop: stopName, line: lineName)
         content.sound = .default
         content.interruptionLevel = .timeSensitive
         let request = UNNotificationRequest(identifier: "terminus.stop", content: content, trigger: nil)
         try? await UNUserNotificationCenter.current().add(request)
     }
 
-    /// Alerte « correspondance au prochain arrêt ».
+    /// "Transfer at the next stop" alert.
     static func transferAlert(stopName: String, nextLine: String) async {
         let content = UNMutableNotificationContent()
-        content.title = "Correspondance au prochain arrêt"
-        content.body = "Descends à \(stopName) pour la ligne \(nextLine)."
+        content.title = L10n.notificationTransferTitle
+        content.body = L10n.notificationTransferBody(stop: stopName, line: nextLine)
         content.sound = .default
         content.interruptionLevel = .timeSensitive
         let request = UNNotificationRequest(identifier: "terminus.transfer", content: content, trigger: nil)

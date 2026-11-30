@@ -9,12 +9,12 @@ plugins {
 kotlin {
     jvmToolchain(libs.versions.jvm.get().toInt())
 
-    // Bytecode Java 17 : consommé tel quel par les applis Android.
+    // Java 17 bytecode: consumed as is by the Android apps.
     jvm {
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
     }
 
-    // Framework statique : lié dans l'appli, jamais embarqué.
+    // Static framework: linked into the app, never embedded.
     val xcframework = XCFramework("Shared")
     listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
         target.binaries.framework {

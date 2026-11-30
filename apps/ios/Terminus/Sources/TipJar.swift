@@ -2,8 +2,8 @@ import Foundation
 import Observation
 import StoreKit
 
-/// Dons par achats intégrés « consommables » (StoreKit 2). Hors App Store (SideStore, produits
-/// non configurés), la liste reste vide : l'appli ne propose alors jamais de don.
+/// Donations through consumable in-app purchases (StoreKit 2). Outside the App Store (SideStore,
+/// products not configured), the list stays empty and the app never offers a donation.
 @MainActor
 @Observable
 final class TipJar {
@@ -36,7 +36,7 @@ final class TipJar {
         }
     }
 
-    /// Termine les achats restés en attente (validation parentale, coupure réseau...).
+    /// Finishes purchases left pending (parental approval, network loss...).
     static func listenForTransactions() async {
         for await update in Transaction.updates {
             if case .verified(let transaction) = update { await transaction.finish() }

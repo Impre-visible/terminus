@@ -1,19 +1,19 @@
 package dev.chevrier.terminus.shared
 
 /*
- * Modèles d'échantillons et schéma CSV : source de vérité unique des colonnes
- * et du formatage. L'appli iOS appelle `toCsvRow()` pour chaque ligne écrite.
- * Chaque ligne CSV est renvoyée SANS saut de ligne final.
+ * Sample models and CSV schema: the single source of truth for columns
+ * and formatting. The iOS app calls `toCsvRow()` for every row it writes.
+ * Each CSV row is returned WITHOUT a trailing newline.
  */
 
 private fun row(vararg fields: String): String = fields.joinToString(",")
 
 private fun List<String>.checkSize(n: Int, file: String): List<String> {
-    require(size == n) { "$file : $n colonnes attendues, $size reçues ($this)" }
+    require(size == n) { "$file: expected $n columns, got $size ($this)" }
     return this
 }
 
-/** Une position GPS (CLLocation). Les précisions négatives signifient « invalide », comme dans iOS. */
+/** A GPS fix (CLLocation). Negative accuracies mean "invalid", as in iOS. */
 data class LocationSample(
     val t: Double,
     val lat: Double,
@@ -46,19 +46,19 @@ data class LocationSample(
 
         fun fromCsv(f: List<String>): LocationSample {
             f.checkSize(HEADER.size, FILE_NAME)
-            fun d(i: Int) = Fmt.parseDouble(f[i]) ?: error("$FILE_NAME : colonne ${HEADER[i]} vide")
+            fun d(i: Int) = Fmt.parseDouble(f[i]) ?: error("$FILE_NAME: empty column ${HEADER[i]}")
             return LocationSample(d(0), d(1), d(2), d(3), d(4), d(5), d(6), d(7), d(8), d(9), Fmt.parseFlag(f[10]))
         }
     }
 }
 
-/** Core Motion deviceMotion : accélération utilisateur (g), gravité (g), champ magnétique (µT). */
+/** Core Motion deviceMotion: user acceleration (g), gravity (g), magnetic field (µT). */
 data class MotionSample(
     val t: Double,
     val ax: Double, val ay: Double, val az: Double,
     val gx: Double, val gy: Double, val gz: Double,
     val mx: Double, val my: Double, val mz: Double,
-    /** CMMagneticFieldCalibrationAccuracy : -1 non calibré, 0 faible, 1 moyen, 2 haut. */
+    /** CMMagneticFieldCalibrationAccuracy: -1 uncalibrated, 0 low, 1 medium, 2 high. */
     val magAcc: Int,
 ) {
     fun toCsvRow(): String = row(
@@ -76,13 +76,13 @@ data class MotionSample(
 
         fun fromCsv(f: List<String>): MotionSample {
             f.checkSize(HEADER.size, FILE_NAME)
-            fun d(i: Int) = Fmt.parseDouble(f[i]) ?: error("$FILE_NAME : colonne ${HEADER[i]} vide")
+            fun d(i: Int) = Fmt.parseDouble(f[i]) ?: error("$FILE_NAME: empty column ${HEADER[i]}")
             return MotionSample(d(0), d(1), d(2), d(3), d(4), d(5), d(6), d(7), d(8), d(9), f[10].trim().toInt())
         }
     }
 }
 
-/** CMMotionActivity. `confidence` : 0 faible, 1 moyenne, 2 haute. */
+/** CMMotionActivity. `confidence`: 0 low, 1 medium, 2 high. */
 data class ActivitySample(
     val t: Double,
     val stationary: Boolean,
@@ -109,14 +109,14 @@ data class ActivitySample(
             f.checkSize(HEADER.size, FILE_NAME)
             fun b(i: Int) = Fmt.parseFlag(f[i])
             return ActivitySample(
-                Fmt.parseDouble(f[0]) ?: error("$FILE_NAME : t vide"),
+                Fmt.parseDouble(f[0]) ?: error("$FILE_NAME: empty t"),
                 b(1), b(2), b(3), b(4), b(5), b(6), f[7].trim().toInt(),
             )
         }
     }
 }
 
-/** CMAltimeter : altitude relative (m) et pression (kPa). */
+/** CMAltimeter: relative altitude (m) and pressure (kPa). */
 data class AltitudeSample(
     val t: Double,
     val relAltM: Double,
@@ -131,32 +131,32 @@ data class AltitudeSample(
 
         fun fromCsv(f: List<String>): AltitudeSample {
             f.checkSize(HEADER.size, FILE_NAME)
-            fun d(i: Int) = Fmt.parseDouble(f[i]) ?: error("$FILE_NAME : colonne ${HEADER[i]} vide")
+            fun d(i: Int) = Fmt.parseDouble(f[i]) ?: error("$FILE_NAME: empty column ${HEADER[i]}")
             return AltitudeSample(d(0), d(1), d(2))
         }
     }
 }
 
 /**
- * Marqueur de vérité terrain posé à la main. Les codes sont figés (format de fichier) ;
- * les libellés et les aides s'affichent dans l'appli.
+ * Ground truth marker placed by hand. The codes are frozen (file format);
+ * the labels and hints are shown in the app.
  */
 enum class MarkerKind(val code: String, val label: String, val hint: String) {
-    MONTE("monte", "Monté", "Les portes se ferment, tu es dedans"),
-    A_QUAI("a_quai", "À l'arrêt", "Le véhicule s'immobilise à une station"),
-    REPART("repart", "Repart", "Le véhicule redémarre"),
-    DESCENDU("descendu", "Descendu", "Tu as posé le pied dehors");
+    MONTE("monte", "Boarded", "Doors close, you are on board"),
+    A_QUAI("a_quai", "Stopped", "The vehicle comes to a stop at a station"),
+    REPART("repart", "Departing", "The vehicle starts moving again"),
+    DESCENDU("descendu", "Got off", "You have stepped off");
 
     companion object {
         fun fromCode(code: String): MarkerKind =
-            entries.firstOrNull { it.code == code } ?: throw IllegalArgumentException("marqueur inconnu : '$code'")
+            entries.firstOrNull { it.code == code } ?: throw IllegalArgumentException("unknown marker: '$code'")
     }
 }
 
 /**
- * Position vide (null) si aucun point GPS n'a encore été reçu.
- * `mode` (code de [TransportMode]) n'est renseigné que pour [MarkerKind.MONTE] : le mode du
- * véhicule dans lequel on monte, pour les trajets avec correspondances (schéma 3).
+ * Location is empty (null) if no GPS fix has been received yet.
+ * `mode` (a [TransportMode] code) is only set for [MarkerKind.MONTE]: the mode of the
+ * vehicle being boarded, for trips with transfers (schema 3).
  */
 data class Marker(
     val t: Double,
@@ -180,16 +180,16 @@ data class Marker(
     companion object {
         const val FILE_NAME = "markers.csv"
         val HEADER = listOf("t", "kind", "lat", "lon", "h_acc", "mode")
-        /** En-tête des schémas 1 et 2 (sans `mode`), toujours accepté en lecture. */
+        /** Header of schemas 1 and 2 (without `mode`), still accepted when reading. */
         val LEGACY_HEADER = HEADER.dropLast(1)
         val csvHeader: String get() = HEADER.joinToString(",")
 
         fun fromCsv(f: List<String>): Marker {
             require(f.size == HEADER.size || f.size == LEGACY_HEADER.size) {
-                "$FILE_NAME : ${HEADER.size} colonnes attendues, ${f.size} reçues ($f)"
+                "$FILE_NAME: expected ${HEADER.size} columns, got ${f.size} ($f)"
             }
             return Marker(
-                Fmt.parseDouble(f[0]) ?: error("$FILE_NAME : t vide"),
+                Fmt.parseDouble(f[0]) ?: error("$FILE_NAME: empty t"),
                 MarkerKind.fromCode(f[1].trim()),
                 Fmt.parseDouble(f[2]), Fmt.parseDouble(f[3]), Fmt.parseDouble(f[4]),
                 f.getOrNull(5)?.trim()?.ifEmpty { null },
@@ -199,8 +199,8 @@ data class Marker(
 }
 
 /**
- * Batterie (UIDevice). `levelPct` vaut -100 si iOS ne connaît pas le niveau ;
- * la mesure n'est précise qu'à 5 % près. `state` : 0 inconnu, 1 sur batterie, 2 en charge, 3 pleine.
+ * Battery (UIDevice). `levelPct` is -100 when iOS does not know the level;
+ * the reading is only accurate to 5 %. `state`: 0 unknown, 1 unplugged, 2 charging, 3 full.
  */
 data class BatterySample(
     val t: Double,
@@ -218,8 +218,8 @@ data class BatterySample(
         fun fromCsv(f: List<String>): BatterySample {
             f.checkSize(HEADER.size, FILE_NAME)
             return BatterySample(
-                Fmt.parseDouble(f[0]) ?: error("$FILE_NAME : t vide"),
-                Fmt.parseDouble(f[1]) ?: error("$FILE_NAME : level_pct vide"),
+                Fmt.parseDouble(f[0]) ?: error("$FILE_NAME: empty t"),
+                Fmt.parseDouble(f[1]) ?: error("$FILE_NAME: empty level_pct"),
                 f[2].trim().toInt(),
                 Fmt.parseFlag(f[3]),
             )
@@ -227,20 +227,20 @@ data class BatterySample(
     }
 }
 
-/** Découpe une ligne CSV (aucun champ du schéma ne contient de virgule). */
+/** Splits a CSV line (no field of the schema contains a comma). */
 fun splitCsvLine(line: String): List<String> = line.trimEnd('\r').split(',')
 
-/** Mode de transport choisi au début d'un enregistrement (et plus tard d'un trajet). */
+/** Transport mode chosen at the start of a recording (and later of a trip). */
 enum class TransportMode(val code: String, val label: String) {
-    METRO("metro", "Métro"),
+    METRO("metro", "Metro"),
     TRAM("tram", "Tram"),
     BUS("bus", "Bus"),
     TRAIN("train", "Train"),
-    FERRY("ferry", "Bateau"),
-    CABLE("cable", "Funiculaire ou câble");
+    FERRY("ferry", "Ferry"),
+    CABLE("cable", "Funicular or cable car");
 
     companion object {
         fun fromCode(code: String): TransportMode =
-            entries.firstOrNull { it.code == code } ?: throw IllegalArgumentException("mode inconnu : '$code'")
+            entries.firstOrNull { it.code == code } ?: throw IllegalArgumentException("unknown mode: '$code'")
     }
 }

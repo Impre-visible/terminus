@@ -32,9 +32,9 @@ import dev.chevrier.terminus.shared.LocationSample
 import dev.chevrier.terminus.shared.MotionSample
 
 /**
- * Service au premier plan (type location) : GPS 1 Hz, mouvement 20 Hz, baromètre, batterie.
- * Les accélérations sont converties en g et les horodatages capteurs en secondes Unix,
- * pour rester comparables aux enregistrements iPhone.
+ * Foreground service (location type): GPS 1 Hz, motion 20 Hz, barometer, battery.
+ * Accelerations are converted to g and sensor timestamps to Unix seconds,
+ * to stay comparable with iPhone recordings.
  */
 class RecordingService : Service() {
     private lateinit var sensors: SensorManager
@@ -44,7 +44,7 @@ class RecordingService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
     private var session: RecordingSession? = null
 
-    // Décalage entre l'horloge de démarrage du téléphone et l'heure Unix.
+    // Offset between the phone's boot clock and Unix time.
     private val bootOffset = System.currentTimeMillis() / 1000.0 - SystemClock.elapsedRealtimeNanos() / 1e9
 
     private val gravity = DoubleArray(3)
@@ -76,7 +76,7 @@ class RecordingService : Service() {
         wakeLock = (getSystemService(POWER_SERVICE) as PowerManager)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "terminus:recorder").apply { acquire(4 * 60 * 60 * 1000L) }
 
-        // La localisation d'abord : c'est elle qui justifie le service au premier plan.
+        // Location first: it is what justifies the foreground service.
         startLocation()
         startSensors()
         main.post(batteryTick)
@@ -103,12 +103,12 @@ class RecordingService : Service() {
 
     private fun startInForeground() {
         val manager = getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel(CHANNEL, "Enregistrement", NotificationManager.IMPORTANCE_LOW))
+        manager.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.recorder_notification_channel), NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.presence_video_online)
-            .setContentTitle("Recorder enregistre")
-            .setContentText(RecorderState.note.ifBlank { "Trajet en cours" })
+            .setContentTitle(getString(R.string.recorder_notification_title))
+            .setContentText(RecorderState.note.ifBlank { getString(R.string.recorder_notification_default_text) })
             .setContentIntent(open)
             .setOngoing(true)
             .build()
@@ -121,7 +121,7 @@ class RecordingService : Service() {
         try {
             locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, locationListener, Looper.getMainLooper())
         } catch (e: Exception) {
-            RecorderState.error = "GPS : ${e.message}"
+            RecorderState.error = getString(R.string.recorder_error_gps, e.message.orEmpty())
         }
     }
 
@@ -144,7 +144,7 @@ class RecordingService : Service() {
                 speedAcc = if (loc.hasSpeedAccuracy()) loc.speedAccuracyMetersPerSecond.toDouble() else -1.0,
                 course = if (loc.hasBearing()) loc.bearing.toDouble() else -1.0,
                 courseAcc = if (loc.hasBearingAccuracy()) loc.bearingAccuracyDegrees.toDouble() else -1.0,
-                // Pas d'équivalent Android de CLLocationUpdate.isStationary.
+                // No Android equivalent of CLLocationUpdate.isStationary.
                 stationary = false,
             ).toCsvRow(),
         )
@@ -152,9 +152,9 @@ class RecordingService : Service() {
 
     private fun startSensors() {
         sensors = getSystemService(SENSOR_SERVICE) as SensorManager
-        sensorThread = HandlerThread("capteurs").apply { start() }
+        sensorThread = HandlerThread("sensors").apply { start() }
         val handler = Handler(sensorThread.looper)
-        val period = 50_000 // µs, soit 20 Hz
+        val period = 50_000 // µs, i.e. 20 Hz
         listOf(Sensor.TYPE_GRAVITY, Sensor.TYPE_MAGNETIC_FIELD, Sensor.TYPE_LINEAR_ACCELERATION).forEach { type ->
             sensors.getDefaultSensor(type)?.let { sensors.registerListener(sensorListener, it, period, handler) }
         }
@@ -170,7 +170,7 @@ class RecordingService : Service() {
             when (e.sensor.type) {
                 Sensor.TYPE_GRAVITY -> for (i in 0..2) gravity[i] = e.values[i] / G
                 Sensor.TYPE_MAGNETIC_FIELD -> for (i in 0..2) magnetic[i] = e.values[i].toDouble()
-                // Une ligne par échantillon d'accélération, avec la dernière gravité et le dernier champ connus.
+                // One row per acceleration sample, with the last known gravity and magnetic field.
                 Sensor.TYPE_LINEAR_ACCELERATION -> s.motion.write(
                     MotionSample(
                         t, e.values[0] / G, e.values[1] / G, e.values[2] / G,
@@ -191,12 +191,12 @@ class RecordingService : Service() {
         }
 
         override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
-            // SENSOR_STATUS 0..3 ramené à l'échelle iOS -1..2.
+            // SENSOR_STATUS 0..3 mapped to the iOS scale -1..2.
             if (sensor.type == Sensor.TYPE_MAGNETIC_FIELD) magAccuracy = accuracy - 1
         }
     }
 
-    // Batterie toutes les 60 s, plus une mesure à l'arrêt.
+    // Battery every 60 s, plus one reading on stop.
     private val batteryTick = object : Runnable {
         override fun run() {
             logBattery()

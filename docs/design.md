@@ -1,39 +1,39 @@
-# Design de Terminus
+# Terminus design
 
-Décision du 28/11/2026 : **direction A, « Natif iOS »**. Maquettes : canvas « Terminus UX », page A.
+Decision of 28/11/2026: **direction A, "Native iOS"**. Mockups: "Terminus UX" canvas, page A.
 
-## Principe
+## Principle
 
-L'appli disparaît derrière le système. On l'ouvre rarement (la détection est automatique), elle doit donc ressembler à un réglage d'iOS bien fait, pas à une marque qui réclame de l'attention.
+The app disappears behind the system. It is rarely opened (detection is automatic), so it should look like a well-made iOS setting, not like a brand demanding attention.
 
-- Expression 2/10, mouvement 2/10, densité 4/10.
-- Composants SwiftUI standard : `NavigationStack` avec grand titre, `List` en style `.insetGrouped`, feuilles modales (`.sheet`) avec Annuler / Ajouter, Live Activity et notification Time Sensitive pour l'alerte.
-- Pas de barre d'onglets : 2 destinations seulement. Réglages derrière l'icône en haut à droite, « Préviens-moi avant un arrêt » en bouton principal en bas, sous le pouce.
-- Un seul geste fort par écran : le grand titre « Encore 3 arrêts » pendant un trajet.
+- Expression 2/10, motion 2/10, density 4/10.
+- Standard SwiftUI components: `NavigationStack` with a large title, `List` in `.insetGrouped` style, modal sheets (`.sheet`) with Cancel / Add, Live Activity and Time Sensitive notification for the alert.
+- No tab bar: only 2 destinations. Settings behind the top-right icon, "Alert me before a stop" as the main button at the bottom, under the thumb.
+- A single strong gesture per screen: the large title "3 stops left" during a trip.
 
-## Couleurs
+## Colors
 
-- Couleurs sémantiques du système (`.systemGroupedBackground`, `.label`, `.secondaryLabel`, séparateurs) : mode sombre gratuit.
-- Accent : bleu système assombri `#0066CC` (5,6:1 sur blanc).
-- Les seules couleurs fortes sont celles des lignes (D vert `#00843D`, T4 violet `#7B2D8E`), issues des données GTFS (`route_color`).
-- Pas de couleur de marque, pas de dégradé, pas de carte décorative.
+- System semantic colors (`.systemGroupedBackground`, `.label`, `.secondaryLabel`, separators): dark mode for free.
+- Accent: darkened system blue `#0066CC` (5.6:1 on white).
+- The only strong colors are the line colors (D green `#00843D`, T4 purple `#7B2D8E`), taken from GTFS data (`route_color`).
+- No brand color, no gradient, no decorative map.
 
-## Typographie
+## Typography
 
-SF Pro via les styles dynamiques (`.largeTitle`, `.body`, `.subheadline`, `.footnote`), compatibles Dynamic Type. Chiffres en `monospacedDigit()` pour les horaires et le compte d'arrêts.
+SF Pro through the dynamic styles (`.largeTitle`, `.body`, `.subheadline`, `.footnote`), compatible with Dynamic Type. Digits in `monospacedDigit()` for times and the stop count.
 
-## Icônes et retours
+## Icons and feedback
 
-SF Symbols uniquement (`gearshape`, `bell`, `plus`, `chevron.right`, `tram.fill`). Haptique : impact fort à l'alerte, aucun sur la navigation.
+SF Symbols only (`gearshape`, `bell`, `plus`, `chevron.right`, `tram.fill`). Haptics: strong impact on the alert, none on navigation.
 
-## Écrans
+## Screens
 
-1. Accueil : état de veille, liste des trajets (un trajet couvre les deux sens), bouton « Préviens-moi ».
-2. Ajouter un trajet : feuille modale, arrêts A et B, puis les itinéraires proposés (0, 1, 2 correspondances ou plus, sans bus d'abord) à cocher : un trajet garde toutes les variantes qu'on emprunte selon les jours. Moment de l'alerte, et en option une alerte avant chaque correspondance.
-3. Trajet en cours : compte d'arrêts restants sur tout l'itinéraire, ligne du tronçon en cours, prochaine correspondance, liste des arrêts, « Ce n'est pas mon trajet ».
-4. Alerte : notification Time Sensitive et Live Activity sur l'écran verrouillé.
-5. Ponctuel : recherche d'arrêt avec récents, jamais d'écran de recherche vide.
+1. Home: monitoring status, list of trips (a trip covers both directions), "Alert me before a stop" button.
+2. Add a trip: modal sheet, stops A and B, then the suggested itineraries (0, 1, 2 or more transfers, without buses first) to check: a trip keeps every variant taken depending on the day. Alert timing, and optionally an alert before each transfer.
+3. Trip in progress: number of stops left over the whole itinerary, line of the current leg, next transfer, list of stops, "This Isn't My Trip".
+4. Alert: Time Sensitive notification and Live Activity on the lock screen.
+5. One-off: stop search with recent stops, never an empty search screen.
 
-## Android (plus tard)
+## Android (later)
 
-Même structure, rendue en Material 3 (page C du canvas) plutôt que copiée d'iOS.
+Same structure, rendered in Material 3 (page C of the canvas) rather than copied from iOS.

@@ -23,8 +23,8 @@ include(":shared")
 include(":tools:inspect")
 include(":tools:gtfs")
 
-// Applis Android : incluses seulement si un SDK Android est configuré (ANDROID_HOME ou
-// local.properties), pour que les modules JVM restent utilisables sans SDK.
+// Android apps: included only when an Android SDK is configured (ANDROID_HOME or
+// local.properties), so the JVM modules stay usable without an SDK.
 val localProps = file("local.properties")
 val hasAndroidSdk = System.getenv("ANDROID_HOME") != null ||
     System.getenv("ANDROID_SDK_ROOT") != null ||

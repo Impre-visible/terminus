@@ -3,19 +3,19 @@ package dev.chevrier.terminus.shared.network
 import dev.chevrier.terminus.shared.TextNormalizer
 import dev.chevrier.terminus.shared.TransportMode
 
-/** Une façon d'aller de `from` à `to` : une ligne, une direction et les arrêts parcourus. */
+/** One way to go from `from` to `to`: a line, a direction and the stops traveled. */
 data class LineOption(
     val line: Line,
     val direction: Direction,
     val fromIndex: Int,
     val toIndex: Int,
 ) {
-    /** Nombre d'arrêts entre le départ et l'arrivée (l'arrivée comprise). */
+    /** Number of stops between departure and arrival (arrival included). */
     val stopCount: Int get() = toIndex - fromIndex
     val stopIds: List<String> get() = direction.stopIds.subList(fromIndex, toIndex + 1)
 }
 
-/** Index de recherche sur un [Network] : arrêts par nom, lignes qui relient deux arrêts. */
+/** Search index over a [Network]: stops by name, lines linking two stops. */
 class NetworkIndex(val network: Network) {
     private val stopsById: Map<String, Stop> = network.stops.associateBy { it.id }
     private val linesById: Map<String, Line> = network.lines.associateBy { it.id }
@@ -32,12 +32,12 @@ class NetworkIndex(val network: Network) {
 
     fun line(id: String): Line? = linesById[id]
 
-    /** Lignes qui desservent un arrêt, métro et tram d'abord. */
+    /** Lines serving a stop, metro and tram first. */
     fun linesAt(stopId: String): List<Line> = sortLines(linesByStop[stopId].orEmpty())
 
     /**
-     * Arrêts dont le nom contient tous les mots de la requête (sans accents ni casse).
-     * Les noms qui commencent par la requête passent en premier.
+     * Stops whose name contains every word of the query (ignoring accents and case).
+     * Names starting with the query come first.
      */
     fun searchStops(query: String, limit: Int = 30): List<Stop> {
         val q = TextNormalizer.searchKey(query)
@@ -51,8 +51,8 @@ class NetworkIndex(val network: Network) {
     }
 
     /**
-     * Lignes directes entre deux arrêts, dans le sens a → b. Pour un trajet aller-retour,
-     * appeler aussi avec les arrêts inversés.
+     * Direct lines between two stops, in the a → b direction. For a round trip,
+     * also call with the stops swapped.
      */
     fun linesBetween(from: String, to: String): List<LineOption> {
         if (from == to) return emptyList()
@@ -67,13 +67,13 @@ class NetworkIndex(val network: Network) {
         return options.sortedWith(compareBy({ modeRank(it.line.mode) }, { it.stopCount }, { it.line.shortName }))
     }
 
-    /** Itinéraires de `from` à `to`, avec le moins de correspondances possible (voir [ItineraryPlanner]). */
+    /** Itineraries from `from` to `to`, with as few transfers as possible (see [ItineraryPlanner]). */
     fun itineraries(from: String, to: String, maxTransfers: Int = 3, limit: Int = 8): List<Itinerary> =
         planner.plan(from, to, maxTransfers, limit)
 
     private val planner by lazy { ItineraryPlanner(this) }
 
-    /** Retrouve un tronçon enregistré : la direction de la ligne qui va de `from` à `to`. */
+    /** Resolves a saved leg: the direction of the line that goes from `from` to `to`. */
     fun resolveLeg(lineId: String, from: String, to: String): Leg? {
         val line = line(lineId) ?: return null
         for (direction in line.directions) {

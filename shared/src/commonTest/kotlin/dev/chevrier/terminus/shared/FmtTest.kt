@@ -41,7 +41,7 @@ class FmtTest {
 
     @Test
     fun negativeValuesAsInIos() {
-        // iOS renvoie -1 pour une vitesse ou une précision invalide.
+        // iOS returns -1 for an invalid speed or accuracy.
         assertEquals("-1.00", Fmt.num(-1.0, 2))
         assertEquals("-1.0", Fmt.num(-1.0, 1))
         assertEquals("-0.0", Fmt.num(-0.04, 1))

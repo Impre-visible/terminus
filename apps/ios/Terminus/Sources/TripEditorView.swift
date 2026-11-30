@@ -1,8 +1,8 @@
 import Shared
 import SwiftUI
 
-/// Création ou modification d'un trajet (feuille modale). Le trajet garde une ou plusieurs
-/// variantes (avec 0, 1, 2 correspondances ou plus) : la détection reconnaîtra celle du jour.
+/// Creates or edits a trip (modal sheet). The trip keeps one or more variants
+/// (with 0, 1, 2 or more transfers): detection will recognize the one taken that day.
 struct TripEditorView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -25,30 +25,30 @@ struct TripEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Nom, par exemple Maison ⇄ Travail", text: $name)
+                    TextField(L10n.editorNamePlaceholder, text: $name)
                 }
 
                 Section {
                     NavigationLink {
-                        StopPickerView(title: "Arrêt A") { stopA = $0.id }
+                        StopPickerView(title: L10n.editorStopA) { stopA = $0.id }
                     } label: {
-                        LabeledContent("Arrêt A", value: stopA.map(store.stopName) ?? "Choisir")
+                        LabeledContent(L10n.editorStopA, value: stopA.map(store.stopName) ?? L10n.editorChoose)
                     }
                     NavigationLink {
-                        StopPickerView(title: "Arrêt B") { stopB = $0.id }
+                        StopPickerView(title: L10n.editorStopB) { stopB = $0.id }
                     } label: {
-                        LabeledContent("Arrêt B", value: stopB.map(store.stopName) ?? "Choisir")
+                        LabeledContent(L10n.editorStopB, value: stopB.map(store.stopName) ?? L10n.editorChoose)
                     }
                 } footer: {
-                    Text("Un trajet vaut dans les deux sens : Terminus reconnaît l'aller et le retour.")
+                    Text(L10n.editorBothWays)
                 }
 
                 if stopA != nil && stopB != nil {
                     Section {
                         if stopA == stopB {
-                            Text("Choisis deux arrêts différents.").foregroundStyle(.secondary)
+                            Text(L10n.editorSameStop).foregroundStyle(.secondary)
                         } else if plans.isEmpty {
-                            Text("Aucun itinéraire trouvé entre ces deux arrêts.").foregroundStyle(.secondary)
+                            Text(L10n.editorNoRoute).foregroundStyle(.secondary)
                         } else {
                             ForEach(plans, id: \.signature) { plan in
                                 Button {
@@ -70,33 +70,33 @@ struct TripEditorView: View {
                             }
                         }
                     } header: {
-                        Text("Itinéraires")
+                        Text(L10n.editorRoutes)
                     } footer: {
-                        Text("Coche tous ceux que tu prends selon les jours : Terminus reconnaîtra celui du moment.")
+                        Text(L10n.editorRoutesFooter)
                     }
                 }
 
                 Section {
                     Stepper(value: $alertBefore, in: 1...3) {
-                        LabeledContent("Me prévenir", value: "\(alertBefore.stopsText) avant")
+                        LabeledContent(L10n.alertNotifyMe, value: L10n.alertStopsBefore(count: alertBefore))
                     }
                     if chosen.contains(where: { $0.transfers > 0 }) {
-                        Toggle("Aussi avant chaque correspondance", isOn: $alertBeforeTransfer)
+                        Toggle(L10n.alertBeforeTransfer, isOn: $alertBeforeTransfer)
                     }
                 } header: {
-                    Text("Alerte")
+                    Text(L10n.editorAlert)
                 } footer: {
-                    Text("Tes trajets restent sur cet iPhone.")
+                    Text(L10n.editorLocalIphone)
                 }
             }
-            .navigationTitle(trip == nil ? "Nouveau trajet" : "Modifier le trajet")
+            .navigationTitle(trip == nil ? L10n.editorNewTitle : L10n.editorEditTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Annuler") { dismiss() }
+                    Button(L10n.commonCancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(trip == nil ? "Ajouter" : "Enregistrer") { save() }
+                    Button(trip == nil ? L10n.editorAdd : L10n.editorSave) { save() }
                         .disabled(!canSave)
                 }
             }
@@ -127,7 +127,7 @@ struct TripEditorView: View {
         }
     }
 
-    /// Le calcul se fait quand les arrêts changent, pas à chaque rendu.
+    /// Computed when the stops change, not on every render.
     private func replan() {
         guard let a = stopA, let b = stopB, a != b else {
             plans = []
@@ -160,7 +160,7 @@ struct TripEditorView: View {
     }
 }
 
-/// Recherche d'arrêt par nom, avec les lignes qui le desservent.
+/// Stop search by name, with the lines serving each stop.
 struct StopPickerView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -173,7 +173,7 @@ struct StopPickerView: View {
     var body: some View {
         List {
             if query.isEmpty {
-                Text("Tape le nom de l'arrêt, par exemple « Bellecour » ou « part dieu ».")
+                Text(L10n.pickerHint)
                     .foregroundStyle(.secondary)
             } else {
                 let results = store.search(query)
@@ -194,7 +194,7 @@ struct StopPickerView: View {
                 }
             }
         }
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Nom de l'arrêt")
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L10n.pickerPrompt)
         .autocorrectionDisabled()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)

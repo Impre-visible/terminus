@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -32,6 +31,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -66,7 +67,7 @@ fun RecorderScreen() {
 
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
         if (result[Manifest.permission.ACCESS_FINE_LOCATION] == true) s.start(context)
-        else s.error = "Sans la position, Recorder ne peut pas enregistrer."
+        else s.error = context.getString(R.string.recorder_error_location_denied)
     }
     fun start() {
         val wanted = buildList {
@@ -81,10 +82,10 @@ fun RecorderScreen() {
     pendingDelete?.let { folder ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("Supprimer cet enregistrement ?") },
-            text = { Text("${folder.name}\nPense à l'exporter avant si tu veux le garder.") },
-            confirmButton = { TextButton(onClick = { s.delete(context, folder); pendingDelete = null }) { Text("Supprimer") } },
-            dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text("Annuler") } },
+            title = { Text(stringResource(R.string.recorder_delete_title)) },
+            text = { Text(stringResource(R.string.recorder_delete_message, folder.name)) },
+            confirmButton = { TextButton(onClick = { s.delete(context, folder); pendingDelete = null }) { Text(stringResource(R.string.common_delete)) } },
+            dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
 
@@ -99,8 +100,8 @@ fun RecorderScreen() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Recorder") },
-                actions = { IconButton(onClick = { showGuide = true }) { Icon(Icons.Default.Info, contentDescription = "Guide") } },
+                title = { Text(stringResource(R.string.recorder_main_title)) },
+                actions = { IconButton(onClick = { showGuide = true }) { Icon(Icons.Default.Info, contentDescription = stringResource(R.string.recorder_main_guide)) } },
             )
         },
     ) { padding ->
@@ -116,7 +117,7 @@ fun RecorderScreen() {
                             onClick = { if (!s.isRecording) s.mode = mode },
                             enabled = !s.isRecording,
                             shape = SegmentedButtonDefaults.itemShape(i, MODES.size),
-                        ) { Text(mode.label) }
+                        ) { Text(stringResource(I18n.mode(mode.code))) }
                     }
                 }
             }
@@ -125,8 +126,8 @@ fun RecorderScreen() {
                     value = s.note,
                     onValueChange = { s.note = it },
                     enabled = !s.isRecording,
-                    label = { Text("Trajet") },
-                    placeholder = { Text(placeholder(s.mode)) },
+                    label = { Text(stringResource(R.string.recorder_main_trip)) },
+                    placeholder = { Text(stringResource(placeholder(s.mode))) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -136,23 +137,23 @@ fun RecorderScreen() {
                     onClick = { if (s.isRecording) s.stop(context) else start() },
                     colors = if (s.isRecording) ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error) else ButtonDefaults.buttonColors(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                ) { Text(if (s.isRecording) "Arrêter l'enregistrement" else "Démarrer l'enregistrement", fontWeight = FontWeight.Bold) }
+                ) { Text(stringResource(if (s.isRecording) R.string.recorder_main_stop else R.string.recorder_main_start), fontWeight = FontWeight.Bold) }
             }
             if (s.isRecording) {
                 item { Markers() }
                 item { Live() }
             }
             s.error?.let { item { Text(it, color = MaterialTheme.colorScheme.error) } }
-            item { Text("Enregistrements", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
-            if (s.sessions.isEmpty()) item { Text("Aucun pour l'instant", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            item { Text(stringResource(R.string.recorder_sessions_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+            if (s.sessions.isEmpty()) item { Text(stringResource(R.string.recorder_sessions_empty), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             items(s.sessions, key = { it.name }) { folder ->
                 ListItem(
                     headlineContent = { Text(folder.name, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall) },
                     trailingContent = {
                         Row {
-                            IconButton(onClick = { Export.share(context, folder) }) { Icon(Icons.Default.Share, contentDescription = "Exporter") }
+                            IconButton(onClick = { Export.share(context, folder) }) { Icon(Icons.Default.Share, contentDescription = stringResource(R.string.common_export)) }
                             if (folder != s.session?.folder) {
-                                IconButton(onClick = { pendingDelete = folder }) { Icon(Icons.Default.Delete, contentDescription = "Supprimer") }
+                                IconButton(onClick = { pendingDelete = folder }) { Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.common_delete)) }
                             }
                         }
                     },
@@ -163,10 +164,10 @@ fun RecorderScreen() {
 }
 
 private fun placeholder(mode: TransportMode) = when (mode) {
-    TransportMode.TRAM -> "T4 vers Hôpital Feyzin Vienne"
-    TransportMode.BUS -> "C3 vers Gare Saint-Paul"
-    TransportMode.TRAIN -> "TER vers Saint-Étienne"
-    else -> "D vers Gare de Vénissieux"
+    TransportMode.TRAM -> R.string.recorder_placeholder_tram
+    TransportMode.BUS -> R.string.recorder_placeholder_bus
+    TransportMode.TRAIN -> R.string.recorder_placeholder_train
+    else -> R.string.recorder_placeholder_metro
 }
 
 @Composable
@@ -176,7 +177,7 @@ private fun Markers() {
     if (choosingMode) {
         AlertDialog(
             onDismissRequest = { choosingMode = false },
-            title = { Text("Monté dans") },
+            title = { Text(stringResource(R.string.recorder_markers_boarded_in)) },
             text = {
                 Column {
                     MODES.forEach { mode ->
@@ -184,22 +185,22 @@ private fun Markers() {
                             RecorderState.mark(MarkerKind.MONTE, mode)
                             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                             choosingMode = false
-                        }, modifier = Modifier.fillMaxWidth()) { Text(mode.label) }
+                        }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(I18n.mode(mode.code))) }
                     }
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = { choosingMode = false }) { Text("Annuler") } },
+            dismissButton = { TextButton(onClick = { choosingMode = false }) { Text(stringResource(R.string.common_cancel)) } },
         )
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Repères", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+        Text(stringResource(R.string.recorder_markers_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         listOf(listOf(MarkerKind.MONTE, MarkerKind.DESCENDU), listOf(MarkerKind.A_QUAI, MarkerKind.REPART)).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 row.forEach { kind ->
                     Button(
                         onClick = {
-                            // « Monté » demande le mode : métro puis tram, etc. pour les correspondances.
+                            // "Boarded" asks for the mode (metro then tram, etc.) to handle transfers.
                             if (kind == MarkerKind.MONTE) {
                                 choosingMode = true
                             } else {
@@ -210,14 +211,14 @@ private fun Markers() {
                         modifier = Modifier.weight(1f).heightIn(min = 80.dp),
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(kind.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                            Text(kind.hint, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+                            Text(stringResource(I18n.marker(kind.code)), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(stringResource(I18n.markerHint(kind.code)), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
                         }
                     }
                 }
             }
         }
-        Text("Touche le repère au moment où ça se passe. Le détail est dans le guide (i).", style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.recorder_markers_footer, "i"), style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -228,12 +229,12 @@ private fun Live() {
     LaunchedEffect(Unit) { while (true) { delay(1000); now = System.currentTimeMillis() } }
     val elapsed = (now - s.startMillis) / 1000
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("En direct", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-        LiveRow("Durée", "%d:%02d".format(elapsed / 60, elapsed % 60))
-        LiveRow("Points GPS", "${s.locationCount}")
-        LiveRow("Précision", s.accuracy?.let { "± %.0f m".format(it) } ?: "-")
-        LiveRow("Vitesse", s.speedKmh?.let { "%.0f km/h".format(it) } ?: "-")
-        LiveRow("Repères", "${s.markerCount}")
+        Text(stringResource(R.string.recorder_live_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+        LiveRow(stringResource(R.string.recorder_live_duration), "%d:%02d".format(elapsed / 60, elapsed % 60))
+        LiveRow(stringResource(R.string.recorder_live_gps_points), "${s.locationCount}")
+        LiveRow(stringResource(R.string.recorder_live_accuracy), s.accuracy?.let { "± %.0f m".format(it) } ?: "-")
+        LiveRow(stringResource(R.string.recorder_live_speed), s.speedKmh?.let { "%.0f km/h".format(it) } ?: "-")
+        LiveRow(stringResource(R.string.recorder_markers_title), "${s.markerCount}")
     }
 }
 
