@@ -7,7 +7,7 @@ import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
-/** Zippe un enregistrement (dossier racine compris, comme sur iPhone) et ouvre la feuille de partage. */
+/** Zips a recording (root folder included, as on iPhone) and opens the share sheet. */
 object Export {
     fun share(context: Context, folder: File) {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
@@ -25,6 +25,6 @@ object Export {
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(send, "Exporter ${folder.name}"))
+        context.startActivity(Intent.createChooser(send, context.getString(R.string.recorder_sessions_export_chooser, folder.name)))
     }
 }

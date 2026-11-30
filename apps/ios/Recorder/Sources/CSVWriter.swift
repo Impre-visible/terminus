@@ -1,7 +1,7 @@
 import Foundation
 
-/// Écrit des lignes CSV en tâche de fond, avec un tampon vidé toutes les 5 s ou tous les 16 Ko.
-/// L'état mutable n'est touché que depuis `queue` (file série), d'où `@unchecked Sendable`.
+/// Writes CSV lines in the background, with a buffer flushed every 5 s or every 16 KB.
+/// Mutable state is only touched from `queue` (serial queue), hence `@unchecked Sendable`.
 final class CSVWriter: @unchecked Sendable {
     private let handle: FileHandle
     private let queue: DispatchQueue
@@ -16,7 +16,7 @@ final class CSVWriter: @unchecked Sendable {
         write(header)
     }
 
-    /// `line` est une ligne sans saut de ligne final, produite par le module Shared.
+    /// `line` is a line without a trailing newline, produced by the Shared module.
     func write(_ line: String) {
         queue.async { [self] in
             guard !closed else { return }

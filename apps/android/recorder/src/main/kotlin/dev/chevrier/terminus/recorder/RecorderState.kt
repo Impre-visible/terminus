@@ -12,7 +12,7 @@ import dev.chevrier.terminus.shared.MarkerKind
 import dev.chevrier.terminus.shared.TransportMode
 import java.io.File
 
-/** État partagé entre l'interface et le service d'enregistrement (lu et écrit sur le thread principal). */
+/** State shared between the UI and the recording service (read and written on the main thread). */
 object RecorderState {
     var note by mutableStateOf("")
     var mode by mutableStateOf(TransportMode.METRO)
@@ -51,7 +51,7 @@ object RecorderState {
         context.stopService(Intent(context, RecordingService::class.java))
     }
 
-    /** `boardingMode` : mode du véhicule pour un repère « Monté » (correspondances). */
+    /** `boardingMode`: vehicle mode for a "Boarded" marker (transfers). */
     fun mark(kind: MarkerKind, boardingMode: TransportMode? = null) {
         val s = session ?: return
         markerCount++

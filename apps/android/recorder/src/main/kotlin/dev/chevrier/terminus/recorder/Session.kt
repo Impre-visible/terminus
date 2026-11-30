@@ -17,7 +17,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
 
-/** Écrit des lignes CSV sur une file dédiée, tampon vidé toutes les 5 s ou tous les 16 Ko. */
+/** Writes CSV lines on a dedicated thread, buffer flushed every 5 s or every 16 KB. */
 class CsvWriter(file: File, header: String) {
     private val executor = Executors.newSingleThreadExecutor()
     private val out: BufferedWriter = file.bufferedWriter(bufferSize = 16_384)
@@ -44,7 +44,7 @@ class CsvWriter(file: File, header: String) {
     }
 }
 
-/** Un enregistrement = un dossier avec un CSV par capteur et un meta.json (même format que sur iPhone). */
+/** One recording = one folder with one CSV per sensor and a meta.json (same format as on iPhone). */
 class RecordingSession(root: File, val note: String, val mode: TransportMode, private val device: DeviceInfo) {
     val start: Double = System.currentTimeMillis() / 1000.0
     val folder: File
@@ -56,7 +56,7 @@ class RecordingSession(root: File, val note: String, val mode: TransportMode, pr
 
     val locations = CsvWriter(File(folder, LocationSample.FILE_NAME), LocationSample.csvHeader)
     val motion = CsvWriter(File(folder, MotionSample.FILE_NAME), MotionSample.csvHeader)
-    // Pas d'équivalent de CMMotionActivity sans les services Google : fichier vide (en-tête seul).
+    // No CMMotionActivity equivalent without Google services: empty file (header only).
     val activity = CsvWriter(File(folder, ActivitySample.FILE_NAME), ActivitySample.csvHeader)
     val altitude = CsvWriter(File(folder, AltitudeSample.FILE_NAME), AltitudeSample.csvHeader)
     val markers = CsvWriter(File(folder, Marker.FILE_NAME), Marker.csvHeader)
