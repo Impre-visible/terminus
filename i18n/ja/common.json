@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "キャンセル",
+  "common.delete": "削除",
+  "common.later": "あとで",
+  "common.edit": "編集",
+  "common.export": "書き出す",
+  "common.stops": { "other": "{count}駅" },
+  "common.mode.metro": "地下鉄",
+  "common.mode.tram": "トラム",
+  "common.mode.bus": "バス",
+  "common.mode.train": "電車",
+  "common.mode.ferry": "フェリー",
+  "common.mode.cable": "ケーブルカー・ロープウェイ",
+  "common.marker.monte": "乗車",
+  "common.marker.a_quai": "停車",
+  "common.marker.repart": "発車",
+  "common.marker.descendu": "降車",
+  "common.marker_hint.monte": "ドアが閉まり、車内にいる",
+  "common.marker_hint.a_quai": "車両が駅で停止する",
+  "common.marker_hint.repart": "車両が再び動き出す",
+  "common.marker_hint.descendu": "車両から降りた"
+}
