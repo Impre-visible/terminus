@@ -15,8 +15,12 @@ placeholders. Generated, committed outputs (do not edit by hand):
   apps/android/<app>/src/main/res/values[-xx]/strings.xml   (dots become underscores)
   apps/android/<app>/src/main/kotlin/.../I18n.kt   lookups by code for modes and markers
 
-Usage: python3 scripts/i18n.py            regenerate
-       python3 scripts/i18n.py --check    fail if outputs are stale or translations inconsistent
+Language folders use BCP 47 codes as iOS does (fr, pt, zh-Hans...). Plural objects use the CLDR
+categories of their language (zero, one, two, few, many, other), "other" is always required.
+
+Usage: python3 scripts/i18n.py               regenerate
+       python3 scripts/i18n.py --check       fail if outputs are stale or translations inconsistent
+       python3 scripts/i18n.py --validate    only validate the JSON sources, write nothing
 """
 import json, os, re, sys
 from xml.sax.saxutils import escape
@@ -29,6 +33,7 @@ APPS = {
     "Recorder": {"ns": "recorder", "android": "recorder", "pkg": "dev.chevrier.terminus.recorder", "kt_pkg": "dev.chevrier.terminus.recorder",
                  "kt_dir": "apps/android/recorder/src/main/kotlin/dev/chevrier/terminus/recorder"},
 }
+PLURAL_CATEGORIES = {"zero", "one", "two", "few", "many", "other"}
 PLACEHOLDER = re.compile(r"\{([a-zA-Z][a-zA-Z0-9_]*)\}")
 
 
@@ -76,8 +81,10 @@ def validate(langs, data):
             a, b = src[k], data[lang][k]
             if isinstance(a, dict) != isinstance(b, dict):
                 errors.append(f"{lang}: {k} plural in one language only")
-            if isinstance(a, dict) and "other" not in b:
+            if isinstance(b, dict) and "other" not in b:
                 errors.append(f"{lang}: {k} needs an 'other' form")
+            if isinstance(b, dict) and set(b) - PLURAL_CATEGORIES:
+                errors.append(f"{lang}: {k} has unknown plural categories {sorted(set(b) - PLURAL_CATEGORIES)}")
             if set(placeholders(a)) != set(placeholders(b)):
                 errors.append(f"{lang}: {k} placeholders {placeholders(b)} differ from {SOURCE} {placeholders(a)}")
             if isinstance(a, dict) and "count" not in placeholders(a):
@@ -220,6 +227,16 @@ def kotlin(app, data):
     return "\n".join(lines) + "\n"
 
 
+def android_qualifier(lang):
+    """BCP 47 code to Android resource qualifier: fr -> fr, pt-BR -> pt-rBR, zh-Hans -> b+zh+Hans."""
+    parts = lang.split("-")
+    if len(parts) == 1:
+        return lang
+    if len(parts) == 2 and len(parts[1]) == 2:
+        return f"{parts[0]}-r{parts[1].upper()}"
+    return "b+" + "+".join(parts)
+
+
 def outputs(langs, data):
     files = {}
     for app, cfg in APPS.items():
@@ -229,7 +246,7 @@ def outputs(langs, data):
             files[f"{res}/InfoPlist.xcstrings"] = xcstrings(app, langs, data, infoplist=True)
         files[f"apps/ios/{app}/Sources/L10n.swift"] = swift(app, data)
         for lang in langs:
-            suffix = "" if lang == SOURCE else f"-{lang}"
+            suffix = "" if lang == SOURCE else f"-{android_qualifier(lang)}"
             files[f"apps/android/{cfg['android']}/src/main/res/values{suffix}/strings.xml"] = strings_xml(app, lang, data)
         files[f"{cfg['kt_dir']}/I18n.kt"] = kotlin(app, data)
     return files
@@ -239,6 +256,9 @@ def main():
     check = "--check" in sys.argv
     langs, data = load()
     validate(langs, data)
+    if "--validate" in sys.argv:
+        print(f"i18n sources OK: {len(data[SOURCE])} keys, languages {', '.join(langs)}")
+        return
     stale = []
     for path, content in outputs(langs, data).items():
         full = os.path.join(ROOT, path)
