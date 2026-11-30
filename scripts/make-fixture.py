@@ -52,9 +52,10 @@ alt = [[f(START + i, 3), f(-12.0 * min(max((i - 50) / 20, 0), 1) + (12.0 if i > 
        for i in range(int(DUR))]
 files["altitude.csv"] = csv(["t","rel_alt_m","pressure_kpa"], alt)
 
-mk = [(70, "monte"), (150, "a_quai"), (175, "repart"), (260, "a_quai"), (290, "descendu")]
-markers = [[f(START + t, 3), k, "", "", ""] for t, k in mk]
-files["markers.csv"] = csv(["t","kind","lat","lon","h_acc"], markers)
+# Métro puis correspondance en tram : le mode est noté à chaque « monte » (schéma 3).
+mk = [(70, "monte", "metro"), (150, "a_quai", ""), (175, "repart", ""), (260, "monte", "tram"), (290, "descendu", "")]
+markers = [[f(START + t, 3), k, "", "", "", m] for t, k, m in mk]
+files["markers.csv"] = csv(["t","kind","lat","lon","h_acc","mode"], markers)
 
 bat = [[f(START + m * 60, 3), f(80 - m // 3, 0), "1", "0"] for m in range(7)]
 files["battery.csv"] = csv(["t","level_pct","state","low_power"], bat)
@@ -62,7 +63,7 @@ files["battery.csv"] = csv(["t","level_pct","state","low_power"], bat)
 files["meta.json"] = json.dumps({
     "device": {"model": "iPhone", "system": "iOS 26.1"},
     "end": float(f(START + DUR, 3)), "locations": len(loc), "markers": len(mk), "mode": "metro",
-    "note": "D vers Gare de Vénissieux", "schemaVersion": 2, "start": float(f(START, 3)),
+    "note": "D vers Gare de Vénissieux", "schemaVersion": 3, "start": float(f(START, 3)),
 }, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED) as z:

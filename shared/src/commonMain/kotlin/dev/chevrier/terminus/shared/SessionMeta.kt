@@ -14,7 +14,7 @@ import kotlinx.serialization.json.JsonUnquotedLiteral
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.jsonPrimitive
 
-const val SCHEMA_VERSION = 2
+const val SCHEMA_VERSION = 3
 
 @Serializable
 data class DeviceInfo(

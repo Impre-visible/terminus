@@ -51,10 +51,12 @@ object RecorderState {
         context.stopService(Intent(context, RecordingService::class.java))
     }
 
-    fun mark(kind: MarkerKind) {
+    /** `boardingMode` : mode du véhicule pour un repère « Monté » (correspondances). */
+    fun mark(kind: MarkerKind, boardingMode: TransportMode? = null) {
         val s = session ?: return
         markerCount++
-        s.markers.write(Marker(System.currentTimeMillis() / 1000.0, kind, lastLat, lastLon, accuracy?.toDouble()).toCsvRow())
+        boardingMode?.let { mode = it }
+        s.markers.write(Marker(System.currentTimeMillis() / 1000.0, kind, lastLat, lastLon, accuracy?.toDouble(), boardingMode?.code).toCsvRow())
     }
 
     fun delete(context: Context, folder: File) {

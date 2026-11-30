@@ -19,6 +19,8 @@ class ReportTest {
         assertEquals(5, a.markers.size)
         assertEquals("Métro", a.mode)
         assertEquals(70.0, a.markers.first().first, 0.001)
+        assertEquals("Monté (Métro)", a.markers.first().second)
+        assertEquals("Monté (Tram)", a.markers[3].second)
         assertEquals(80.0, a.batteryStart)
         assertEquals(78.0, a.batteryEnd)
         val text = Report.render(a)

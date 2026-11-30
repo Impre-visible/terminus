@@ -6,7 +6,7 @@ struct GuideView: View {
     @Environment(\.dismiss) private var dismiss
 
     private let markers: [(MarkerKind, String, String)] = [
-        (.monte, "figure.walk.arrival", "Dès que les portes se ferment et que tu es à bord."),
+        (.monte, "figure.walk.arrival", "Dès que les portes se ferment et que tu es à bord. Recorder te demande dans quoi tu montes (métro, tram, bus, train)."),
         (.aQuai, "pause.circle", "À chaque station, quand le véhicule est complètement immobile."),
         (.repart, "play.circle", "Quand il se remet à rouler après l'arrêt."),
         (.descendu, "figure.walk.departure", "Une fois sur le quai ou le trottoir d'arrivée."),
@@ -47,7 +47,7 @@ struct GuideView: View {
                 } header: {
                     Text("Les quatre repères")
                 } footer: {
-                    Text("Un repère en retard de quelques secondes reste utile. Si tu en rates un, touche-le dès que tu y penses.")
+                    Text("Avec une correspondance, garde le même enregistrement : Descendu en sortant, puis Monté dans le véhicule suivant. Un repère en retard de quelques secondes reste utile ; si tu en rates un, touche-le dès que tu y penses.")
                 }
 
                 Section("À l'arrivée") {

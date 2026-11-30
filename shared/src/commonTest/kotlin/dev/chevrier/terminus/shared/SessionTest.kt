@@ -38,7 +38,7 @@ class SessionTest {
         val meta = SessionMeta.of(DeviceInfo("iPhone", "iOS 26.1"), 1732780800.5, null, 0, 0, TransportMode.METRO, "D vers Gare de Vénissieux")
         val json = meta.toJson()
         assertFalse(json.contains("\"end\""))
-        assertTrue(json.contains("\"schemaVersion\": 2"))
+        assertTrue(json.contains("\"schemaVersion\": 3"))
         assertTrue(json.contains("\"mode\": \"metro\""))
         assertTrue(json.contains("\"start\": 1732780800.500"))
         assertEquals(meta, SessionMeta.fromJson(json))

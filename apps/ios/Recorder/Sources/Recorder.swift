@@ -102,16 +102,19 @@ final class Recorder {
         refreshSessions()
     }
 
-    func mark(_ kind: MarkerKind) {
+    /// `boardingMode` : mode du véhicule pour un repère « Monté » (correspondances).
+    func mark(_ kind: MarkerKind, boardingMode: TransportMode? = nil) {
         guard let session else { return }
         markerCount += 1
+        if let boardingMode { mode = boardingMode }
         let loc = lastLocation
         let marker = Marker(
             t: Date().timeIntervalSince1970,
             kind: kind,
             lat: loc.map { KotlinDouble(value: $0.coordinate.latitude) },
             lon: loc.map { KotlinDouble(value: $0.coordinate.longitude) },
-            hAcc: loc.map { KotlinDouble(value: $0.horizontalAccuracy) }
+            hAcc: loc.map { KotlinDouble(value: $0.horizontalAccuracy) },
+            mode: boardingMode?.code
         )
         session.markers.write(marker.toCsvRow())
     }

@@ -6,6 +6,7 @@ struct ContentView: View {
     @Environment(Recorder.self) private var recorder
     @State private var shareItem: ShareItem?
     @State private var showGuide = false
+    @State private var choosingBoardingMode = false
     @AppStorage("guideSeen") private var guideSeen = false
 
     private let modes: [TransportMode] = [.metro, .tram, .bus, .train]
@@ -115,6 +116,11 @@ struct ContentView: View {
             .sheet(isPresented: $showGuide, onDismiss: { guideSeen = true }) {
                 GuideView()
             }
+            .confirmationDialog("Monté dans", isPresented: $choosingBoardingMode, titleVisibility: .visible) {
+                ForEach(modes, id: \.self) { mode in
+                    Button(mode.label) { recorder.mark(.monte, boardingMode: mode) }
+                }
+            }
             .sheet(item: $shareItem) { item in
                 ActivityView(items: [item.url])
             }
@@ -128,7 +134,8 @@ struct ContentView: View {
 
     private func markerButton(_ kind: MarkerKind) -> some View {
         Button {
-            recorder.mark(kind)
+            // « Monté » demande le mode : métro puis tram, etc. pour les correspondances.
+            if kind == .monte { choosingBoardingMode = true } else { recorder.mark(kind) }
         } label: {
             VStack(spacing: 2) {
                 Text(kind.label)

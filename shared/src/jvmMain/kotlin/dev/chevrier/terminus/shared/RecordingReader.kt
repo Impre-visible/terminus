@@ -32,12 +32,12 @@ object RecordingReader {
 
     /** Analyse un enregistrement à partir du contenu texte de chaque fichier, indexé par nom. */
     fun parse(name: String, files: Map<String, String>): Recording {
-        fun <T> table(file: String, header: List<String>, parse: (List<String>) -> T): List<T> {
+        fun <T> table(file: String, header: List<String>, parse: (List<String>) -> T, legacy: List<String>? = null): List<T> {
             val text = files[file] ?: return emptyList()
             val lines = text.lineSequence().filter { it.isNotBlank() }.toList()
             if (lines.isEmpty()) return emptyList()
             val found = splitCsvLine(lines.first())
-            require(found == header) { "$file : en-tête inattendu $found, attendu $header" }
+            require(found == header || found == legacy) { "$file : en-tête inattendu $found, attendu $header" }
             return lines.drop(1).mapIndexed { i, line ->
                 try {
                     parse(splitCsvLine(line))
@@ -53,7 +53,7 @@ object RecordingReader {
             motion = table(MotionSample.FILE_NAME, MotionSample.HEADER, MotionSample::fromCsv),
             activity = table(ActivitySample.FILE_NAME, ActivitySample.HEADER, ActivitySample::fromCsv),
             altitude = table(AltitudeSample.FILE_NAME, AltitudeSample.HEADER, AltitudeSample::fromCsv),
-            markers = table(Marker.FILE_NAME, Marker.HEADER, Marker::fromCsv),
+            markers = table(Marker.FILE_NAME, Marker.HEADER, Marker::fromCsv, Marker.LEGACY_HEADER),
             battery = table(BatterySample.FILE_NAME, BatterySample.HEADER, BatterySample::fromCsv),
         )
     }

@@ -16,11 +16,12 @@ class RecordingReaderTest {
         assertEquals(7200, r.motion.size)
         assertEquals(3, r.activity.size)
         assertEquals(360, r.altitude.size)
-        assertEquals(listOf(MarkerKind.MONTE, MarkerKind.A_QUAI, MarkerKind.REPART, MarkerKind.A_QUAI, MarkerKind.DESCENDU),
+        assertEquals(listOf(MarkerKind.MONTE, MarkerKind.A_QUAI, MarkerKind.REPART, MarkerKind.MONTE, MarkerKind.DESCENDU),
             r.markers.map { it.kind })
         assertEquals(7, r.battery.size)
         assertEquals("D vers Gare de Vénissieux", r.meta?.note)
-        assertEquals(2, r.meta?.schemaVersion)
+        assertEquals(3, r.meta?.schemaVersion)
+        assertEquals(listOf("metro", null, null, "tram", null), r.markers.map { it.mode })
         assertEquals(TransportMode.METRO, r.meta?.transportMode)
     }
 

@@ -62,7 +62,9 @@ object Report {
             ),
             motionHz = motionHz,
             gpsGaps = gaps,
-            markers = r.markers.map { (it.t - (start ?: it.t)) to it.kind.label },
+            markers = r.markers.map { m ->
+                (m.t - (start ?: m.t)) to (m.kind.label + (m.transportMode?.let { " (${it.label})" } ?: ""))
+            },
             batteryStart = valid.firstOrNull()?.levelPct,
             batteryEnd = valid.lastOrNull()?.levelPct,
         )

@@ -17,7 +17,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -159,6 +161,26 @@ private fun placeholder(mode: TransportMode) = when (mode) {
 @Composable
 private fun Markers() {
     val haptics = LocalHapticFeedback.current
+    var choosingMode by remember { mutableStateOf(false) }
+    if (choosingMode) {
+        AlertDialog(
+            onDismissRequest = { choosingMode = false },
+            title = { Text("Monté dans") },
+            text = {
+                Column {
+                    MODES.forEach { mode ->
+                        TextButton(onClick = {
+                            RecorderState.mark(MarkerKind.MONTE, mode)
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            choosingMode = false
+                        }, modifier = Modifier.fillMaxWidth()) { Text(mode.label) }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { choosingMode = false }) { Text("Annuler") } },
+        )
+    }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Repères", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         listOf(listOf(MarkerKind.MONTE, MarkerKind.DESCENDU), listOf(MarkerKind.A_QUAI, MarkerKind.REPART)).forEach { row ->
@@ -166,8 +188,13 @@ private fun Markers() {
                 row.forEach { kind ->
                     Button(
                         onClick = {
-                            RecorderState.mark(kind)
-                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            // « Monté » demande le mode : métro puis tram, etc. pour les correspondances.
+                            if (kind == MarkerKind.MONTE) {
+                                choosingMode = true
+                            } else {
+                                RecorderState.mark(kind)
+                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            }
                         },
                         modifier = Modifier.weight(1f).heightIn(min = 80.dp),
                     ) {
