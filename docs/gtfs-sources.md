@@ -1,6 +1,6 @@
 # GTFS sources: France, Europe, world inventory
 
-Inventory checked on 28/11/2026: **282 static GTFS feeds in 61 countries**, in `data/feeds/catalog.json`. Each URL was tested (response and zip signature); `verified` says whether it responded that day. URLs that contained a publisher key are masked (`<CLÉ>`).
+Inventory checked on 28/11/2026: **282 static GTFS feeds in 61 countries**, in `data/feeds/catalog.json`. Each URL was tested (response and zip signature); `verified` says whether it responded that day. URLs that contained a publisher key are masked (`<KEY>`).
 
 | Area | Feeds | Verified | Main sources |
 |---|---|---|---|
