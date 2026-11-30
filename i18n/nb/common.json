@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Avbryt",
+  "common.delete": "Slett",
+  "common.later": "Senere",
+  "common.edit": "Rediger",
+  "common.export": "Eksporter",
+  "common.stops": { "one": "{count} holdeplass", "other": "{count} holdeplasser" },
+  "common.mode.metro": "T-bane",
+  "common.mode.tram": "Trikk",
+  "common.mode.bus": "Buss",
+  "common.mode.train": "Tog",
+  "common.mode.ferry": "Ferje",
+  "common.mode.cable": "Kabelbane eller taubane",
+  "common.marker.monte": "Gått på",
+  "common.marker.a_quai": "Stoppet",
+  "common.marker.repart": "Kjører",
+  "common.marker.descendu": "Gått av",
+  "common.marker_hint.monte": "Dørene lukkes, du er om bord",
+  "common.marker_hint.a_quai": "Kjøretøyet stopper ved en stasjon",
+  "common.marker_hint.repart": "Kjøretøyet begynner å kjøre igjen",
+  "common.marker_hint.descendu": "Du har gått av"
+}

@@ -1,0 +1,27 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Anulează",
+  "common.delete": "Șterge",
+  "common.later": "Mai târziu",
+  "common.edit": "Editează",
+  "common.export": "Exportă",
+  "common.stops": {
+    "one": "{count} stație",
+    "few": "{count} stații",
+    "other": "{count} de stații"
+  },
+  "common.mode.metro": "Metrou",
+  "common.mode.tram": "Tramvai",
+  "common.mode.bus": "Autobuz",
+  "common.mode.train": "Tren",
+  "common.mode.ferry": "Feribot",
+  "common.mode.cable": "Funicular sau telecabină",
+  "common.marker.monte": "Urcat",
+  "common.marker.a_quai": "Oprit",
+  "common.marker.repart": "Pleacă",
+  "common.marker.descendu": "Coborât",
+  "common.marker_hint.monte": "Ușile se închid, ești în vehicul",
+  "common.marker_hint.a_quai": "Vehiculul oprește într-o stație",
+  "common.marker_hint.repart": "Vehiculul pornește din nou",
+  "common.marker_hint.descendu": "Ai coborât"
+}

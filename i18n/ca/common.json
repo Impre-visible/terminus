@@ -1,0 +1,26 @@
+{
+  "common.ok": "D'acord",
+  "common.cancel": "Cancel·la",
+  "common.delete": "Elimina",
+  "common.later": "Més tard",
+  "common.edit": "Edita",
+  "common.export": "Exporta",
+  "common.stops": {
+    "one": "{count} parada",
+    "other": "{count} parades"
+  },
+  "common.mode.metro": "Metro",
+  "common.mode.tram": "Tramvia",
+  "common.mode.bus": "Autobús",
+  "common.mode.train": "Tren",
+  "common.mode.ferry": "Ferri",
+  "common.mode.cable": "Funicular o telefèric",
+  "common.marker.monte": "Pujat",
+  "common.marker.a_quai": "Aturat",
+  "common.marker.repart": "Arrenca",
+  "common.marker.descendu": "Baixat",
+  "common.marker_hint.monte": "Es tanquen les portes, ets a bord",
+  "common.marker_hint.a_quai": "El vehicle s'atura en una estació",
+  "common.marker_hint.repart": "El vehicle torna a arrencar",
+  "common.marker_hint.descendu": "Has baixat"
+}

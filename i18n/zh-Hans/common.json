@@ -1,0 +1,23 @@
+{
+  "common.ok": "好",
+  "common.cancel": "取消",
+  "common.delete": "删除",
+  "common.later": "稍后",
+  "common.edit": "编辑",
+  "common.export": "导出",
+  "common.stops": { "other": "{count}站" },
+  "common.mode.metro": "地铁",
+  "common.mode.tram": "有轨电车",
+  "common.mode.bus": "公交",
+  "common.mode.train": "火车",
+  "common.mode.ferry": "轮渡",
+  "common.mode.cable": "缆车或索道",
+  "common.marker.monte": "已上车",
+  "common.marker.a_quai": "已停靠",
+  "common.marker.repart": "已发车",
+  "common.marker.descendu": "已下车",
+  "common.marker_hint.monte": "车门关闭，你已在车上",
+  "common.marker_hint.a_quai": "车辆在站台停稳",
+  "common.marker_hint.repart": "车辆重新启动",
+  "common.marker_hint.descendu": "你已下车"
+}

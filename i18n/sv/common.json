@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Avbryt",
+  "common.delete": "Radera",
+  "common.later": "Senare",
+  "common.edit": "Redigera",
+  "common.export": "Exportera",
+  "common.stops": { "one": "{count} hållplats", "other": "{count} hållplatser" },
+  "common.mode.metro": "Tunnelbana",
+  "common.mode.tram": "Spårvagn",
+  "common.mode.bus": "Buss",
+  "common.mode.train": "Tåg",
+  "common.mode.ferry": "Färja",
+  "common.mode.cable": "Bergbana eller linbana",
+  "common.marker.monte": "Ombord",
+  "common.marker.a_quai": "Stannat",
+  "common.marker.repart": "Avgår",
+  "common.marker.descendu": "Klivit av",
+  "common.marker_hint.monte": "Dörrarna stängs, du är ombord",
+  "common.marker_hint.a_quai": "Fordonet stannar vid en station",
+  "common.marker_hint.repart": "Fordonet börjar rulla igen",
+  "common.marker_hint.descendu": "Du har klivit av"
+}

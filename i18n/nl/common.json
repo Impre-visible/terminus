@@ -1,0 +1,23 @@
+{
+  "common.ok": "OK",
+  "common.cancel": "Annuleer",
+  "common.delete": "Verwijder",
+  "common.later": "Later",
+  "common.edit": "Wijzig",
+  "common.export": "Exporteer",
+  "common.stops": { "one": "{count} halte", "other": "{count} haltes" },
+  "common.mode.metro": "Metro",
+  "common.mode.tram": "Tram",
+  "common.mode.bus": "Bus",
+  "common.mode.train": "Trein",
+  "common.mode.ferry": "Veerboot",
+  "common.mode.cable": "Kabelspoor of kabelbaan",
+  "common.marker.monte": "Ingestapt",
+  "common.marker.a_quai": "Gestopt",
+  "common.marker.repart": "Vertrekt",
+  "common.marker.descendu": "Uitgestapt",
+  "common.marker_hint.monte": "De deuren sluiten, je bent aan boord",
+  "common.marker_hint.a_quai": "Het voertuig stopt bij een station",
+  "common.marker_hint.repart": "Het voertuig rijdt weer verder",
+  "common.marker_hint.descendu": "Je bent uitgestapt"
+}

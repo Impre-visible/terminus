@@ -1,0 +1,23 @@
+{
+  "common.ok": "확인",
+  "common.cancel": "취소",
+  "common.delete": "삭제",
+  "common.later": "나중에",
+  "common.edit": "편집",
+  "common.export": "내보내기",
+  "common.stops": { "other": "{count}개 정류장" },
+  "common.mode.metro": "지하철",
+  "common.mode.tram": "트램",
+  "common.mode.bus": "버스",
+  "common.mode.train": "기차",
+  "common.mode.ferry": "페리",
+  "common.mode.cable": "푸니쿨라 또는 케이블카",
+  "common.marker.monte": "탑승",
+  "common.marker.a_quai": "정차",
+  "common.marker.repart": "출발",
+  "common.marker.descendu": "하차",
+  "common.marker_hint.monte": "문이 닫히고 차량에 탑승함",
+  "common.marker_hint.a_quai": "차량이 역에 멈춤",
+  "common.marker_hint.repart": "차량이 다시 움직이기 시작함",
+  "common.marker_hint.descendu": "차량에서 내림"
+}

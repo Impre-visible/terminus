@@ -131,6 +131,7 @@
     <string name="terminus_settings_erase_all">Erase All My Trips</string>
     <string name="terminus_settings_erase_confirm">Erase all trips?</string>
     <string name="terminus_settings_free_footer">Terminus is free and open source.</string>
+    <string name="terminus_settings_language">Language</string>
     <string name="terminus_settings_lines">Lines</string>
     <plurals name="terminus_settings_lines_count">
         <item quantity="one">%1$d line</item>

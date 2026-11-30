@@ -4,10 +4,46 @@
     "NSLocationAlwaysAndWhenInUseUsageDescription": {
       "extractionState": "manual",
       "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder continua registrant la teva posició amb la pantalla bloquejada durant una gravació."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder zaznamenává tvou polohu i při zamčené obrazovce během nahrávání."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder bliver ved med at logge din position med låst skærm under en optagelse."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder zeichnet deine Position während einer Aufnahme auch bei gesperrtem Bildschirm weiter auf."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Recorder keeps logging your position with the screen locked during a recording."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder sigue registrando tu posición con la pantalla bloqueada durante una grabación."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder jatkaa sijaintisi tallentamista näytön ollessa lukittuna tallennuksen aikana."
           }
         },
         "fr": {
@@ -15,16 +51,124 @@
             "state": "translated",
             "value": "Recorder continue de noter ta position écran verrouillé pendant un enregistrement."
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder continua a registrare la tua posizione con lo schermo bloccato durante una registrazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorderは、記録中は画面がロックされていても位置情報の記録を続けます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder는 기록 중에는 화면이 잠겨 있어도 위치를 계속 기록합니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder fortsetter å logge posisjonen din med låst skjerm under et opptak."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder blijft je locatie vastleggen met vergrendeld scherm tijdens een opname."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder zapisuje Twoją pozycję także przy zablokowanym ekranie podczas nagrywania."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Recorder continua registrando sua posição com a tela bloqueada durante uma gravação."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder continuă să înregistreze poziția ta cu ecranul blocat în timpul unei înregistrări."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder fortsätter logga din position med låst skärm under en inspelning."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder, kayıt sırasında ekran kilitliyken de konumunu kaydetmeye devam eder."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder продовжує записувати твоє місцезнаходження із заблокованим екраном під час запису."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "录制期间，即使锁定屏幕，Recorder 也会继续记录你的位置。"
+          }
         }
       }
     },
     "NSLocationWhenInUseUsageDescription": {
       "extractionState": "manual",
       "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder registra la teva posició durant els trajectes en transport públic per entrenar la detecció de parades."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder zaznamenává tvou polohu během jízd hromadnou dopravou, aby se naučil rozpoznávat zastávky."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder logger din position under dine ture med offentlig transport for at træne genkendelsen af stoppesteder."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder zeichnet deine Position während deiner Fahrten mit öffentlichen Verkehrsmitteln auf, um die Haltestellenerkennung zu trainieren."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Recorder logs your position during your transit trips to train stop detection."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder registra tu posición durante tus trayectos en transporte público para entrenar la detección de paradas."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder tallentaa sijaintisi joukkoliikennematkojesi aikana pysäkkien tunnistuksen opettamiseksi."
           }
         },
         "fr": {
@@ -32,22 +176,202 @@
             "state": "translated",
             "value": "Recorder note ta position pendant tes trajets en transports pour entraîner la détection d'arrêts."
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder registra la tua posizione durante i tragitti con i mezzi pubblici per addestrare il rilevamento delle fermate."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorderは、駅の検出を学習させるため、公共交通機関での移動中に位置情報を記録します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder는 정류장 감지 학습을 위해 대중교통 이동 중 위치를 기록합니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder logger posisjonen din under kollektivreisene dine for å trene gjenkjenningen av holdeplasser."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder legt je locatie vast tijdens je ritten met het openbaar vervoer om de haltedetectie te trainen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder zapisuje Twoją pozycję podczas przejazdów komunikacją, aby uczyć wykrywania przystanków."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Recorder registra sua posição durante seus trajetos de transporte público para treinar a detecção de paradas."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder înregistrează poziția ta în timpul călătoriilor cu transportul public pentru a antrena detectarea stațiilor."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder loggar din position under dina resor med kollektivtrafik för att träna hållplatsigenkänningen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder, durak algılamayı eğitmek için toplu taşıma yolculukların sırasında konumunu kaydeder."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder записує твоє місцезнаходження під час поїздок громадським транспортом, щоб навчити розпізнавання зупинок."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder 会在你乘坐公共交通时记录你的位置，用于训练站点检测。"
+          }
         }
       }
     },
     "NSMotionUsageDescription": {
       "extractionState": "manual",
       "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder registra els moviments del telèfon per detectar les parades de metro, tramvia i autobús."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder zaznamenává pohyby telefonu, aby rozpoznal zastávky metra, tramvaje a autobusu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder logger telefonens bevægelser for at genkende stop for metro, sporvogn og bus."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder zeichnet die Bewegungen des Handys auf, um Halte von U-Bahn, Straßenbahn und Bus zu erkennen."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Recorder logs the phone's movements to detect metro, tram and bus stops."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder registra los movimientos del teléfono para detectar las paradas de metro, tranvía y autobús."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder tallentaa puhelimen liikkeet tunnistaakseen metron, raitiovaunun ja bussin pysähdykset."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Recorder note les mouvements du téléphone pour détecter les arrêts du métro, du tram et du bus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder registra i movimenti del telefono per rilevare le fermate di metro, tram e autobus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorderは、地下鉄、トラム、バスの停車を検出するため、端末の動きを記録します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder는 지하철, 트램, 버스 정차를 감지하기 위해 휴대폰의 움직임을 기록합니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder logger telefonens bevegelser for å oppdage stopp for T-bane, trikk og buss."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder legt de bewegingen van de telefoon vast om stops van metro, tram en bus te herkennen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder zapisuje ruchy telefonu, aby wykrywać postoje metra, tramwaju i autobusu."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Recorder registra os movimentos do celular para detectar as paradas de metrô, bonde e ônibus."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder înregistrează mișcările telefonului pentru a detecta opririle de metrou, tramvai și autobuz."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder loggar telefonens rörelser för att känna igen stopp för tunnelbana, spårvagn och buss."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder, metro, tramvay ve otobüs duraklarını algılamak için telefonun hareketlerini kaydeder."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder записує рухи телефона, щоб розпізнавати зупинки метро, трамвая й автобуса."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorder 会记录手机的运动，用于检测地铁、有轨电车和公交的停靠。"
           }
         }
       }
