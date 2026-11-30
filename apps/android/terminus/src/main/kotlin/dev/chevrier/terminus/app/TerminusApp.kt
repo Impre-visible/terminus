@@ -16,7 +16,7 @@ object Routes {
     const val NEW_TRIP = "newtrip"
     const val EDIT_TRIP = "edit/{id}"
     const val TRIP = "trip/{id}"
-    const val LIVE = "live/{id}"
+    const val LIVE = "live/{id}/{n}"
     const val ONE_SHOT = "oneshot"
     const val SETTINGS = "settings"
 }
@@ -57,11 +57,16 @@ fun TerminusApp(store: AppStore, tipJar: TipJar) {
                 tripId = id,
                 onBack = { nav.popBackStack() },
                 onEdit = { nav.navigate("edit/$id") },
-                onLive = { nav.navigate("live/$id") },
+                onLive = { n -> nav.navigate("live/$id/$n") },
             )
         }
         composable(Routes.LIVE) { entry ->
-            LiveTripScreen(store, tripId = entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
+            LiveTripScreen(
+                store,
+                tripId = entry.arguments?.getString("id").orEmpty(),
+                variant = entry.arguments?.getString("n")?.toIntOrNull() ?: 0,
+                onBack = { nav.popBackStack() },
+            )
         }
         composable(Routes.ONE_SHOT) { OneShotScreen(store, onBack = { nav.popBackStack() }) }
         composable(Routes.SETTINGS) { SettingsScreen(store, tipJar, onBack = { nav.popBackStack() }) }

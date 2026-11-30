@@ -5,7 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.chevrier.terminus.shared.network.Line
-import dev.chevrier.terminus.shared.network.LineOption
+import dev.chevrier.terminus.shared.network.Itinerary
 import dev.chevrier.terminus.shared.network.Network
 import dev.chevrier.terminus.shared.network.NetworkIndex
 import dev.chevrier.terminus.shared.network.Stop
@@ -13,6 +13,8 @@ import dev.chevrier.terminus.shared.trips.AppData
 import dev.chevrier.terminus.shared.trips.DonationPolicy
 import dev.chevrier.terminus.shared.trips.OneShotAlert
 import dev.chevrier.terminus.shared.trips.Trip
+import dev.chevrier.terminus.shared.trips.itinerariesOf
+import dev.chevrier.terminus.shared.trips.toVariant
 import java.io.File
 import java.util.UUID
 
@@ -55,19 +57,33 @@ class AppStore(context: Context) {
     fun delete(trip: Trip) = save(data.remove(trip.id))
     fun deleteAll() = save(AppData().withSettings(data.settings))
 
-    fun update(trip: Trip, active: Boolean = trip.active, alertStopsBefore: Int = trip.alertStopsBefore) =
-        upsert(trip.copy(active = active, alertStopsBefore = alertStopsBefore))
+    fun update(
+        trip: Trip,
+        active: Boolean = trip.active,
+        alertStopsBefore: Int = trip.alertStopsBefore,
+        alertBeforeTransfer: Boolean = trip.alertBeforeTransfer,
+    ) = upsert(trip.copy(active = active, alertStopsBefore = alertStopsBefore, alertBeforeTransfer = alertBeforeTransfer))
 
-    fun newTrip(name: String, a: String, b: String, lineId: String?, alertStopsBefore: Int, existing: Trip?): Trip = Trip(
+    fun newTrip(
+        name: String,
+        a: String,
+        b: String,
+        itineraries: List<Itinerary>,
+        alertStopsBefore: Int,
+        alertBeforeTransfer: Boolean,
+        existing: Trip?,
+    ): Trip = Trip(
         id = existing?.id ?: UUID.randomUUID().toString(),
         name = name.trim().ifEmpty { "${stopName(a)} ⇄ ${stopName(b)}" },
         networkId = networkId,
         stopA = a,
         stopB = b,
-        lineId = lineId,
+        lineId = null,
         alertStopsBefore = alertStopsBefore,
         active = existing?.active ?: true,
         createdAt = existing?.createdAt ?: (System.currentTimeMillis() / 1000.0),
+        variants = itineraries.map { it.toVariant() },
+        alertBeforeTransfer = alertBeforeTransfer,
     )
 
     fun setOneShot(stopId: String?) = save(
@@ -84,13 +100,11 @@ class AppStore(context: Context) {
     fun search(query: String): List<Stop> = index?.searchStops(query, 40).orEmpty()
     fun linesAt(stopId: String): List<Line> = index?.linesAt(stopId).orEmpty()
 
-    fun options(from: String, to: String): List<LineOption> =
-        index?.linesBetween(from, to).orEmpty().distinctBy { it.line.id }
+    /** Itinéraires de `from` à `to` : sans bus d'abord, puis le moins de correspondances. */
+    fun itineraries(from: String, to: String): List<Itinerary> = index?.itineraries(from, to, 3, 8).orEmpty()
 
-    fun route(trip: Trip): LineOption? {
-        val forward = options(trip.stopA, trip.stopB)
-        val backward = options(trip.stopB, trip.stopA)
-        return trip.lineId?.let { id -> forward.firstOrNull { it.line.id == id } ?: backward.firstOrNull { it.line.id == id } }
-            ?: forward.firstOrNull() ?: backward.firstOrNull()
-    }
+    /** Variantes enregistrées d'un trajet, dans le sens A vers B. */
+    fun routes(trip: Trip): List<Itinerary> = index?.itinerariesOf(trip).orEmpty()
+
+    fun route(trip: Trip): Itinerary? = routes(trip).firstOrNull()
 }

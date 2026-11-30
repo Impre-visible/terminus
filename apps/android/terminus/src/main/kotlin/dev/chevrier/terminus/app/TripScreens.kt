@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -85,23 +86,27 @@ fun BackTopBar(title: String, onBack: () -> Unit, icon: Boolean = true, actions:
     )
 }
 
-/** Écran plein de création ou modification d'un trajet, avec recherche d'arrêt intégrée. */
+/** Création ou modification d'un trajet : arrêts A et B, puis une ou plusieurs variantes d'itinéraire. */
 @Composable
 fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
     var name by rememberSaveable { mutableStateOf(existing?.name.orEmpty()) }
     var stopA by rememberSaveable { mutableStateOf(existing?.stopA) }
     var stopB by rememberSaveable { mutableStateOf(existing?.stopB) }
-    var lineId by rememberSaveable { mutableStateOf(existing?.lineId) }
     var alertBefore by rememberSaveable { mutableIntStateOf(existing?.alertStopsBefore ?: store.data.settings.defaultAlertStopsBefore) }
+    var alertBeforeTransfer by rememberSaveable { mutableStateOf(existing?.alertBeforeTransfer ?: false) }
     var picking by rememberSaveable { mutableStateOf<String?>(null) }
+    var selected by rememberSaveable { mutableStateOf(existing?.let { t -> store.routes(t).map { it.signature } } ?: emptyList()) }
     val askNotifications = rememberNotificationPermission()
 
     val a = stopA
     val b = stopB
-    val options = if (a != null && b != null) store.options(a, b).ifEmpty { store.options(b, a) } else emptyList()
-    LaunchedEffect(stopA, stopB) {
-        if (options.none { it.line.id == lineId }) lineId = options.firstOrNull()?.line?.id
+    // Calcul seulement quand les arrêts changent.
+    val plans = remember(a, b) { if (a != null && b != null && a != b) store.itineraries(a, b) else emptyList() }
+    LaunchedEffect(plans) {
+        selected = selected.filter { s -> plans.any { it.signature == s } }
+        if (selected.isEmpty()) plans.firstOrNull()?.let { selected = listOf(it.signature) }
     }
+    val chosen = plans.filter { it.signature in selected }
 
     picking?.let { which ->
         StopPickerScreen(store, title = if (which == "A") "Arrêt A" else "Arrêt B", onBack = { picking = null }) { stop ->
@@ -111,12 +116,12 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
         return
     }
 
-    val canSave = a != null && b != null && a != b && options.isNotEmpty()
+    val canSave = a != null && b != null && a != b && chosen.isNotEmpty()
     Scaffold(
         topBar = {
             BackTopBar(if (existing == null) "Nouveau trajet" else "Modifier le trajet", onDone, icon = false) {
                 TextButton(enabled = canSave, onClick = {
-                    store.upsert(store.newTrip(name, a!!, b!!, lineId, alertBefore, existing))
+                    store.upsert(store.newTrip(name, a!!, b!!, chosen, alertBefore, alertBeforeTransfer, existing))
                     askNotifications()
                     onDone()
                 }) { Text(if (existing == null) "Ajouter" else "Enregistrer") }
@@ -145,32 +150,37 @@ fun TripEditorScreen(store: AppStore, existing: Trip?, onDone: () -> Unit) {
                     overlineContent = { Text("Arrêt B") },
                     headlineContent = { Text(b?.let(store::stopName) ?: "Choisir un arrêt") },
                 )
-                Text(
-                    "Un trajet vaut dans les deux sens : Terminus reconnaît l'aller et le retour.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                )
+                Hint("Un trajet vaut dans les deux sens : Terminus reconnaît l'aller et le retour.")
             }
             if (a != null && b != null) {
-                item { SectionTitle("Ligne") }
+                item { SectionTitle("Itinéraires") }
                 when {
                     a == b -> item { Hint("Choisis deux arrêts différents.") }
-                    options.isEmpty() -> item { Hint("Aucune ligne directe entre ces deux arrêts.") }
-                    else -> items(options, key = { it.line.id }) { option ->
-                        ListItem(
-                            modifier = Modifier.selectable(selected = option.line.id == lineId, role = Role.RadioButton) { lineId = option.line.id },
-                            leadingContent = { LineBadge(option.line, 36.dp) },
-                            headlineContent = { Text(option.line.longName.ifEmpty { option.line.shortName }, maxLines = 1) },
-                            supportingContent = { Text(stopsText(option.stopCount)) },
-                            trailingContent = { RadioButton(selected = option.line.id == lineId, onClick = null) },
-                        )
+                    plans.isEmpty() -> item { Hint("Aucun itinéraire trouvé entre ces deux arrêts.") }
+                    else -> {
+                        items(plans, key = { it.signature }) { plan ->
+                            val checked = plan.signature in selected
+                            ListItem(
+                                modifier = Modifier.toggleable(value = checked, role = Role.Checkbox) {
+                                    selected = if (checked) selected - plan.signature else selected + plan.signature
+                                },
+                                headlineContent = { ItineraryLabel(store, plan) },
+                                trailingContent = { Checkbox(checked = checked, onCheckedChange = null) },
+                            )
+                        }
+                        item { Hint("Coche tous ceux que tu prends selon les jours : Terminus reconnaîtra celui du moment.") }
                     }
                 }
             }
             item {
                 SectionTitle("Alerte")
                 AlertStepper(alertBefore) { alertBefore = it }
+                if (chosen.any { it.transfers > 0 }) {
+                    ListItem(
+                        headlineContent = { Text("Aussi avant chaque correspondance") },
+                        trailingContent = { Switch(checked = alertBeforeTransfer, onCheckedChange = { alertBeforeTransfer = it }) },
+                    )
+                }
                 Hint("Tes trajets restent sur ce téléphone.")
             }
         }
@@ -245,7 +255,7 @@ fun StopPickerScreen(store: AppStore, title: String, onBack: () -> Unit, onPick:
 }
 
 @Composable
-fun TripDetailScreen(store: AppStore, tripId: String, onBack: () -> Unit, onEdit: () -> Unit, onLive: () -> Unit) {
+fun TripDetailScreen(store: AppStore, tripId: String, onBack: () -> Unit, onEdit: () -> Unit, onLive: (Int) -> Unit) {
     val trip = store.trips.firstOrNull { it.id == tripId }
     var confirmDelete by remember { mutableStateOf(false) }
     Scaffold(
@@ -256,30 +266,27 @@ fun TripDetailScreen(store: AppStore, tripId: String, onBack: () -> Unit, onEdit
         },
     ) { padding ->
         if (trip == null) return@Scaffold
-        val route = store.route(trip)
+        val routes = store.routes(trip)
         LazyColumn(contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = 32.dp)) {
-            if (route != null) {
+            if (routes.isEmpty()) item { Hint("Plus aucun itinéraire ne relie ces arrêts. Modifie le trajet.") }
+            routes.forEachIndexed { n, route ->
+                item { SectionTitle(if (routes.size > 1) "Itinéraire ${n + 1}" else "Itinéraire") }
+                route.legs.forEachIndexed { j, leg ->
+                    item {
+                        if (j > 0) {
+                            val walk = leg.fromStop != route.legs[j - 1].toStop
+                            Hint(if (walk) "À pied jusqu'à ${store.stopName(leg.fromStop)}" else "Correspondance à ${store.stopName(leg.fromStop)}")
+                        }
+                        ListItem(
+                            leadingContent = { LineBadge(leg.line, 40.dp) },
+                            headlineContent = { Text("${store.stopName(leg.fromStop)} → ${store.stopName(leg.toStop)}") },
+                            supportingContent = { Text("vers ${leg.direction.headsign} · ${stopsText(leg.stopCount)}") },
+                        )
+                    }
+                }
                 item {
-                    ListItem(
-                        leadingContent = { LineBadge(route.line, 48.dp) },
-                        headlineContent = { Text(route.line.longName.ifEmpty { "Ligne ${route.line.shortName}" }) },
-                        supportingContent = { Text("${stopsText(route.stopCount)} · aller ou retour") },
-                    )
-                    SectionTitle("Arrêts")
+                    FilledTonalButton(onClick = { onLive(n) }, modifier = Modifier.padding(horizontal = 16.dp)) { Text("Essayer l'alerte") }
                 }
-                itemsIndexed(route.stopIds) { i, id ->
-                    val end = i == 0 || i == route.stopIds.lastIndex
-                    ListItem(
-                        leadingContent = {
-                            Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
-                                Box(Modifier.size(if (end) 14.dp else 9.dp).background(hexColor(route.line.color), CircleShape))
-                            }
-                        },
-                        headlineContent = { Text(store.stopName(id), fontWeight = if (end) FontWeight.SemiBold else FontWeight.Normal) },
-                    )
-                }
-            } else {
-                item { Hint("Plus aucune ligne directe ne relie ces arrêts. Modifie le trajet.") }
             }
             item {
                 HorizontalDivider(Modifier.padding(vertical = 8.dp))
@@ -288,10 +295,13 @@ fun TripDetailScreen(store: AppStore, tripId: String, onBack: () -> Unit, onEdit
                     trailingContent = { Switch(checked = trip.active, onCheckedChange = { store.update(trip, active = it) }) },
                 )
                 AlertStepper(trip.alertStopsBefore) { store.update(trip, alertStopsBefore = it) }
-                if (route != null) {
-                    FilledTonalButton(onClick = onLive, modifier = Modifier.padding(16.dp)) { Text("Essayer l'alerte") }
-                    Hint("La détection automatique arrive avec le moteur de détection. En attendant, la simulation fait défiler les arrêts pour essayer l'alerte.")
+                if (routes.any { it.transfers > 0 }) {
+                    ListItem(
+                        headlineContent = { Text("Aussi avant chaque correspondance") },
+                        trailingContent = { Switch(checked = trip.alertBeforeTransfer, onCheckedChange = { store.update(trip, alertBeforeTransfer = it) }) },
+                    )
                 }
+                Hint("La détection automatique arrive avec le moteur de détection. En attendant, « Essayer l'alerte » fait défiler les arrêts.")
                 TextButton(onClick = { confirmDelete = true }, modifier = Modifier.padding(horizontal = 8.dp)) {
                     Text("Supprimer le trajet", color = MaterialTheme.colorScheme.error)
                 }
@@ -308,68 +318,102 @@ fun TripDetailScreen(store: AppStore, tripId: String, onBack: () -> Unit, onEdit
     }
 }
 
-/** Simulation du trajet : les arrêts défilent toutes les 3 s pour essayer l'alerte. */
+/** Une étape de simulation : un arrêt d'un tronçon ; la fin d'un tronçon est une correspondance. */
+private data class Step(val stopId: String, val leg: Int, val isLegEnd: Boolean)
+
+private fun stepsOf(it: dev.chevrier.terminus.shared.network.Itinerary): List<Step> = buildList {
+    it.legs.forEachIndexed { i, leg ->
+        leg.stopIds.forEachIndexed { k, id ->
+            if (i > 0 && k == 0 && id == it.legs[i - 1].toStop) return@forEachIndexed
+            add(Step(id, i, k == leg.stopIds.lastIndex))
+        }
+    }
+}
+
+/** Simulation : les arrêts défilent toutes les 3 s pour essayer les alertes (correspondances et arrivée). */
 @Composable
-fun LiveTripScreen(store: AppStore, tripId: String, onBack: () -> Unit) {
+fun LiveTripScreen(store: AppStore, tripId: String, variant: Int, onBack: () -> Unit) {
     val trip = store.trips.firstOrNull { it.id == tripId }
-    val route = trip?.let(store::route)
+    val itinerary = trip?.let { store.routes(it).getOrNull(variant) }
     val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
     var current by remember { mutableIntStateOf(0) }
-    var alerted by remember { mutableStateOf(false) }
+    var alertedFinal by remember { mutableStateOf(false) }
     val askNotifications = rememberNotificationPermission()
 
-    if (trip == null || route == null) {
+    if (trip == null || itinerary == null) {
         onBack()
         return
     }
-    val stops = route.stopIds
-    val left = stops.lastIndex - current
-    val destination = store.stopName(stops.last())
-    val alertStop = store.stopName(stops[(stops.lastIndex - trip.alertStopsBefore).coerceAtLeast(0)])
+    val steps = remember(itinerary) { stepsOf(itinerary) }
+    val left = steps.lastIndex - current
+    val destination = store.stopName(steps.last().stopId)
+    val leg = itinerary.legs[steps[current.coerceAtMost(steps.lastIndex)].leg]
+    fun nextTransfer() = steps.withIndex().firstOrNull { (i, s) -> i >= current && s.isLegEnd && s.leg < itinerary.legs.lastIndex }
 
-    LaunchedEffect(tripId) {
+    LaunchedEffect(tripId, variant) {
         askNotifications()
-        while (current < stops.lastIndex) {
+        val alertedTransfers = mutableSetOf<Int>()
+        while (current < steps.lastIndex) {
             delay(3000)
             current++
-            if (!alerted && stops.lastIndex - current <= trip.alertStopsBefore) {
-                alerted = true
+            val t = nextTransfer()
+            if (trip.alertBeforeTransfer && t != null && t.index - current == 1 && alertedTransfers.add(t.index)) {
                 if (store.data.settings.vibrate) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                Notifier.stopAlert(context, destination, route.line.shortName)
+                Notifier.transferAlert(context, store.stopName(t.value.stopId), itinerary.legs[t.value.leg + 1].line.shortName)
+            }
+            if (!alertedFinal && steps.lastIndex - current <= trip.alertStopsBefore) {
+                alertedFinal = true
+                if (store.data.settings.vibrate) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                Notifier.stopAlert(context, destination, itinerary.legs.last().line.shortName)
             }
         }
+    }
+
+    val transfer = nextTransfer()
+    val status = when {
+        alertedFinal -> "Descends au prochain arrêt"
+        transfer != null -> {
+            val nextLine = itinerary.legs[transfer.value.leg + 1].line.shortName
+            if (transfer.index - current == 1) "Prochain arrêt : correspondance avec la ligne $nextLine"
+            else "Correspondance à ${store.stopName(transfer.value.stopId)} avec la ligne $nextLine"
+        }
+        else -> "Je te préviens ${stopsText(trip.alertStopsBefore)} avant $destination"
     }
 
     Scaffold(topBar = { BackTopBar("Simulation", onBack) }) { padding ->
         LazyColumn(contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = 32.dp)) {
             item {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Ligne ${route.line.shortName} vers $destination", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        LineBadge(leg.line, 32.dp)
+                        Text("vers ${leg.direction.headsign}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     Text(if (left == 0) "Arrivé" else "Encore ${stopsText(left)}", style = MaterialTheme.typography.displaySmall)
-                    Text(
-                        if (alerted) "Descends au prochain arrêt" else "Je te préviens à $alertStop",
-                        color = if (alerted) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    Text(status, color = if (alertedFinal) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            itemsIndexed(stops) { i, id ->
+            itemsIndexed(steps) { i, step ->
                 val past = i < current
+                val line = itinerary.legs[step.leg].line
                 ListItem(
                     leadingContent = {
                         Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
-                            val color = if (past) MaterialTheme.colorScheme.outlineVariant else hexColor(route.line.color)
+                            val color = if (past) MaterialTheme.colorScheme.outlineVariant else hexColor(line.color)
                             Box(Modifier.size(if (i == current) 16.dp else 10.dp).background(color, CircleShape))
                         }
                     },
                     headlineContent = {
                         Text(
-                            store.stopName(id),
-                            fontWeight = if (i == current || i == stops.lastIndex) FontWeight.SemiBold else FontWeight.Normal,
+                            store.stopName(step.stopId),
+                            fontWeight = if (i == current || step.isLegEnd) FontWeight.SemiBold else FontWeight.Normal,
                             color = if (past) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                         )
                     },
-                    trailingContent = { if (i == current) Text("ici", style = MaterialTheme.typography.labelMedium) },
+                    trailingContent = {
+                        if (step.isLegEnd && step.leg < itinerary.legs.lastIndex) LineBadge(itinerary.legs[step.leg + 1].line, 24.dp)
+                        else if (i == current) Text("ici", style = MaterialTheme.typography.labelMedium)
+                    },
                 )
             }
             item {

@@ -123,13 +123,17 @@ fun HomeScreen(
             }
 
             items(trips, key = { it.id }) { trip ->
-                val line = store.route(trip)?.line
+                val route = store.route(trip)
                 Card(shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
                     ListItem(
                         modifier = Modifier.clickable { onOpenTrip(trip.id) },
                         headlineContent = { Text(trip.name) },
                         supportingContent = { Text("${store.stopName(trip.stopA)} ⇄ ${store.stopName(trip.stopB)}", maxLines = 1) },
-                        leadingContent = { if (line != null) LineBadge(line, 40.dp) },
+                        leadingContent = {
+                            if (route != null) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) { route.legs.forEach { LineBadge(it.line, 30.dp) } }
+                            }
+                        },
                         trailingContent = { if (!trip.active) Text("En pause", style = MaterialTheme.typography.labelMedium) },
                     )
                 }
