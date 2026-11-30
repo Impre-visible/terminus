@@ -81,8 +81,12 @@
     <string name="terminus_itinerary_via">%1$s 경유</string>
     <string name="terminus_itinerary_walk">역 사이 도보 이동</string>
     <string name="terminus_live_arrived">도착</string>
+    <string name="terminus_live_background_hint">휴대폰을 잠가도 돼요. 실시간 현황과 알림은 계속 작동해요.</string>
+    <string name="terminus_live_channel_description">이동 중 남은 정류장</string>
+    <string name="terminus_live_channel_name">이동 중</string>
     <string name="terminus_live_get_off_next">다음 정류장에서 하차</string>
     <string name="terminus_live_here">현재 위치</string>
+    <string name="terminus_live_next_stop">다음: %1$s</string>
     <string name="terminus_live_next_transfer">다음 정류장: %1$s 노선으로 환승</string>
     <string name="terminus_live_not_my_trip">내 경로가 아니에요</string>
     <plurals name="terminus_live_stops_left">

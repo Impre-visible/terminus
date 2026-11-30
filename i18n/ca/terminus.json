@@ -137,5 +137,11 @@
   "terminus.notification.transfer_body": "Baixa a {stop} per a la línia {line}.",
   "terminus.notification.channel_name": "Avisos de parada",
   "terminus.notification.channel_description": "T'avisa just abans de la teva parada",
-  "terminus.settings.language": "Idioma"
+  "terminus.settings.language": "Idioma",
+  "terminus.live.next_stop": "Següent: {stop}",
+  "terminus.live.background_hint": "Pots bloquejar el telèfon: l'Activitat en temps real i els avisos continuen.",
+  "terminus.live.channel_name": "Trajecte en curs",
+  "terminus.live.channel_description": "Parades que queden durant un trajecte",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus fa servir la teva ubicació durant un trajecte per saber on ets i avisar-te abans de la teva parada.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continua seguint el teu trajecte amb el telèfon bloquejat per avisar-te abans de la teva parada."
 }

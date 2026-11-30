@@ -129,5 +129,11 @@
   "terminus.notification.transfer_body": "{stop}で降りて{line}線へ。",
   "terminus.notification.channel_name": "駅アラート",
   "terminus.notification.channel_description": "降りる駅の直前にお知らせします",
-  "terminus.settings.language": "言語"
+  "terminus.settings.language": "言語",
+  "terminus.live.next_stop": "次は{stop}",
+  "terminus.live.background_hint": "スマートフォンをロックしても大丈夫です。ライブアクティビティとアラートは動作し続けます。",
+  "terminus.live.channel_name": "移動中",
+  "terminus.live.channel_description": "移動中の残りの駅",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminusは移動中に現在地を把握し、降りる駅の手前でお知らせするために位置情報を使用します。",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminusは画面がロックされていても移動を追跡し、降りる駅の手前でお知らせします。"
 }

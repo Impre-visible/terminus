@@ -81,8 +81,12 @@
     <string name="terminus_itinerary_via">途经%1$s</string>
     <string name="terminus_itinerary_walk">站间步行</string>
     <string name="terminus_live_arrived">已到达</string>
+    <string name="terminus_live_background_hint">你可以锁定手机：实时活动和提醒会继续运行。</string>
+    <string name="terminus_live_channel_description">行程中剩余的站点</string>
+    <string name="terminus_live_channel_name">行程进行中</string>
     <string name="terminus_live_get_off_next">下一站下车</string>
     <string name="terminus_live_here">当前位置</string>
+    <string name="terminus_live_next_stop">下一站：%1$s</string>
     <string name="terminus_live_next_transfer">下一站：换乘%1$s线</string>
     <string name="terminus_live_not_my_trip">这不是我的行程</string>
     <plurals name="terminus_live_stops_left">

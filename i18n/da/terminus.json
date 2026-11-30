@@ -137,5 +137,11 @@
   "terminus.notification.transfer_body": "Stå af ved {stop} for linje {line}.",
   "terminus.notification.channel_name": "Stoppestedsadvarsler",
   "terminus.notification.channel_description": "Advarer dig lige før dit stoppested",
-  "terminus.settings.language": "Sprog"
+  "terminus.settings.language": "Sprog",
+  "terminus.live.next_stop": "Næste: {stop}",
+  "terminus.live.background_hint": "Du kan låse din telefon: Live-aktiviteten og advarslerne fortsætter.",
+  "terminus.live.channel_name": "Igangværende tur",
+  "terminus.live.channel_description": "Resterende stoppesteder under en tur",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus bruger din lokalitet under en tur til at vide, hvor du er, og advare dig før dit stoppested.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus følger din tur, også når telefonen er låst, så den kan advare dig før dit stoppested."
 }

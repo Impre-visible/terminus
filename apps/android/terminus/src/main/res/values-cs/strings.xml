@@ -96,8 +96,12 @@
     <string name="terminus_itinerary_via">přes %1$s</string>
     <string name="terminus_itinerary_walk">pěšky mezi stanicemi</string>
     <string name="terminus_live_arrived">Na místě</string>
+    <string name="terminus_live_background_hint">Telefon můžeš zamknout: živá aktivita i upozornění poběží dál.</string>
+    <string name="terminus_live_channel_description">Zbývající zastávky během trasy</string>
+    <string name="terminus_live_channel_name">Probíhající trasa</string>
     <string name="terminus_live_get_off_next">Vystup na příští zastávce</string>
     <string name="terminus_live_here">zde</string>
+    <string name="terminus_live_next_stop">Další: %1$s</string>
     <string name="terminus_live_next_transfer">Příští zastávka: přestup na linku %1$s</string>
     <string name="terminus_live_not_my_trip">To není moje trasa</string>
     <plurals name="terminus_live_stops_left">

@@ -86,8 +86,12 @@
     <string name="terminus_itinerary_via">über %1$s</string>
     <string name="terminus_itinerary_walk">Fußweg zwischen Stationen</string>
     <string name="terminus_live_arrived">Angekommen</string>
+    <string name="terminus_live_background_hint">Du kannst dein Handy sperren: Die Live-Aktivität und die Erinnerungen laufen weiter.</string>
+    <string name="terminus_live_channel_description">Verbleibende Haltestellen während einer Fahrt</string>
+    <string name="terminus_live_channel_name">Laufende Fahrt</string>
     <string name="terminus_live_get_off_next">An der nächsten Haltestelle aussteigen</string>
     <string name="terminus_live_here">hier</string>
+    <string name="terminus_live_next_stop">Nächste: %1$s</string>
     <string name="terminus_live_next_transfer">Nächste Haltestelle: Umstieg in Linie %1$s</string>
     <string name="terminus_live_not_my_trip">Das ist nicht meine Fahrt</string>
     <plurals name="terminus_live_stops_left">

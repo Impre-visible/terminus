@@ -137,5 +137,11 @@
   "terminus.notification.transfer_body": "Descends à {stop} pour la ligne {line}.",
   "terminus.notification.channel_name": "Alertes d'arrêt",
   "terminus.notification.channel_description": "Te prévient juste avant ton arrêt",
-  "terminus.settings.language": "Langue"
+  "terminus.settings.language": "Langue",
+  "terminus.live.next_stop": "Prochain : {stop}",
+  "terminus.live.background_hint": "Tu peux verrouiller ton téléphone : l'activité en direct et les alertes continuent.",
+  "terminus.live.channel_name": "Trajet en cours",
+  "terminus.live.channel_description": "Arrêts restants pendant un trajet",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus utilise ta position pendant un trajet pour savoir où tu es et te prévenir avant ton arrêt.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continue de suivre ton trajet téléphone verrouillé pour te prévenir avant ton arrêt."
 }

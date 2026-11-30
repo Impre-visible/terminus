@@ -86,8 +86,12 @@
     <string name="terminus_itinerary_via">%1$s üzerinden</string>
     <string name="terminus_itinerary_walk">istasyonlar arası yürüyüş</string>
     <string name="terminus_live_arrived">Varıldı</string>
+    <string name="terminus_live_background_hint">Telefonunu kilitleyebilirsin: Canlı Etkinlik ve uyarılar devam eder.</string>
+    <string name="terminus_live_channel_description">Yolculuk sırasında kalan duraklar</string>
+    <string name="terminus_live_channel_name">Devam eden yolculuk</string>
     <string name="terminus_live_get_off_next">Sonraki durakta in</string>
     <string name="terminus_live_here">burada</string>
+    <string name="terminus_live_next_stop">Sonraki: %1$s</string>
     <string name="terminus_live_next_transfer">Sonraki durak: %1$s hattına aktarma</string>
     <string name="terminus_live_not_my_trip">Bu Benim Yolculuğum Değil</string>
     <plurals name="terminus_live_stops_left">

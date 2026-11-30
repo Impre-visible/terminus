@@ -137,5 +137,11 @@
   "terminus.notification.transfer_body": "İn: {stop}, {line} hattı için.",
   "terminus.notification.channel_name": "Durak uyarıları",
   "terminus.notification.channel_description": "Durağından hemen önce seni uyarır",
-  "terminus.settings.language": "Dil"
+  "terminus.settings.language": "Dil",
+  "terminus.live.next_stop": "Sonraki: {stop}",
+  "terminus.live.background_hint": "Telefonunu kilitleyebilirsin: Canlı Etkinlik ve uyarılar devam eder.",
+  "terminus.live.channel_name": "Devam eden yolculuk",
+  "terminus.live.channel_description": "Yolculuk sırasında kalan duraklar",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus, yolculuk sırasında nerede olduğunu bilmek ve durağından önce seni uyarmak için konumunu kullanır.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus, durağından önce seni uyarabilmek için telefon kilitliyken de yolculuğunu takip etmeye devam eder."
 }

@@ -137,5 +137,11 @@
   "terminus.notification.transfer_body": "Get off at {stop} for line {line}.",
   "terminus.notification.channel_name": "Stop alerts",
   "terminus.notification.channel_description": "Alerts you just before your stop",
-  "terminus.settings.language": "Language"
+  "terminus.settings.language": "Language",
+  "terminus.live.next_stop": "Next: {stop}",
+  "terminus.live.background_hint": "You can lock your phone: the Live Activity and the alerts keep going.",
+  "terminus.live.channel_name": "Trip in progress",
+  "terminus.live.channel_description": "Stops left during a trip",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus uses your location during a trip to know where you are and alert you before your stop.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus keeps following your trip with the phone locked so it can alert you before your stop."
 }

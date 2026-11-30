@@ -86,8 +86,12 @@
     <string name="terminus_itinerary_via">via %1$s</string>
     <string name="terminus_itinerary_walk">walk between stations</string>
     <string name="terminus_live_arrived">Arrived</string>
+    <string name="terminus_live_background_hint">You can lock your phone: the Live Activity and the alerts keep going.</string>
+    <string name="terminus_live_channel_description">Stops left during a trip</string>
+    <string name="terminus_live_channel_name">Trip in progress</string>
     <string name="terminus_live_get_off_next">Get off at the next stop</string>
     <string name="terminus_live_here">here</string>
+    <string name="terminus_live_next_stop">Next: %1$s</string>
     <string name="terminus_live_next_transfer">Next stop: transfer to line %1$s</string>
     <string name="terminus_live_not_my_trip">This Isn\'t My Trip</string>
     <plurals name="terminus_live_stops_left">

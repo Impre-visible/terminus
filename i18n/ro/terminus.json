@@ -145,5 +145,11 @@
   "terminus.notification.transfer_body": "Coboară la {stop} pentru linia {line}.",
   "terminus.notification.channel_name": "Alerte de stație",
   "terminus.notification.channel_description": "Te anunță chiar înainte de stația ta",
-  "terminus.settings.language": "Limbă"
+  "terminus.settings.language": "Limbă",
+  "terminus.live.next_stop": "Următoarea: {stop}",
+  "terminus.live.background_hint": "Poți bloca telefonul: Activitatea live și alertele continuă.",
+  "terminus.live.channel_name": "Traseu în desfășurare",
+  "terminus.live.channel_description": "Stațiile rămase în timpul unui traseu",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus folosește locația ta în timpul unui traseu ca să știe unde ești și să te anunțe înainte de stația ta.",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continuă să-ți urmărească traseul cu telefonul blocat ca să te anunțe înainte de stația ta."
 }

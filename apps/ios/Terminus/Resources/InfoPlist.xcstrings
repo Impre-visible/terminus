@@ -1,0 +1,256 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocationAlwaysAndWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus continua seguint el teu trajecte amb el telèfon bloquejat per avisar-te abans de la teva parada."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus sleduje tvou trasu i při zamčeném telefonu, aby tě mohl upozornit před tvou zastávkou."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus følger din tur, også når telefonen er låst, så den kan advare dig før dit stoppested."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus verfolgt deine Fahrt auch bei gesperrtem Handy, damit es dich vor deiner Haltestelle erinnern kann."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus keeps following your trip with the phone locked so it can alert you before your stop."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus sigue tu trayecto con el teléfono bloqueado para poder avisarte antes de tu parada."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus seuraa matkaasi myös puhelimen ollessa lukittuna, jotta se voi muistuttaa sinua ennen pysäkkiäsi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus continue de suivre ton trajet téléphone verrouillé pour te prévenir avant ton arrêt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus continua a seguire il tuo tragitto con il telefono bloccato per avvisarti prima della tua fermata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminusは画面がロックされていても移動を追跡し、降りる駅の手前でお知らせします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus는 휴대폰이 잠겨 있어도 이동 경로를 계속 추적해 내릴 정류장 전에 알려 드려요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus følger turen din også når telefonen er låst, slik at den kan varsle deg før holdeplassen din."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus volgt je rit ook als je telefoon vergrendeld is, zodat je vóór je halte gewaarschuwd wordt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus śledzi Twoją trasę także przy zablokowanym telefonie, aby powiadomić Cię przed Twoim przystankiem."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Terminus continua acompanhando seu trajeto com o celular bloqueado para avisar antes da sua parada."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus continuă să-ți urmărească traseul cu telefonul blocat ca să te anunțe înainte de stația ta."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus fortsätter följa din resa när telefonen är låst så att den kan varna dig före din hållplats."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus, durağından önce seni uyarabilmek için telefon kilitliyken de yolculuğunu takip etmeye devam eder."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus продовжує відстежувати твій маршрут із заблокованим телефоном, щоб сповістити тебе перед твоєю зупинкою."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus 会在手机锁定时继续跟踪你的行程，以便在你到站前提醒你。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus fa servir la teva ubicació durant un trajecte per saber on ets i avisar-te abans de la teva parada."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus během trasy používá tvou polohu, aby věděl, kde jsi, a upozornil tě před tvou zastávkou."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus bruger din lokalitet under en tur til at vide, hvor du er, og advare dig før dit stoppested."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus verwendet deinen Standort während einer Fahrt, um zu wissen, wo du bist, und dich vor deiner Haltestelle zu erinnern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus uses your location during a trip to know where you are and alert you before your stop."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus usa tu ubicación durante un trayecto para saber dónde estás y avisarte antes de tu parada."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus käyttää sijaintiasi matkan aikana tietääkseen, missä olet, ja muistuttaakseen sinua ennen pysäkkiäsi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus utilise ta position pendant un trajet pour savoir où tu es et te prévenir avant ton arrêt."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus usa la tua posizione durante un tragitto per sapere dove sei e avvisarti prima della tua fermata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminusは移動中に現在地を把握し、降りる駅の手前でお知らせするために位置情報を使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus는 이동 중 현재 위치를 파악하고 내릴 정류장 전에 알려 드리기 위해 위치를 사용해요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus bruker posisjonen din under en tur for å vite hvor du er og varsle deg før holdeplassen din."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus gebruikt je locatie tijdens een rit om te weten waar je bent en je te waarschuwen vóór je halte."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus używa Twojej lokalizacji podczas trasy, aby wiedzieć, gdzie jesteś, i powiadomić Cię przed Twoim przystankiem."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Terminus usa sua localização durante um trajeto para saber onde você está e avisar antes da sua parada."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus folosește locația ta în timpul unui traseu ca să știe unde ești și să te anunțe înainte de stația ta."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus använder din plats under en resa för att veta var du är och varna dig före din hållplats."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus, yolculuk sırasında nerede olduğunu bilmek ve durağından önce seni uyarmak için konumunu kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus використовує твоє місцезнаходження під час маршруту, щоб знати, де ти, і сповістити тебе перед твоєю зупинкою."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus 在行程中使用你的位置，以了解你所在的位置，并在你到站前提醒你。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

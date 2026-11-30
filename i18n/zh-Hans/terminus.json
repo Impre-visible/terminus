@@ -129,5 +129,11 @@
   "terminus.notification.transfer_body": "在{stop}下车，换乘{line}线。",
   "terminus.notification.channel_name": "到站提醒",
   "terminus.notification.channel_description": "在你到站前提醒你",
-  "terminus.settings.language": "语言"
+  "terminus.settings.language": "语言",
+  "terminus.live.next_stop": "下一站：{stop}",
+  "terminus.live.background_hint": "你可以锁定手机：实时活动和提醒会继续运行。",
+  "terminus.live.channel_name": "行程进行中",
+  "terminus.live.channel_description": "行程中剩余的站点",
+  "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus 在行程中使用你的位置，以了解你所在的位置，并在你到站前提醒你。",
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus 会在手机锁定时继续跟踪你的行程，以便在你到站前提醒你。"
 }

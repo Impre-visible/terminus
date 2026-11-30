@@ -95,8 +95,14 @@ enum L10n {
     }
     static var itineraryWalk: String { NSLocalizedString("terminus.itinerary.walk", comment: "") }
     static var liveArrived: String { NSLocalizedString("terminus.live.arrived", comment: "") }
+    static var liveBackgroundHint: String { NSLocalizedString("terminus.live.background_hint", comment: "") }
+    static var liveChannelDescription: String { NSLocalizedString("terminus.live.channel_description", comment: "") }
+    static var liveChannelName: String { NSLocalizedString("terminus.live.channel_name", comment: "") }
     static var liveGetOffNext: String { NSLocalizedString("terminus.live.get_off_next", comment: "") }
     static var liveHere: String { NSLocalizedString("terminus.live.here", comment: "") }
+    static func liveNextStop(stop: String) -> String {
+        String.localizedStringWithFormat(NSLocalizedString("terminus.live.next_stop", comment: ""), stop)
+    }
     static func liveNextTransfer(line: String) -> String {
         String.localizedStringWithFormat(NSLocalizedString("terminus.live.next_transfer", comment: ""), line)
     }
