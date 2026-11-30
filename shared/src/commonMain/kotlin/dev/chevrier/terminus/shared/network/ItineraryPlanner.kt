@@ -85,7 +85,7 @@ class ItineraryPlanner(private val index: NetworkIndex, private val walkRadiusM:
             // Stations de départ du tour suivant : arrivées du tour, plus les stations proches à pied.
             val next = mutableMapOf<String, MutableList<Label>>()
             for ((stop, labels) in arrivals) {
-                reachedRound.putIfAbsent(stop, round)
+                if (stop !in reachedRound) reachedRound[stop] = round
                 labels.forEach { keepBest(next.getOrPut(stop) { mutableListOf() }, it) }
                 for (near in neighbors[stop].orEmpty()) {
                     if ((reachedRound[near] ?: Int.MAX_VALUE) < round) continue
