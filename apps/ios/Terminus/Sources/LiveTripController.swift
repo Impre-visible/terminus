@@ -34,7 +34,9 @@ final class LiveTripController {
     @ObservationIgnored private var locationTask: Task<Void, Never>?
     @ObservationIgnored private var backgroundSession: CLBackgroundActivitySession?
     @ObservationIgnored private let locationManager = CLLocationManager()
-    @ObservationIgnored private var activity: Activity<TripActivityAttributes>?
+    /// Id of the running Live Activity. `Activity` is not Sendable, so it is looked up by id
+    /// inside nonisolated helpers instead of being held across actors.
+    @ObservationIgnored private var activityID: String?
     @ObservationIgnored private var alertSteps: Set<Int> = []
     @ObservationIgnored private var scheduledIds: [String] = []
 
@@ -89,9 +91,9 @@ final class LiveTripController {
         running = false
         Notifier.cancel(ids: scheduledIds)
         scheduledIds = []
-        if let activity {
-            self.activity = nil
-            Task { await activity.end(nil, dismissalPolicy: .immediate) }
+        if let id = activityID {
+            activityID = nil
+            Task { await Self.endActivity(id: id, state: nil, dismissAfter: nil) }
         }
     }
 
@@ -114,9 +116,9 @@ final class LiveTripController {
         locationTask = nil
         backgroundSession?.invalidate()
         backgroundSession = nil
-        if let activity {
-            self.activity = nil
-            await activity.end(ActivityContent(state: state(), staleDate: nil), dismissalPolicy: .after(Date().addingTimeInterval(60)))
+        if let id = activityID {
+            activityID = nil
+            await Self.endActivity(id: id, state: state(), dismissAfter: 60)
         }
     }
 
@@ -178,15 +180,28 @@ final class LiveTripController {
     private func startActivity(tripName: String, destination: String) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         let attributes = TripActivityAttributes(tripName: tripName, destination: destination)
-        activity = try? Activity.request(
+        activityID = try? Activity.request(
             attributes: attributes,
             content: ActivityContent(state: state(), staleDate: Date().addingTimeInterval(Self.stepInterval * 3))
-        )
+        ).id
     }
 
     private func updateActivity() async {
-        guard let activity else { return }
-        await activity.update(ActivityContent(state: state(), staleDate: Date().addingTimeInterval(Self.stepInterval * 3)))
+        guard let id = activityID else { return }
+        await Self.updateActivity(id: id, state: state(), staleAfter: Self.stepInterval * 3)
+    }
+
+    private nonisolated static func activity(id: String) -> Activity<TripActivityAttributes>? {
+        Activity<TripActivityAttributes>.activities.first { $0.id == id }
+    }
+
+    private nonisolated static func updateActivity(id: String, state: TripActivityAttributes.ContentState, staleAfter: TimeInterval) async {
+        await activity(id: id)?.update(ActivityContent(state: state, staleDate: Date().addingTimeInterval(staleAfter)))
+    }
+
+    private nonisolated static func endActivity(id: String, state: TripActivityAttributes.ContentState?, dismissAfter: TimeInterval?) async {
+        let policy: ActivityUIDismissalPolicy = dismissAfter.map { .after(Date().addingTimeInterval($0)) } ?? .immediate
+        await activity(id: id)?.end(state.map { ActivityContent(state: $0, staleDate: nil) }, dismissalPolicy: policy)
     }
 
     // MARK: - Alerts scheduled in advance
