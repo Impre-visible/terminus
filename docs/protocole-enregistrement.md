@@ -17,6 +17,10 @@ But : constituer des trajets réels et annotés (ligne D du métro et tram T4 à
 
 4. **Arrête l'enregistrement** une fois sorti de la station.
 
+### Avec une correspondance
+
+Garde **un seul enregistrement** du départ à l'arrivée, par exemple « D Parilly → Guillotière puis T1 → Croix-Luizet ». À la correspondance, touche **Descendu** en sortant du métro, marche (c'est utile), puis **Monté** dans le tram : Recorder te demande à chaque fois dans quoi tu montes (métro, tram, bus, train). La marche et l'attente sur le quai sont gardées : elles servent à apprendre à les distinguer du trajet à bord.
+
 Le même guide est dans l'appli (bouton « ? », affiché au premier lancement). Chaque appui fait vibrer le téléphone : pas besoin de regarder l'écran pour savoir qu'il est pris en compte. Un marqueur en retard de quelques secondes reste utile ; un marqueur oublié l'est moins, appuie quand même dès que tu y penses.
 
 ## Objectif de collecte

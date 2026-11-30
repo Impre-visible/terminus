@@ -1,4 +1,4 @@
-# Format des données (schemaVersion 2)
+# Format des données (schemaVersion 3)
 
 Un dossier par enregistrement dans Documents, nommé `yyyy-MM-dd_HH-mm-ss_<slug>` (heure locale du téléphone). Le slug vient du champ trajet : accents retirés, minuscules, tout caractère autre que lettre ou chiffre remplacé par `-`, 40 caractères maximum. L'export zip contient ce dossier à sa racine.
 
@@ -51,7 +51,7 @@ La source de vérité est le module Kotlin `shared` (`Samples.kt`, `SessionMeta.
 
 ## markers.csv
 
-`t, kind, lat, lon, h_acc`. `kind` vaut `monte`, `a_quai`, `repart` ou `descendu` (libellés dans l'appli : Monté, À l'arrêt, Repart, Descendu ; `a_quai` garde son code historique et vaut aussi pour un arrêt de bus). `lat`, `lon` (7 décimales) et `h_acc` (1 décimale) sont ceux du dernier point GPS reçu, ou vides si aucun point n'a encore été reçu.
+`t, kind, lat, lon, h_acc, mode`. `kind` vaut `monte`, `a_quai`, `repart` ou `descendu` (libellés dans l'appli : Monté, À l'arrêt, Repart, Descendu ; `a_quai` garde son code historique et vaut aussi pour un arrêt de bus). `lat`, `lon` (7 décimales) et `h_acc` (1 décimale) sont ceux du dernier point GPS reçu, ou vides si aucun point n'a encore été reçu. `mode` (`metro`, `tram`, `bus`, `train`) n'est rempli que pour `monte` : le véhicule dans lequel on monte, ce qui décrit les trajets avec correspondances (par exemple `monte` en `metro`, `descendu`, puis `monte` en `tram`). Les fichiers des schémas 1 et 2 n'ont que 5 colonnes et restent lisibles.
 
 ## battery.csv (toutes les 60 s au plus, et au démarrage et à l'arrêt)
 
@@ -70,15 +70,16 @@ La source de vérité est le module Kotlin `shared` (`Samples.kt`, `SessionMeta.
   "markers": 5,
   "mode": "metro",
   "note": "D vers Gare de Vénissieux",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "start": 1795850100.000
 }
 ```
 
-Clés triées, indentation de 2 espaces. `end` est absent tant que l'enregistrement n'est pas arrêté proprement (appli tuée en cours de route). `start` et `end` sont en secondes Unix à 3 décimales. `mode` est le mode de transport choisi au démarrage : `metro`, `tram`, `bus` ou `train`.
+Clés triées, indentation de 2 espaces. `end` est absent tant que l'enregistrement n'est pas arrêté proprement (appli tuée en cours de route). `start` et `end` sont en secondes Unix à 3 décimales. `mode` est le mode de transport choisi au démarrage (`metro`, `tram`, `bus` ou `train`) ; avec des correspondances, le détail est dans `markers.csv`.
 
 ## Historique
 
+- **3** : colonne `mode` dans `markers.csv`, remplie à chaque `monte` (correspondances).
 - **2** : ajout de `mode` dans meta.json. Les CSV sont inchangés.
 - **1** : format du prototype plus `schemaVersion`. Un meta.json sans `schemaVersion` est lu comme version 1, sans `mode`.
 
