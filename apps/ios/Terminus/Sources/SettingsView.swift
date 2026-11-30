@@ -23,25 +23,25 @@ struct SettingsView: View {
             Form {
                 if let network = store.network {
                     Section {
-                        LabeledContent("Ville", value: network.city)
-                        LabeledContent("Réseau", value: network.name)
-                        LabeledContent("Lignes", value: "\(network.lines.count)")
-                        LabeledContent("Arrêts", value: "\(network.stops.count)")
+                        LabeledContent(L10n.settingsCity, value: network.city)
+                        LabeledContent(L10n.settingsNetwork, value: network.name)
+                        LabeledContent(L10n.settingsLines, value: "\(network.lines.count)")
+                        LabeledContent(L10n.settingsStops, value: "\(network.stops.count)")
                     } header: {
-                        Text("Réseau")
+                        Text(L10n.settingsNetwork)
                     } footer: {
-                        Text("D'autres villes arriveront avec le catalogue de réseaux.")
+                        Text(L10n.settingsNetworkFooter)
                     }
                 }
 
-                Section("Alertes") {
+                Section(L10n.settingsAlerts) {
                     Stepper(value: Binding(
                         get: { Int(store.data.settings.defaultAlertStopsBefore) },
                         set: { store.updateSettings(defaultAlertStopsBefore: $0) }
                     ), in: 1...3) {
-                        LabeledContent("Par défaut", value: "\(Int(store.data.settings.defaultAlertStopsBefore).stopsText) avant")
+                        LabeledContent(L10n.settingsDefault, value: L10n.alertStopsBefore(count: Int(store.data.settings.defaultAlertStopsBefore)))
                     }
-                    Toggle("Vibrer", isOn: Binding(
+                    Toggle(L10n.settingsVibrate, isOn: Binding(
                         get: { store.data.settings.vibrate },
                         set: { store.updateSettings(vibrate: $0) }
                     ))
@@ -49,48 +49,48 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    LabeledContent("Stockage", value: "Sur cet iPhone")
-                    Button("Effacer tous mes trajets", role: .destructive) { confirmErase = true }
+                    LabeledContent(L10n.settingsStorage, value: L10n.settingsStorageIphone)
+                    Button(L10n.settingsEraseAll, role: .destructive) { confirmErase = true }
                 } header: {
-                    Text("Données")
+                    Text(L10n.settingsData)
                 } footer: {
-                    Text("Aucun compte, aucun serveur : tes trajets ne quittent pas le téléphone.")
+                    Text(L10n.settingsDataFooter)
                 }
 
                 Section {
                     NavigationLink {
                         DonationView()
                     } label: {
-                        Label("Soutenir Terminus", systemImage: "heart")
+                        Label(L10n.donationTitle, systemImage: "heart")
                     }
                 } footer: {
-                    Text("Terminus est gratuit et open source.")
+                    Text(L10n.settingsFreeFooter)
                 }
 
-                Section("À propos") {
-                    LabeledContent("Version", value: version)
+                Section(L10n.settingsAbout) {
+                    LabeledContent(L10n.settingsVersion, value: version)
                     if let source = store.network?.source {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Données du réseau")
-                            Text("\(source.attribution), licence \(source.license)")
+                            Text(L10n.settingsNetworkData)
+                            Text(L10n.settingsAttribution(attribution: source.attribution, license: source.license))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
                         if let url = URL(string: source.url) {
-                            Link("Source des données", destination: url)
+                            Link(L10n.settingsDataSource, destination: url)
                         }
                     }
                 }
             }
-            .navigationTitle("Réglages")
+            .navigationTitle(L10n.settingsTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("OK") { dismiss() }
+                    Button(L10n.commonOk) { dismiss() }
                 }
             }
-            .confirmationDialog("Effacer tous les trajets ?", isPresented: $confirmErase, titleVisibility: .visible) {
-                Button("Effacer", role: .destructive) { store.deleteAll() }
+            .confirmationDialog(L10n.settingsEraseConfirm, isPresented: $confirmErase, titleVisibility: .visible) {
+                Button(L10n.settingsErase, role: .destructive) { store.deleteAll() }
             }
             .task { notifications = await Notifier.status() }
         }
@@ -100,13 +100,13 @@ struct SettingsView: View {
     private var notificationRow: some View {
         switch notifications {
         case .authorized, .provisional, .ephemeral:
-            LabeledContent("Notifications", value: "Autorisées")
+            LabeledContent(L10n.settingsNotifications, value: L10n.settingsNotificationsAllowed)
         case .denied:
-            Button("Autoriser les notifications dans Réglages") {
+            Button(L10n.settingsAllowInSettings) {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
         default:
-            Button("Autoriser les notifications") {
+            Button(L10n.settingsAllow) {
                 Task {
                     await Notifier.requestAuthorization()
                     notifications = await Notifier.status()

@@ -29,7 +29,7 @@ private val Dark = darkColorScheme(
     onPrimaryContainer = Color(0xFF89F8C7),
 )
 
-/** Material 3 natif : couleurs dynamiques du téléphone (Android 12+), sinon palette verte. */
+/** Native Material 3: the phone's dynamic colors (Android 12+), otherwise a green palette. */
 @Composable
 fun TerminusTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()

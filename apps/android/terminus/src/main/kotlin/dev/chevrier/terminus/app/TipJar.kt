@@ -24,9 +24,9 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
 /**
- * Dons par achats intégrés consommables (Google Play Billing). Sans Play Store ou sans
- * produits configurés (APK installé à la main), la liste reste vide et l'appli ne propose
- * jamais de don.
+ * Donations through consumable in-app purchases (Google Play Billing). Without the Play Store or
+ * configured products (sideloaded APK), the list stays empty and the app never offers
+ * a donation.
  */
 class TipJar(context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -75,7 +75,7 @@ class TipJar(context: Context) {
         if (result.responseCode != BillingClient.BillingResponseCode.OK) return
         purchases.orEmpty().filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }.forEach { purchase ->
             scope.launch {
-                // Consommer le don pour pouvoir en refaire un plus tard.
+                // Consume the donation so another one can be made later.
                 client.consumePurchase(ConsumeParams.newBuilder().setPurchaseToken(purchase.purchaseToken).build())
                 thanked = true
             }

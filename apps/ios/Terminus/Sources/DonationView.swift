@@ -1,7 +1,7 @@
 import StoreKit
 import SwiftUI
 
-/// « Soutenir Terminus » : présenté une seule fois en feuille, puis accessible depuis les Réglages.
+/// "Support Terminus": shown once as a sheet, then reachable from Settings.
 struct DonationView: View {
     @Environment(TipJar.self) private var tipJar
     @Environment(\.dismiss) private var dismiss
@@ -16,9 +16,9 @@ struct DonationView: View {
                             .font(.system(size: 44))
                             .foregroundStyle(.pink)
                             .accessibilityHidden(true)
-                        Text("Terminus est gratuit, sans publicité et open source.")
+                        Text(L10n.donationHeadline)
                             .font(.headline)
-                        Text("Si l'appli t'aide au quotidien, tu peux participer aux frais : comptes développeur, mise à jour des données des réseaux. C'est facultatif et ça ne change rien à l'appli.")
+                        Text(L10n.donationBody)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -27,7 +27,7 @@ struct DonationView: View {
 
                 if tipJar.thanked {
                     Section {
-                        Label("Merci beaucoup pour ton soutien !", systemImage: "checkmark.seal.fill")
+                        Label(L10n.donationThanks, systemImage: "checkmark.seal.fill")
                             .foregroundStyle(.green)
                     }
                 } else if tipJar.available {
@@ -45,28 +45,28 @@ struct DonationView: View {
                             .disabled(tipJar.purchasing)
                         }
                     } footer: {
-                        Text("Paiement unique par ton compte App Store, sans abonnement.")
+                        Text(L10n.donationFooter)
                     }
                 } else if tipJar.loaded {
                     Section {
-                        Text("Les dons seront possibles dans la version App Store de Terminus.")
+                        Text(L10n.donationUnavailable(store: "App Store"))
                             .foregroundStyle(.secondary)
                     }
                 } else {
                     Section { ProgressView() }
                 }
             }
-            .navigationTitle("Soutenir Terminus")
+            .navigationTitle(L10n.donationTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     if isPrompt {
-                        Button("Plus tard") { dismiss() }
+                        Button(L10n.commonLater) { dismiss() }
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     if !isPrompt || tipJar.thanked {
-                        Button("OK") { dismiss() }
+                        Button(L10n.commonOk) { dismiss() }
                     }
                 }
             }

@@ -1,5 +1,6 @@
 package dev.chevrier.terminus.app
 
+import dev.chevrier.terminus.R
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -14,8 +15,8 @@ object Notifier {
     private const val CHANNEL = "stop_alerts"
 
     fun createChannel(context: Context) {
-        val channel = NotificationChannel(CHANNEL, "Alertes d'arrêt", NotificationManager.IMPORTANCE_HIGH).apply {
-            description = "Te prévient juste avant ton arrêt"
+        val channel = NotificationChannel(CHANNEL, context.getString(R.string.terminus_notification_channel_name), NotificationManager.IMPORTANCE_HIGH).apply {
+            description = context.getString(R.string.terminus_notification_channel_description)
             enableVibration(true)
             vibrationPattern = longArrayOf(0, 600, 200, 600)
         }
@@ -30,8 +31,8 @@ object Notifier {
         if (!canNotify(context)) return
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Descends au prochain arrêt")
-            .setContentText("$stopName, ligne $lineName.")
+            .setContentTitle(context.getString(R.string.terminus_live_get_off_next))
+            .setContentText(context.getString(R.string.terminus_notification_stop_body, stopName, lineName))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setAutoCancel(true)
@@ -43,8 +44,8 @@ object Notifier {
         if (!canNotify(context)) return
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Correspondance au prochain arrêt")
-            .setContentText("Descends à $stopName pour la ligne $nextLine.")
+            .setContentTitle(context.getString(R.string.terminus_notification_transfer_title))
+            .setContentText(context.getString(R.string.terminus_notification_transfer_body, stopName, nextLine))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setAutoCancel(true)

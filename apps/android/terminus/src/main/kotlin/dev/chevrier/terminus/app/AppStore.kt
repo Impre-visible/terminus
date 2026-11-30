@@ -1,5 +1,6 @@
 package dev.chevrier.terminus.app
 
+import dev.chevrier.terminus.R
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,10 +20,10 @@ import java.io.File
 import java.util.UUID
 
 /**
- * État de l'appli : réseau embarqué (assets/fr-lyon-tcl.json) et données de l'utilisateur
- * stockées en local dans filesDir/terminus.json (format AppData partagé avec iOS).
+ * App state: bundled network (assets/fr-lyon-tcl.json) and user data
+ * stored locally in filesDir/terminus.json (AppData format shared with iOS).
  */
-class AppStore(context: Context) {
+class AppStore(private val context: Context) {
     private val file = File(context.filesDir, AppData.FILE_NAME)
 
     var data by mutableStateOf(AppData.fromJsonOrEmpty(file.takeIf { it.exists() }?.readText()))
@@ -40,7 +41,7 @@ class AppStore(context: Context) {
 
     val trips: List<Trip> get() = data.trips
 
-    /** Vrai une seule fois, quand l'appli a déjà servi (règle partagée avec iOS). */
+    /** True only once, after the app has been used for a while (rule shared with iOS). */
     val shouldOfferDonation: Boolean get() = DonationPolicy.shouldOffer(data)
 
     fun markDonationOffered() = save(data.markDonationOffered())
@@ -96,14 +97,14 @@ class AppStore(context: Context) {
         save(data.withSettings(data.settings.copy(networkId = data.settings.networkId ?: network?.id, defaultAlertStopsBefore = defaultAlertStopsBefore, vibrate = vibrate)))
 
     fun stop(id: String): Stop? = index?.stop(id)
-    fun stopName(id: String): String = stop(id)?.name ?: "Arrêt inconnu"
+    fun stopName(id: String): String = stop(id)?.name ?: context.getString(R.string.terminus_stop_unknown)
     fun search(query: String): List<Stop> = index?.searchStops(query, 40).orEmpty()
     fun linesAt(stopId: String): List<Line> = index?.linesAt(stopId).orEmpty()
 
-    /** Itinéraires de `from` à `to` : sans bus d'abord, puis le moins de correspondances. */
+    /** Itineraries from `from` to `to`: bus-free first, then fewest transfers. */
     fun itineraries(from: String, to: String): List<Itinerary> = index?.itineraries(from, to, 3, 8).orEmpty()
 
-    /** Variantes enregistrées d'un trajet, dans le sens A vers B. */
+    /** Saved variants of a trip, in the A to B direction. */
     fun routes(trip: Trip): List<Itinerary> = index?.itinerariesOf(trip).orEmpty()
 
     fun route(trip: Trip): Itinerary? = routes(trip).firstOrNull()

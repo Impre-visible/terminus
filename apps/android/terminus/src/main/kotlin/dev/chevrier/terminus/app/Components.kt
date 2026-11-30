@@ -1,5 +1,6 @@
 package dev.chevrier.terminus.app
 
+import dev.chevrier.terminus.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,15 +23,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import dev.chevrier.terminus.shared.network.Itinerary
 import dev.chevrier.terminus.shared.network.Line
 
 fun hexColor(hex: String): Color =
     runCatching { Color(0xFF000000 or hex.trim('#').toLong(16)) }.getOrDefault(Color.Gray)
 
-/** Pastille de ligne aux couleurs GTFS. */
+/** Line badge in the GTFS colors. */
 @Composable
 fun LineBadge(line: Line, size: Dp = 32.dp) {
+    val description = stringResource(R.string.terminus_a11y_line, line.shortName)
     val shape = if (line.mode == "metro" || line.mode == "bus") CircleShape else RoundedCornerShape(size * 0.22f)
     Box(
         modifier = Modifier
@@ -38,7 +42,7 @@ fun LineBadge(line: Line, size: Dp = 32.dp) {
             .height(size)
             .background(hexColor(line.color), shape)
             .padding(horizontal = if (line.shortName.length > 2) size * 0.18f else 0.dp)
-            .semantics { contentDescription = "Ligne ${line.shortName}" },
+            .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -60,9 +64,7 @@ fun LineBadges(lines: List<Line>, max: Int = 6) {
     }
 }
 
-fun stopsText(n: Int) = if (n == 1) "1 arrêt" else "$n arrêts"
-
-/** Itinéraire en une ligne : pastilles séparées par des chevrons, puis le détail. */
+/** Itinerary on one line: badges separated by chevrons, then the details. */
 @Composable
 fun ItineraryLabel(store: AppStore, itinerary: Itinerary) {
     androidx.compose.foundation.layout.Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -76,13 +78,14 @@ fun ItineraryLabel(store: AppStore, itinerary: Itinerary) {
     }
 }
 
+@Composable
 fun itineraryDetails(store: AppStore, it: Itinerary): String = buildList {
-    add(stopsText(it.stopCount))
+    add(pluralStringResource(R.plurals.common_stops, it.stopCount, it.stopCount))
     if (it.transfers == 0) {
-        add("direct")
+        add(stringResource(R.string.terminus_itinerary_direct))
     } else {
-        add(if (it.transfers == 1) "1 correspondance" else "${it.transfers} correspondances")
-        add("via " + it.transferStops.joinToString(", ") { s -> store.stopName(s) })
+        add(pluralStringResource(R.plurals.terminus_itinerary_transfers, it.transfers, it.transfers))
+        add(stringResource(R.string.terminus_itinerary_via, it.transferStops.joinToString(", ") { s -> store.stopName(s) }))
     }
-    if (it.walkCount > 0) add("à pied entre stations")
+    if (it.walkCount > 0) add(stringResource(R.string.terminus_itinerary_walk))
 }.joinToString(" · ")

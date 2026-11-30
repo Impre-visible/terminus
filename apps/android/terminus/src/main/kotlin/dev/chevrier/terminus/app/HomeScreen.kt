@@ -1,5 +1,6 @@
 package dev.chevrier.terminus.app
 
+import dev.chevrier.terminus.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,6 +42,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,7 +63,7 @@ fun HomeScreen(
             LargeTopAppBar(
                 title = { Text("Terminus") },
                 actions = {
-                    IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, contentDescription = "Réglages") }
+                    IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.terminus_settings_title)) }
                 },
                 scrollBehavior = scroll,
             )
@@ -69,7 +72,7 @@ fun HomeScreen(
             ExtendedFloatingActionButton(
                 onClick = onOneShot,
                 icon = { Icon(Icons.Default.Notifications, contentDescription = null) },
-                text = { Text("Préviens-moi") },
+                text = { Text(stringResource(R.string.terminus_one_shot_title)) },
             )
         },
     ) { padding ->
@@ -90,9 +93,9 @@ fun HomeScreen(
                             Icon(Icons.Default.LocationOn, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
                         }
                         Column(Modifier.padding(start = 16.dp)) {
-                            Text(if (trips.isEmpty()) "Aucun trajet suivi" else "En veille", style = MaterialTheme.typography.titleLarge)
+                            Text(stringResource(if (trips.isEmpty()) R.string.terminus_home_no_trips else R.string.terminus_home_standby), style = MaterialTheme.typography.titleLarge)
                             Text(
-                                if (trips.isEmpty()) "Ajoute ton premier trajet" else if (active == 1) "1 trajet suivi" else "$active trajets suivis",
+                                if (trips.isEmpty()) stringResource(R.string.terminus_home_add_first) else pluralStringResource(R.plurals.terminus_home_tracked, active, active),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                         }
@@ -105,9 +108,9 @@ fun HomeScreen(
                     Card(shape = RoundedCornerShape(24.dp)) {
                         ListItem(
                             headlineContent = { Text(store.stopName(alert.stopId)) },
-                            overlineContent = { Text("Alerte ponctuelle") },
+                            overlineContent = { Text(stringResource(R.string.terminus_home_one_shot)) },
                             leadingContent = { Icon(Icons.Default.Notifications, contentDescription = null) },
-                            trailingContent = { TextButton(onClick = { store.setOneShot(null) }) { Text("Annuler") } },
+                            trailingContent = { TextButton(onClick = { store.setOneShot(null) }) { Text(stringResource(R.string.common_cancel)) } },
                         )
                     }
                 }
@@ -115,7 +118,7 @@ fun HomeScreen(
 
             item {
                 Text(
-                    "Mes trajets",
+                    stringResource(R.string.terminus_home_my_trips),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(start = 8.dp, top = 8.dp),
@@ -134,7 +137,7 @@ fun HomeScreen(
                                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) { route.legs.forEach { LineBadge(it.line, 30.dp) } }
                             }
                         },
-                        trailingContent = { if (!trip.active) Text("En pause", style = MaterialTheme.typography.labelMedium) },
+                        trailingContent = { if (!trip.active) Text(stringResource(R.string.terminus_home_paused), style = MaterialTheme.typography.labelMedium) },
                     )
                 }
             }
@@ -143,13 +146,13 @@ fun HomeScreen(
                 OutlinedButton(onClick = onAddTrip, modifier = Modifier.padding(start = 4.dp)) {
                     Icon(Icons.Default.Add, contentDescription = null)
                     Spacer(Modifier.size(8.dp))
-                    Text("Ajouter un trajet")
+                    Text(stringResource(R.string.terminus_home_add_trip))
                 }
             }
 
             item {
                 Text(
-                    "Prends tes transports comme d'habitude : Terminus reconnaîtra le trajet et le sens, puis te préviendra avant ton arrêt.",
+                    stringResource(R.string.terminus_home_footer),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 8.dp),
@@ -157,7 +160,7 @@ fun HomeScreen(
             }
 
             if (store.index == null) {
-                item { Text("Réseau introuvable dans l'appli.", color = Color.Red) }
+                item { Text(stringResource(R.string.terminus_home_network_missing), color = Color.Red) }
             }
         }
     }

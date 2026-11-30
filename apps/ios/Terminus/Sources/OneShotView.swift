@@ -1,7 +1,7 @@
 import Shared
 import SwiftUI
 
-/// « Préviens-moi avant tel arrêt » : un choix d'arrêt, sans créer de trajet.
+/// "Alert me before this stop": pick a stop, without creating a trip.
 struct OneShotView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -14,19 +14,19 @@ struct OneShotView: View {
                     HStack {
                         Label(store.stopName(alert.stopId), systemImage: "bell.fill")
                         Spacer()
-                        Button("Annuler", role: .destructive) { store.setOneShot(stopId: nil) }
+                        Button(L10n.commonCancel, role: .destructive) { store.setOneShot(stopId: nil) }
                             .buttonStyle(.borderless)
                     }
                 } header: {
-                    Text("Alerte en cours")
+                    Text(L10n.oneShotCurrent)
                 } footer: {
-                    Text("Je te préviendrai \(Int(alert.alertStopsBefore).stopsText) avant, quelle que soit la ligne.")
+                    Text(L10n.oneShotFooter(count: Int(alert.alertStopsBefore)))
                 }
             }
 
             if query.isEmpty {
                 Section {
-                    Text("Cherche l'arrêt où tu descends, puis range ton téléphone : Terminus trouvera la ligne et te préviendra juste avant.")
+                    Text(L10n.oneShotHint)
                         .foregroundStyle(.secondary)
                 }
             } else {
@@ -49,8 +49,8 @@ struct OneShotView: View {
                 }
             }
         }
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Arrêt où descendre")
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L10n.oneShotPrompt)
         .autocorrectionDisabled()
-        .navigationTitle("Préviens-moi")
+        .navigationTitle(L10n.oneShotTitle)
     }
 }

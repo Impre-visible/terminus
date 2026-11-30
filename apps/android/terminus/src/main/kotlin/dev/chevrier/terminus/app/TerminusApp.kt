@@ -25,7 +25,7 @@ object Routes {
 fun TerminusApp(store: AppStore, tipJar: TipJar) {
     val nav = rememberNavController()
     var showDonation by remember { mutableStateOf(false) }
-    // Invitation au don : une seule fois, et seulement si le Play Store propose les dons.
+    // Donation prompt: only once, and only if the Play Store offers donations.
     LaunchedEffect(Unit) {
         if (!store.shouldOfferDonation) return@LaunchedEffect
         tipJar.load()
