@@ -109,8 +109,12 @@ struct TripRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            if let line = store.route(for: trip)?.line {
-                LineBadge(line: line)
+            if let route = store.route(for: trip) {
+                HStack(spacing: 2) {
+                    ForEach(Array(route.legs.enumerated()), id: \.offset) { _, leg in
+                        LineBadge(line: leg.line, size: 26)
+                    }
+                }
             } else {
                 Image(systemName: "tram").frame(width: 30)
             }

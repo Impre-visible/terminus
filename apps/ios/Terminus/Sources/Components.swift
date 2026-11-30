@@ -36,6 +36,43 @@ struct LineBadges: View {
     }
 }
 
+/// Itinéraire en une ligne : pastilles des lignes séparées par des chevrons, puis le détail.
+struct ItineraryLabel: View {
+    @Environment(AppStore.self) private var store
+    let itinerary: Itinerary
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 4) {
+                ForEach(Array(itinerary.legs.enumerated()), id: \.offset) { i, leg in
+                    if i > 0 {
+                        Image(systemName: "chevron.right")
+                            .font(.caption2.bold())
+                            .foregroundStyle(.secondary)
+                    }
+                    LineBadge(line: leg.line, size: 26)
+                }
+            }
+            Text(details)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var details: String {
+        let transfers = Int(itinerary.transfers)
+        var parts = [Int(itinerary.stopCount).stopsText]
+        if transfers == 0 {
+            parts.append("direct")
+        } else {
+            parts.append(transfers == 1 ? "1 correspondance" : "\(transfers) correspondances")
+            parts.append("via " + itinerary.transferStops.map(store.stopName).joined(separator: ", "))
+        }
+        if itinerary.walkCount > 0 { parts.append("à pied entre stations") }
+        return parts.joined(separator: " · ")
+    }
+}
+
 extension Color {
     /// `RRGGBB` sans dièse ; gris si la valeur est invalide.
     init(hex: String) {

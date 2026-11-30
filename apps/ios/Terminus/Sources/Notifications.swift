@@ -31,4 +31,15 @@ enum Notifier {
         let request = UNNotificationRequest(identifier: "terminus.stop", content: content, trigger: nil)
         try? await UNUserNotificationCenter.current().add(request)
     }
+
+    /// Alerte « correspondance au prochain arrêt ».
+    static func transferAlert(stopName: String, nextLine: String) async {
+        let content = UNMutableNotificationContent()
+        content.title = "Correspondance au prochain arrêt"
+        content.body = "Descends à \(stopName) pour la ligne \(nextLine)."
+        content.sound = .default
+        content.interruptionLevel = .timeSensitive
+        let request = UNNotificationRequest(identifier: "terminus.transfer", content: content, trigger: nil)
+        try? await UNUserNotificationCenter.current().add(request)
+    }
 }

@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.chevrier.terminus.shared.network.Itinerary
 import dev.chevrier.terminus.shared.network.Line
 
 fun hexColor(hex: String): Color =
@@ -60,3 +61,28 @@ fun LineBadges(lines: List<Line>, max: Int = 6) {
 }
 
 fun stopsText(n: Int) = if (n == 1) "1 arrêt" else "$n arrêts"
+
+/** Itinéraire en une ligne : pastilles séparées par des chevrons, puis le détail. */
+@Composable
+fun ItineraryLabel(store: AppStore, itinerary: Itinerary) {
+    androidx.compose.foundation.layout.Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            itinerary.legs.forEachIndexed { i, leg ->
+                if (i > 0) Text("›", style = MaterialTheme.typography.titleMedium)
+                LineBadge(leg.line, 28.dp)
+            }
+        }
+        Text(itineraryDetails(store, itinerary), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+fun itineraryDetails(store: AppStore, it: Itinerary): String = buildList {
+    add(stopsText(it.stopCount))
+    if (it.transfers == 0) {
+        add("direct")
+    } else {
+        add(if (it.transfers == 1) "1 correspondance" else "${it.transfers} correspondances")
+        add("via " + it.transferStops.joinToString(", ") { s -> store.stopName(s) })
+    }
+    if (it.walkCount > 0) add("à pied entre stations")
+}.joinToString(" · ")

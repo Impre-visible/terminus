@@ -29,8 +29,8 @@ SF Symbols uniquement (`gearshape`, `bell`, `plus`, `chevron.right`, `tram.fill`
 ## Écrans
 
 1. Accueil : état de veille, liste des trajets (un trajet couvre les deux sens), bouton « Préviens-moi ».
-2. Ajouter un trajet : feuille modale, départ / arrivée, choix de ligne, moment de l'alerte.
-3. Trajet en cours : compte d'arrêts restants, liste des arrêts, « Ce n'est pas mon trajet ».
+2. Ajouter un trajet : feuille modale, arrêts A et B, puis les itinéraires proposés (0, 1, 2 correspondances ou plus, sans bus d'abord) à cocher : un trajet garde toutes les variantes qu'on emprunte selon les jours. Moment de l'alerte, et en option une alerte avant chaque correspondance.
+3. Trajet en cours : compte d'arrêts restants sur tout l'itinéraire, ligne du tronçon en cours, prochaine correspondance, liste des arrêts, « Ce n'est pas mon trajet ».
 4. Alerte : notification Time Sensitive et Live Activity sur l'écran verrouillé.
 5. Ponctuel : recherche d'arrêt avec récents, jamais d'écran de recherche vide.
 

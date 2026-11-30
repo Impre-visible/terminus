@@ -3,12 +3,26 @@ package dev.chevrier.terminus.shared.trips
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
+/** Tronçon enregistré d'une variante : ligne, station de montée, station de descente. */
+@Serializable
+data class LegRef(val lineId: String, val from: String, val to: String)
+
+/** Une façon de faire le trajet, dans le sens A vers B (0, 1, 2 correspondances ou plus). */
+@Serializable
+data class Variant(val legs: List<LegRef>) {
+    /** La même variante dans le sens B vers A. */
+    fun reversed(): Variant = Variant(legs.reversed().map { LegRef(it.lineId, it.to, it.from) })
+}
+
 /**
  * Trajet habituel. Il couvre les deux sens : `stopA` et `stopB` ne sont pas ordonnés,
  * la détection trouvera le sens toute seule.
  *
- * @param lineId ligne choisie à la création (null : n'importe quelle ligne directe)
+ * @param variants itinéraires que l'utilisateur emprunte (sens A vers B) ; la détection
+ *   reconnaîtra celui du jour
+ * @param lineId ancien format (une seule ligne directe), lu via [effectiveVariants]
  * @param alertStopsBefore 1 = prévenir à l'arrêt précédant l'arrivée
+ * @param alertBeforeTransfer prévenir aussi avant chaque correspondance
  */
 @Serializable
 data class Trip(
@@ -21,7 +35,13 @@ data class Trip(
     val alertStopsBefore: Int = 1,
     val active: Boolean = true,
     val createdAt: Double,
-)
+    val variants: List<Variant> = emptyList(),
+    val alertBeforeTransfer: Boolean = false,
+) {
+    /** Variantes, en convertissant l'ancien format à une seule ligne. */
+    val effectiveVariants: List<Variant>
+        get() = variants.ifEmpty { lineId?.let { listOf(Variant(listOf(LegRef(it, stopA, stopB)))) } ?: emptyList() }
+}
 
 /** Alerte ponctuelle « préviens-moi avant tel arrêt ». */
 @Serializable

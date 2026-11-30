@@ -38,4 +38,17 @@ object Notifier {
             .build()
         runCatching { NotificationManagerCompat.from(context).notify(1, notification) }
     }
+
+    fun transferAlert(context: Context, stopName: String, nextLine: String) {
+        if (!canNotify(context)) return
+        val notification = NotificationCompat.Builder(context, CHANNEL)
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle("Correspondance au prochain arrêt")
+            .setContentText("Descends à $stopName pour la ligne $nextLine.")
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setAutoCancel(true)
+            .build()
+        runCatching { NotificationManagerCompat.from(context).notify(2, notification) }
+    }
 }

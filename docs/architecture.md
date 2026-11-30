@@ -52,6 +52,10 @@ Dépôt public : minutes macOS gratuites. Le job iOS ne tourne que si `shared/`,
 5. **Android** : nouvelle cible `androidTarget()` dans `shared` et module `androidApp/` natif (Jetpack Compose).
 6. Publication gratuite sur l'App Store (compte Apple Developer) et le Play Store, avec les dons en achats intégrés.
 
+## Itinéraires
+
+`ItineraryPlanner` (Kotlin commun) cherche les itinéraires sans horaires, par tours successifs à la manière de RAPTOR : tour 0 = lignes directes, tour k = k correspondances, avec la marche permise entre stations à moins de 250 m. Il garde le minimum de correspondances et, en variantes, une de plus ; les itinéraires sans bus passent devant. Un trajet enregistre ses variantes (`Variant` = suite de tronçons ligne, montée, descente) ; la détection reconnaîtra celle du jour.
+
 ## Android
 
 Applis natives en Kotlin et Jetpack Compose (Material 3, couleurs dynamiques du téléphone), qui consomment directement le module `shared` (cible JVM, bytecode 17) : mêmes modèles, même format de fichiers, même recherche d'arrêts que sur iPhone.
