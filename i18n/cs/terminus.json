@@ -159,5 +159,8 @@
   "terminus.live.channel_name": "Probíhající trasa",
   "terminus.live.channel_description": "Zbývající zastávky během trasy",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus během trasy používá tvou polohu, aby věděl, kde jsi, a upozornil tě před tvou zastávkou.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus sleduje tvou trasu i při zamčeném telefonu, aby tě mohl upozornit před tvou zastávkou."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus sleduje tvou trasu i při zamčeném telefonu, aby tě mohl upozornit před tvou zastávkou.",
+  "terminus.live.activity_disabled": "Živé aktivity jsou pro Terminus vypnuté: Nastavení > Terminus > Živé aktivity.",
+  "terminus.live.activity_missing": "Tato instalace nemá modul živé aktivity. Přeinstaluj Terminus a ponech rozšíření, pokud se instalátor zeptá.",
+  "terminus.live.activity_failed": "Živou aktivitu se nepodařilo spustit: {error}"
 }

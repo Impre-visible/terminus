@@ -143,5 +143,8 @@
   "terminus.live.channel_name": "Laufende Fahrt",
   "terminus.live.channel_description": "Verbleibende Haltestellen während einer Fahrt",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus verwendet deinen Standort während einer Fahrt, um zu wissen, wo du bist, und dich vor deiner Haltestelle zu erinnern.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus verfolgt deine Fahrt auch bei gesperrtem Handy, damit es dich vor deiner Haltestelle erinnern kann."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus verfolgt deine Fahrt auch bei gesperrtem Handy, damit es dich vor deiner Haltestelle erinnern kann.",
+  "terminus.live.activity_disabled": "Live-Aktivitäten sind für Terminus deaktiviert: Einstellungen > Terminus > Live-Aktivitäten.",
+  "terminus.live.activity_missing": "Diese Installation hat kein Live-Aktivitäten-Modul. Installiere Terminus neu und behalte die Erweiterungen, falls der Installer fragt.",
+  "terminus.live.activity_failed": "Die Live-Aktivität konnte nicht starten: {error}"
 }

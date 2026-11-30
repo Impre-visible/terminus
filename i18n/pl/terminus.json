@@ -159,5 +159,8 @@
   "terminus.live.channel_name": "Trasa w toku",
   "terminus.live.channel_description": "Pozostałe przystanki podczas trasy",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus używa Twojej lokalizacji podczas trasy, aby wiedzieć, gdzie jesteś, i powiadomić Cię przed Twoim przystankiem.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus śledzi Twoją trasę także przy zablokowanym telefonie, aby powiadomić Cię przed Twoim przystankiem."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus śledzi Twoją trasę także przy zablokowanym telefonie, aby powiadomić Cię przed Twoim przystankiem.",
+  "terminus.live.activity_disabled": "Aktywności na żywo są wyłączone dla Terminus: Ustawienia > Terminus > Aktywności na żywo.",
+  "terminus.live.activity_missing": "Ta instalacja nie ma modułu aktywności na żywo. Zainstaluj Terminus ponownie i zachowaj rozszerzenia, jeśli instalator zapyta.",
+  "terminus.live.activity_failed": "Nie udało się uruchomić aktywności na żywo: {error}"
 }

@@ -19,7 +19,14 @@ final class LiveTripController {
     }
 
     /// Simulated time between two stops.
-    static let stepInterval: TimeInterval = 5
+    static let stepInterval: TimeInterval = 10
+
+    /// Why the Live Activity could not start, shown on the trip screen.
+    enum ActivityProblem: Equatable {
+        case disabled
+        case missingExtension
+        case failed(String)
+    }
 
     private(set) var itinerary: Itinerary?
     private(set) var steps: [Step] = []
@@ -28,6 +35,7 @@ final class LiveTripController {
     /// Incremented at each alert, to trigger haptics in the app.
     private(set) var alertTick = 0
     private(set) var alertStopsBefore = 1
+    private(set) var activityProblem: ActivityProblem?
 
     @ObservationIgnored private var store: AppStore?
     @ObservationIgnored private var task: Task<Void, Never>?
@@ -178,12 +186,26 @@ final class LiveTripController {
     // MARK: - Live Activity
 
     private func startActivity(tripName: String, destination: String) {
-        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        activityProblem = nil
+        // Some sideloading tools drop app extensions: without it there is no Live Activity UI.
+        let appex = Bundle.main.builtInPlugInsURL?.appendingPathComponent("TerminusWidgets.appex")
+        guard let appex, FileManager.default.fileExists(atPath: appex.path) else {
+            activityProblem = .missingExtension
+            return
+        }
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else {
+            activityProblem = .disabled
+            return
+        }
         let attributes = TripActivityAttributes(tripName: tripName, destination: destination)
-        activityID = try? Activity.request(
-            attributes: attributes,
-            content: ActivityContent(state: state(), staleDate: Date().addingTimeInterval(Self.stepInterval * 3))
-        ).id
+        do {
+            activityID = try Activity.request(
+                attributes: attributes,
+                content: ActivityContent(state: state(), staleDate: Date().addingTimeInterval(Self.stepInterval * 3))
+            ).id
+        } catch {
+            activityProblem = .failed(error.localizedDescription)
+        }
     }
 
     private func updateActivity() async {

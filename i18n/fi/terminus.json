@@ -143,5 +143,8 @@
   "terminus.live.channel_name": "Matka käynnissä",
   "terminus.live.channel_description": "Jäljellä olevat pysäkit matkan aikana",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus käyttää sijaintiasi matkan aikana tietääkseen, missä olet, ja muistuttaakseen sinua ennen pysäkkiäsi.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus seuraa matkaasi myös puhelimen ollessa lukittuna, jotta se voi muistuttaa sinua ennen pysäkkiäsi."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus seuraa matkaasi myös puhelimen ollessa lukittuna, jotta se voi muistuttaa sinua ennen pysäkkiäsi.",
+  "terminus.live.activity_disabled": "Live-toiminnot ovat pois päältä Terminukselle: Asetukset > Terminus > Live-toiminnot.",
+  "terminus.live.activity_missing": "Tästä asennuksesta puuttuu live-toimintojen moduuli. Asenna Terminus uudelleen ja säilytä laajennukset, jos asennusohjelma kysyy.",
+  "terminus.live.activity_failed": "Live-toimintoa ei voitu käynnistää: {error}"
 }

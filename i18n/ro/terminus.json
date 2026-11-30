@@ -151,5 +151,8 @@
   "terminus.live.channel_name": "Traseu în desfășurare",
   "terminus.live.channel_description": "Stațiile rămase în timpul unui traseu",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus folosește locația ta în timpul unui traseu ca să știe unde ești și să te anunțe înainte de stația ta.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continuă să-ți urmărească traseul cu telefonul blocat ca să te anunțe înainte de stația ta."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continuă să-ți urmărească traseul cu telefonul blocat ca să te anunțe înainte de stația ta.",
+  "terminus.live.activity_disabled": "Activitățile live sunt dezactivate pentru Terminus: Configurări > Terminus > Activități live.",
+  "terminus.live.activity_missing": "Această instalare nu are modulul de activitate live. Reinstalează Terminus și păstrează extensiile dacă programul de instalare întreabă.",
+  "terminus.live.activity_failed": "Activitatea live nu a putut porni: {error}"
 }

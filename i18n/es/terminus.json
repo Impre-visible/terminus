@@ -143,5 +143,8 @@
   "terminus.live.channel_name": "Trayecto en curso",
   "terminus.live.channel_description": "Paradas restantes durante un trayecto",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus usa tu ubicación durante un trayecto para saber dónde estás y avisarte antes de tu parada.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus sigue tu trayecto con el teléfono bloqueado para poder avisarte antes de tu parada."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus sigue tu trayecto con el teléfono bloqueado para poder avisarte antes de tu parada.",
+  "terminus.live.activity_disabled": "Las actividades en vivo están desactivadas para Terminus: Ajustes > Terminus > Actividades en vivo.",
+  "terminus.live.activity_missing": "Esta instalación no tiene el módulo de actividad en vivo. Reinstala Terminus y conserva las extensiones si el instalador lo pregunta.",
+  "terminus.live.activity_failed": "No se pudo iniciar la actividad en vivo: {error}"
 }

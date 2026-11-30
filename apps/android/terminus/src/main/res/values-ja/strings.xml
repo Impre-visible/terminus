@@ -80,6 +80,9 @@
     </plurals>
     <string name="terminus_itinerary_via">%1$s経由</string>
     <string name="terminus_itinerary_walk">駅間は徒歩</string>
+    <string name="terminus_live_activity_disabled">Terminusのライブアクティビティがオフです：設定 &gt; Terminus &gt; ライブアクティビティ。</string>
+    <string name="terminus_live_activity_failed">ライブアクティビティを開始できませんでした：%1$s</string>
+    <string name="terminus_live_activity_missing">このインストールにはライブアクティビティのモジュールがありません。Terminusを再インストールし、インストーラに聞かれたら拡張機能を残してください。</string>
     <string name="terminus_live_arrived">到着</string>
     <string name="terminus_live_background_hint">スマートフォンをロックしても大丈夫です。ライブアクティビティとアラートは動作し続けます。</string>
     <string name="terminus_live_channel_description">移動中の残りの駅</string>

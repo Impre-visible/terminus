@@ -9946,6 +9946,381 @@
         }
       }
     },
+    "terminus.live.activity_disabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les activitats en directe estan desactivades per a Terminus: Configuració > Terminus > Activitats en directe."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Živé aktivity jsou pro Terminus vypnuté: Nastavení > Terminus > Živé aktivity."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-aktiviteter er slået fra for Terminus: Indstillinger > Terminus > Live-aktiviteter."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-Aktivitäten sind für Terminus deaktiviert: Einstellungen > Terminus > Live-Aktivitäten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Activities are turned off for Terminus: Settings > Terminus > Live Activities."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las actividades en vivo están desactivadas para Terminus: Ajustes > Terminus > Actividades en vivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-toiminnot ovat pois päältä Terminukselle: Asetukset > Terminus > Live-toiminnot."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les activités en direct sont désactivées pour Terminus : Réglages > Terminus > Activités en direct."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le attività in tempo reale sono disattivate per Terminus: Impostazioni > Terminus > Attività in tempo reale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminusのライブアクティビティがオフです：設定 > Terminus > ライブアクティビティ。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus의 실시간 현황이 꺼져 있습니다: 설정 > Terminus > 실시간 현황."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-aktiviteter er slått av for Terminus: Innstillinger > Terminus > Live-aktiviteter."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-activiteiten staan uit voor Terminus: Instellingen > Terminus > Live-activiteiten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktywności na żywo są wyłączone dla Terminus: Ustawienia > Terminus > Aktywności na żywo."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As atividades ao vivo estão desativadas para o Terminus: Ajustes > Terminus > Atividades ao vivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activitățile live sunt dezactivate pentru Terminus: Configurări > Terminus > Activități live."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-aktiviteter är avstängda för Terminus: Inställningar > Terminus > Live-aktiviteter."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus için Canlı Etkinlikler kapalı: Ayarlar > Terminus > Canlı Etkinlikler."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Активності наживо вимкнено для Terminus: Параметри > Terminus > Активності наживо."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminus 的实时活动已关闭：设置 > Terminus > 实时活动。"
+          }
+        }
+      }
+    },
+    "terminus.live.activity_failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No s'ha pogut iniciar l'activitat en directe: %1$@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Živou aktivitu se nepodařilo spustit: %1$@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-aktiviteten kunne ikke starte: %1$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Live-Aktivität konnte nicht starten: %1$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Live Activity could not start: %1$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo iniciar la actividad en vivo: %1$@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-toimintoa ei voitu käynnistää: %1$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'activité en direct n'a pas pu démarrer : %1$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile avviare l'attività in tempo reale: %1$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブアクティビティを開始できませんでした：%1$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실시간 현황을 시작할 수 없습니다: %1$@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-aktiviteten kunne ikke starte: %1$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De live-activiteit kon niet starten: %1$@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się uruchomić aktywności na żywo: %1$@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível iniciar a atividade ao vivo: %1$@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activitatea live nu a putut porni: %1$@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-aktiviteten kunde inte starta: %1$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı Etkinlik başlatılamadı: %1$@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося запустити активність наживо: %1$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法启动实时活动：%1$@"
+          }
+        }
+      }
+    },
+    "terminus.live.activity_missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquesta instal·lació no té el mòdul d'activitat en directe. Reinstal·la Terminus i conserva les extensions si l'instal·lador ho demana."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tato instalace nemá modul živé aktivity. Přeinstaluj Terminus a ponech rozšíření, pokud se instalátor zeptá."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne installation mangler modulet til live-aktiviteter. Geninstaller Terminus, og behold udvidelserne, hvis installationsprogrammet spørger."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Installation hat kein Live-Aktivitäten-Modul. Installiere Terminus neu und behalte die Erweiterungen, falls der Installer fragt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This install has no Live Activity module. Reinstall Terminus and keep its app extensions if the installer asks."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta instalación no tiene el módulo de actividad en vivo. Reinstala Terminus y conserva las extensiones si el instalador lo pregunta."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tästä asennuksesta puuttuu live-toimintojen moduuli. Asenna Terminus uudelleen ja säilytä laajennukset, jos asennusohjelma kysyy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette installation n'a pas le module d'activité en direct. Réinstalle Terminus en gardant les extensions si l'installateur le demande."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa installazione non ha il modulo delle attività in tempo reale. Reinstalla Terminus e mantieni le estensioni se l'installer lo chiede."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このインストールにはライブアクティビティのモジュールがありません。Terminusを再インストールし、インストーラに聞かれたら拡張機能を残してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 설치에는 실시간 현황 모듈이 없습니다. Terminus를 다시 설치하고, 설치 프로그램이 물으면 확장 프로그램을 유지하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne installasjonen mangler modulen for live-aktiviteter. Installer Terminus på nytt, og behold utvidelsene hvis installasjonsprogrammet spør."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze installatie heeft geen module voor live-activiteiten. Installeer Terminus opnieuw en behoud de extensies als het installatieprogramma erom vraagt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta instalacja nie ma modułu aktywności na żywo. Zainstaluj Terminus ponownie i zachowaj rozszerzenia, jeśli instalator zapyta."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta instalação não tem o módulo de atividade ao vivo. Reinstale o Terminus e mantenha as extensões se o instalador perguntar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Această instalare nu are modulul de activitate live. Reinstalează Terminus și păstrează extensiile dacă programul de instalare întreabă."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den här installationen saknar modulen för live-aktiviteter. Installera om Terminus och behåll tilläggen om installationsprogrammet frågar."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kurulumda Canlı Etkinlik modülü yok. Terminus'u yeniden yükle ve yükleyici sorarsa uzantıları koru."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У цьому встановленні немає модуля активності наживо. Перевстанови Terminus і залиш розширення, якщо інсталятор запитає."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此安装缺少实时活动模块。请重新安装 Terminus，安装程序询问时保留扩展。"
+          }
+        }
+      }
+    },
     "terminus.live.arrived": {
       "extractionState": "manual",
       "localizations": {

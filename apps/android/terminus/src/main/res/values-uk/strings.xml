@@ -95,6 +95,9 @@
     </plurals>
     <string name="terminus_itinerary_via">через %1$s</string>
     <string name="terminus_itinerary_walk">пішки між станціями</string>
+    <string name="terminus_live_activity_disabled">Активності наживо вимкнено для Terminus: Параметри &gt; Terminus &gt; Активності наживо.</string>
+    <string name="terminus_live_activity_failed">Не вдалося запустити активність наживо: %1$s</string>
+    <string name="terminus_live_activity_missing">У цьому встановленні немає модуля активності наживо. Перевстанови Terminus і залиш розширення, якщо інсталятор запитає.</string>
     <string name="terminus_live_arrived">Прибуття</string>
     <string name="terminus_live_background_hint">Можеш заблокувати телефон: активність наживо і сповіщення працюватимуть далі.</string>
     <string name="terminus_live_channel_description">Зупинки, що залишилися під час маршруту</string>

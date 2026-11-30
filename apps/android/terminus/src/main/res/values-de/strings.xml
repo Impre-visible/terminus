@@ -85,6 +85,9 @@
     </plurals>
     <string name="terminus_itinerary_via">über %1$s</string>
     <string name="terminus_itinerary_walk">Fußweg zwischen Stationen</string>
+    <string name="terminus_live_activity_disabled">Live-Aktivitäten sind für Terminus deaktiviert: Einstellungen &gt; Terminus &gt; Live-Aktivitäten.</string>
+    <string name="terminus_live_activity_failed">Die Live-Aktivität konnte nicht starten: %1$s</string>
+    <string name="terminus_live_activity_missing">Diese Installation hat kein Live-Aktivitäten-Modul. Installiere Terminus neu und behalte die Erweiterungen, falls der Installer fragt.</string>
     <string name="terminus_live_arrived">Angekommen</string>
     <string name="terminus_live_background_hint">Du kannst dein Handy sperren: Die Live-Aktivität und die Erinnerungen laufen weiter.</string>
     <string name="terminus_live_channel_description">Verbleibende Haltestellen während einer Fahrt</string>

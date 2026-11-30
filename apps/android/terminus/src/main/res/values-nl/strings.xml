@@ -85,6 +85,9 @@
     </plurals>
     <string name="terminus_itinerary_via">via %1$s</string>
     <string name="terminus_itinerary_walk">lopen tussen stations</string>
+    <string name="terminus_live_activity_disabled">Live-activiteiten staan uit voor Terminus: Instellingen &gt; Terminus &gt; Live-activiteiten.</string>
+    <string name="terminus_live_activity_failed">De live-activiteit kon niet starten: %1$s</string>
+    <string name="terminus_live_activity_missing">Deze installatie heeft geen module voor live-activiteiten. Installeer Terminus opnieuw en behoud de extensies als het installatieprogramma erom vraagt.</string>
     <string name="terminus_live_arrived">Aangekomen</string>
     <string name="terminus_live_background_hint">Je kunt je telefoon vergrendelen: de Live Activity en de meldingen gaan door.</string>
     <string name="terminus_live_channel_description">Resterende haltes tijdens een rit</string>

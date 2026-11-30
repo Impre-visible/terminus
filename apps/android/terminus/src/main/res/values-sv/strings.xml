@@ -85,6 +85,9 @@
     </plurals>
     <string name="terminus_itinerary_via">via %1$s</string>
     <string name="terminus_itinerary_walk">gång mellan stationer</string>
+    <string name="terminus_live_activity_disabled">Live-aktiviteter är avstängda för Terminus: Inställningar &gt; Terminus &gt; Live-aktiviteter.</string>
+    <string name="terminus_live_activity_failed">Live-aktiviteten kunde inte starta: %1$s</string>
+    <string name="terminus_live_activity_missing">Den här installationen saknar modulen för live-aktiviteter. Installera om Terminus och behåll tilläggen om installationsprogrammet frågar.</string>
     <string name="terminus_live_arrived">Framme</string>
     <string name="terminus_live_background_hint">Du kan låsa telefonen: Live-aktiviteten och varningarna fortsätter.</string>
     <string name="terminus_live_channel_description">Återstående hållplatser under en resa</string>

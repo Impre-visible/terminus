@@ -85,6 +85,9 @@
     </plurals>
     <string name="terminus_itinerary_via">via %1$s</string>
     <string name="terminus_itinerary_walk">walk between stations</string>
+    <string name="terminus_live_activity_disabled">Live Activities are turned off for Terminus: Settings &gt; Terminus &gt; Live Activities.</string>
+    <string name="terminus_live_activity_failed">The Live Activity could not start: %1$s</string>
+    <string name="terminus_live_activity_missing">This install has no Live Activity module. Reinstall Terminus and keep its app extensions if the installer asks.</string>
     <string name="terminus_live_arrived">Arrived</string>
     <string name="terminus_live_background_hint">You can lock your phone: the Live Activity and the alerts keep going.</string>
     <string name="terminus_live_channel_description">Stops left during a trip</string>

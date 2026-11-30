@@ -143,5 +143,8 @@
   "terminus.live.channel_name": "Trajet en cours",
   "terminus.live.channel_description": "Arrêts restants pendant un trajet",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminus utilise ta position pendant un trajet pour savoir où tu es et te prévenir avant ton arrêt.",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continue de suivre ton trajet téléphone verrouillé pour te prévenir avant ton arrêt."
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminus continue de suivre ton trajet téléphone verrouillé pour te prévenir avant ton arrêt.",
+  "terminus.live.activity_disabled": "Les activités en direct sont désactivées pour Terminus : Réglages > Terminus > Activités en direct.",
+  "terminus.live.activity_missing": "Cette installation n'a pas le module d'activité en direct. Réinstalle Terminus en gardant les extensions si l'installateur le demande.",
+  "terminus.live.activity_failed": "L'activité en direct n'a pas pu démarrer : {error}"
 }

@@ -85,6 +85,9 @@
     </plurals>
     <string name="terminus_itinerary_via">per %1$s</string>
     <string name="terminus_itinerary_walk">a peu entre estacions</string>
+    <string name="terminus_live_activity_disabled">Les activitats en directe estan desactivades per a Terminus: Configuració &gt; Terminus &gt; Activitats en directe.</string>
+    <string name="terminus_live_activity_failed">No s\'ha pogut iniciar l\'activitat en directe: %1$s</string>
+    <string name="terminus_live_activity_missing">Aquesta instal·lació no té el mòdul d\'activitat en directe. Reinstal·la Terminus i conserva les extensions si l\'instal·lador ho demana.</string>
     <string name="terminus_live_arrived">Has arribat</string>
     <string name="terminus_live_background_hint">Pots bloquejar el telèfon: l\'Activitat en temps real i els avisos continuen.</string>
     <string name="terminus_live_channel_description">Parades que queden durant un trajecte</string>

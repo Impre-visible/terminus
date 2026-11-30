@@ -135,5 +135,8 @@
   "terminus.live.channel_name": "移動中",
   "terminus.live.channel_description": "移動中の残りの駅",
   "terminus.infoplist.NSLocationWhenInUseUsageDescription": "Terminusは移動中に現在地を把握し、降りる駅の手前でお知らせするために位置情報を使用します。",
-  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminusは画面がロックされていても移動を追跡し、降りる駅の手前でお知らせします。"
+  "terminus.infoplist.NSLocationAlwaysAndWhenInUseUsageDescription": "Terminusは画面がロックされていても移動を追跡し、降りる駅の手前でお知らせします。",
+  "terminus.live.activity_disabled": "Terminusのライブアクティビティがオフです：設定 > Terminus > ライブアクティビティ。",
+  "terminus.live.activity_missing": "このインストールにはライブアクティビティのモジュールがありません。Terminusを再インストールし、インストーラに聞かれたら拡張機能を残してください。",
+  "terminus.live.activity_failed": "ライブアクティビティを開始できませんでした：{error}"
 }
