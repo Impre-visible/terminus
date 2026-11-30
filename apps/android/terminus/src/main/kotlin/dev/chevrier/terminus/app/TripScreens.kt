@@ -331,7 +331,7 @@ fun LiveTripScreen(store: AppStore, tripId: String, variant: Int, onBack: () -> 
     }
     LaunchedEffect(tripId, variant) {
         askNotifications()
-        if (!LiveTrip.isRunning(tripId, variant) && !(LiveTrip.tripId == tripId && LiveTrip.variant == variant && LiveTrip.stopsLeft == 0)) {
+        if (!LiveTrip.isRunning(tripId, variant) && !(LiveTrip.tripId == tripId && LiveTrip.variant == variant && LiveTrip.arrived)) {
             LiveTrip.start(context, tripId, variant)
         }
     }
@@ -356,7 +356,7 @@ fun LiveTripScreen(store: AppStore, tripId: String, variant: Int, onBack: () -> 
                         LineBadge(leg.line, 32.dp)
                         Text(stringResource(R.string.terminus_trip_towards, leg.direction.headsign), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Text(if (left == 0) stringResource(R.string.terminus_live_arrived) else pluralStringResource(R.plurals.terminus_live_stops_left, left, left), style = MaterialTheme.typography.displaySmall)
+                    Text(if (LiveTrip.arrived) stringResource(R.string.terminus_live_arrived) else pluralStringResource(R.plurals.terminus_live_stops_left, left, left), style = MaterialTheme.typography.displaySmall)
                     Text(status, color = if (getOffNext) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
                     if (LiveTrip.running) Text(stringResource(R.string.terminus_live_background_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

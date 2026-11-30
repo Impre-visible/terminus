@@ -39,7 +39,7 @@ struct LiveTripView: View {
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
-                        Text(live.stopsLeft == 0 ? L10n.liveArrived : L10n.liveStopsLeft(count: live.stopsLeft))
+                        Text(live.arrived ? L10n.liveArrived : L10n.liveStopsLeft(count: live.stopsLeft))
                             .font(.largeTitle.bold())
                             .monospacedDigit()
                             .contentTransition(.numericText())

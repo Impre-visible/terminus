@@ -132,37 +132,46 @@ final class LiveTripController {
 
     // MARK: - Texts
 
-    var stopsLeft: Int { max(0, steps.count - 1 - current) }
+    /// Index of the stop to get off at for the current leg: the next transfer or the destination.
+    /// On a transfer stop it already points at the end of the next leg.
+    var targetIndex: Int {
+        let last = steps.count - 1
+        guard current < last else { return max(0, last) }
+        return steps.indices.first { $0 > current && steps[$0].isLegEnd } ?? last
+    }
 
+    var arrived: Bool { !steps.isEmpty && current >= steps.count - 1 }
+
+    /// Stops left before getting off the current vehicle (not before the destination).
+    var stopsLeft: Int { arrived ? 0 : targetIndex - current }
+
+    /// The leg being ridden, or the one about to be boarded on a transfer stop.
     var currentLeg: Leg? {
         guard let itinerary, !steps.isEmpty else { return nil }
-        return itinerary.legs[steps[min(current, steps.count - 1)].leg]
+        return itinerary.legs[steps[targetIndex].leg]
     }
 
     var destinationName: String { store?.stopName(steps.last?.stopId ?? "") ?? "" }
 
-    /// Next transfer still ahead, if any.
+    /// Next transfer ahead, if the current leg ends with one.
     var nextTransfer: (index: Int, step: Step)? {
-        guard let itinerary else { return nil }
-        return steps.enumerated()
-            .first { $0.offset >= current && $0.element.isLegEnd && $0.element.leg < itinerary.legs.count - 1 }
-            .map { (index: $0.offset, step: $0.element) }
+        guard let itinerary, !arrived else { return nil }
+        let step = steps[targetIndex]
+        return step.leg < itinerary.legs.count - 1 ? (index: targetIndex, step: step) : nil
     }
 
-    var getOffNext: Bool {
-        stopsLeft == 1 || nextTransfer.map { $0.index - current == 1 } == true
-    }
+    var getOffNext: Bool { stopsLeft == 1 }
 
     var status: String {
         guard let itinerary, let store else { return "" }
-        if stopsLeft == 0 { return L10n.liveArrived }
-        if stopsLeft <= alertStopsBefore && nextTransfer == nil { return L10n.liveGetOffNext }
+        if arrived { return L10n.liveArrived }
         if let t = nextTransfer {
             let nextLine = itinerary.legs[t.step.leg + 1].line.shortName
-            return t.index - current == 1
+            return stopsLeft == 1
                 ? L10n.liveNextTransfer(line: nextLine)
                 : L10n.liveTransferAt(stop: store.stopName(t.step.stopId), line: nextLine)
         }
+        if stopsLeft <= alertStopsBefore { return L10n.liveGetOffNext }
         return L10n.liveWillAlert(count: alertStopsBefore, destination: destinationName)
     }
 
@@ -171,7 +180,7 @@ final class LiveTripController {
         let next = current + 1 < steps.count ? steps[current + 1].stopId : (steps.last?.stopId ?? "")
         return TripActivityAttributes.ContentState(
             stopsLeft: stopsLeft,
-            stopsLeftText: stopsLeft == 0 ? L10n.liveArrived : L10n.liveStopsLeft(count: stopsLeft),
+            stopsLeftText: arrived ? L10n.liveArrived : L10n.liveStopsLeft(count: stopsLeft),
             status: status,
             nextStop: L10n.liveNextStop(stop: store?.stopName(next) ?? ""),
             lineName: leg?.line.shortName ?? "",
