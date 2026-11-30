@@ -76,7 +76,8 @@ object LiveTrip {
     var alertStopsBefore by mutableIntStateOf(1)
         private set
 
-    internal var alertSteps: Set<Int> = emptySet()
+    /** Step at which an alert fires -> step it announces (a transfer or the destination). */
+    internal var alertTargets: Map<Int, Int> = emptyMap()
 
     fun isRunning(tripId: String, variant: Int) = running && this.tripId == tripId && this.variant == variant
 
@@ -91,7 +92,7 @@ object LiveTrip {
         current = 0
         alertStopsBefore = maxOf(1, trip.alertStopsBefore)
         val targets = steps.indices.filter { steps[it].isLegEnd && steps[it].leg < itinerary.legs.lastIndex } + steps.lastIndex
-        alertSteps = targets.map { maxOf(1, it - alertStopsBefore) }.toSet()
+        alertTargets = targets.associateBy { maxOf(1, it - alertStopsBefore) }
         running = true
         ContextCompat.startForegroundService(context, Intent(context, LiveTripService::class.java))
     }
@@ -101,17 +102,31 @@ object LiveTrip {
         context.stopService(Intent(context, LiveTripService::class.java))
     }
 
-    val stopsLeft: Int get() = maxOf(0, steps.lastIndex - current)
+    val arrived: Boolean get() = steps.isNotEmpty() && current >= steps.lastIndex
 
-    val currentLeg: Leg? get() = itinerary?.let { it.legs[steps[current.coerceAtMost(steps.lastIndex)].leg] }
+    /**
+     * Stop to get off at for the current leg: the next transfer or the destination. On a transfer
+     * stop it already points at the end of the next leg.
+     */
+    val targetIndex: Int get() =
+        if (arrived) maxOf(0, steps.lastIndex)
+        else steps.indices.firstOrNull { it > current && steps[it].isLegEnd } ?: steps.lastIndex
 
-    /** Next transfer still ahead: (step index, step). */
+    /** Stops left before getting off the current vehicle (not before the destination). */
+    val stopsLeft: Int get() = if (arrived) 0 else targetIndex - current
+
+    /** The leg being ridden, or the one about to be boarded on a transfer stop. */
+    val currentLeg: Leg? get() = itinerary?.takeIf { steps.isNotEmpty() }?.let { it.legs[steps[targetIndex].leg] }
+
+    /** Transfer ending the current leg, if any: (step index, step). */
     fun nextTransfer(): IndexedValue<LiveStep>? {
         val it = itinerary ?: return null
-        return steps.withIndex().firstOrNull { (i, s) -> i >= current && s.isLegEnd && s.leg < it.legs.lastIndex }
+        if (arrived) return null
+        val step = steps[targetIndex]
+        return if (step.leg < it.legs.lastIndex) IndexedValue(targetIndex, step) else null
     }
 
-    val getOffNext: Boolean get() = stopsLeft == 1 || nextTransfer()?.let { it.index - current == 1 } == true
+    val getOffNext: Boolean get() = stopsLeft == 1
 
     fun status(context: Context): String {
         val it = itinerary ?: return ""
@@ -119,11 +134,11 @@ object LiveTrip {
         val destination = store.stopName(steps.last().stopId)
         val transfer = nextTransfer()
         return when {
-            stopsLeft == 0 -> context.getString(R.string.terminus_live_arrived)
+            arrived -> context.getString(R.string.terminus_live_arrived)
             transfer == null && stopsLeft <= alertStopsBefore -> context.getString(R.string.terminus_live_get_off_next)
             transfer != null -> {
                 val nextLine = it.legs[transfer.value.leg + 1].line.shortName
-                if (transfer.index - current == 1) context.getString(R.string.terminus_live_next_transfer, nextLine)
+                if (stopsLeft == 1) context.getString(R.string.terminus_live_next_transfer, nextLine)
                 else context.getString(R.string.terminus_live_transfer_at, store.stopName(transfer.value.stopId), nextLine)
             }
             else -> context.resources.getQuantityString(R.plurals.terminus_live_will_alert, alertStopsBefore, alertStopsBefore, destination)
@@ -162,12 +177,12 @@ class LiveTripService : Service() {
             if (!LiveTrip.running) break
             LiveTrip.current++
             val current = LiveTrip.current
-            if (current in LiveTrip.alertSteps) {
+            val target = LiveTrip.alertTargets[current]
+            if (target != null) {
                 LiveTrip.alertTick++
-                // Which target does this alert announce: the next transfer or the destination?
-                val transfer = LiveTrip.nextTransfer()
-                if (transfer != null && maxOf(1, transfer.index - LiveTrip.alertStopsBefore) == current) {
-                    Notifier.transferAlert(this, store.stopName(transfer.value.stopId), itinerary.legs[transfer.value.leg + 1].line.shortName)
+                val step = steps[target]
+                if (target < steps.lastIndex) {
+                    Notifier.transferAlert(this, store.stopName(step.stopId), itinerary.legs[step.leg + 1].line.shortName)
                 } else {
                     Notifier.stopAlert(this, store.stopName(steps.last().stopId), itinerary.legs.last().line.shortName)
                 }
@@ -202,7 +217,7 @@ class LiveTripService : Service() {
             Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE,
         )
-        val title = if (stopsLeft == 0) getString(R.string.terminus_live_arrived)
+        val title = if (LiveTrip.arrived) getString(R.string.terminus_live_arrived)
         else resources.getQuantityString(R.plurals.terminus_live_stops_left, stopsLeft, stopsLeft)
         val builder = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(modeIcon(leg?.line?.mode ?: "bus"))
