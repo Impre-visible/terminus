@@ -1,7 +1,7 @@
 {
  "generatedAt": "2026-11-28",
  "formatVersion": 1,
- "description": "Inventaire des GTFS statiques officiels (France, Europe, monde), vérifié le 28/11/2026. Les URL contenant une clé sont masquées (<CLÉ>).",
+ "description": "Inventory of official static GTFS feeds (France, Europe, world), checked on 28/11/2026. URLs containing a key are masked (<CLÉ>).",
  "feeds": [
   {
    "id": "fr-aixmarseille-amp",

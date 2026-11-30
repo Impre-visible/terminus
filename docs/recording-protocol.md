@@ -1,43 +1,43 @@
-# Protocole d'enregistrement
+# Recording protocol
 
-But : constituer des trajets réels et annotés (ligne D du métro et tram T4 à Lyon) pour mettre au point le moteur de détection.
+Goal: build a set of real, annotated trips (metro line D and tram T4 in Lyon) to tune the detection engine.
 
-## Pendant un trajet
+## During a trip
 
-1. **Avant d'entrer dans la station** (ou de monter dans le bus) : choisis le mode (métro, tram, bus, train), tape le trajet (ex. « D vers Gare de Vénissieux »), puis **Démarrer**. Autorise la position et les mouvements la première fois.
-2. Téléphone en poche comme d'habitude. L'écran peut être verrouillé.
-3. Appuie sur les marqueurs **dès que possible** :
+1. **Before entering the station** (or boarding the bus): choose the mode (Metro, Tram, Bus, Train), type the trip (e.g. "D vers Gare de Vénissieux"), then **Start**. Allow location and motion the first time.
+2. Phone in your pocket as usual. The screen can be locked.
+3. Tap the markers **as soon as possible**:
 
-| Marqueur | Quand |
+| Marker | When |
 |---|---|
-| **Monté** | les portes se ferment avec toi dedans |
-| **À l'arrêt** | le véhicule est complètement immobile à une station |
-| **Repart** | le véhicule se remet à rouler |
-| **Descendu** | tu as posé le pied sur le quai ou le trottoir d'arrivée |
+| **Boarded** | the doors close with you inside |
+| **Stopped** | the vehicle is completely still at a station |
+| **Departing** | the vehicle starts moving again |
+| **Got off** | you have set foot on the arrival platform or sidewalk |
 
-4. **Arrête l'enregistrement** une fois sorti de la station.
+4. **Stop the recording** once you are out of the station.
 
-### Avec une correspondance
+### With a transfer
 
-Garde **un seul enregistrement** du départ à l'arrivée, par exemple « D Parilly → Guillotière puis T1 → Croix-Luizet ». À la correspondance, touche **Descendu** en sortant du métro, marche (c'est utile), puis **Monté** dans le tram : Recorder te demande à chaque fois dans quoi tu montes (métro, tram, bus, train). La marche et l'attente sur le quai sont gardées : elles servent à apprendre à les distinguer du trajet à bord.
+Keep **a single recording** from departure to arrival, for example "D Parilly → Guillotière puis T1 → Croix-Luizet". At the transfer, tap **Got off** when leaving the metro, walk (it is useful), then **Boarded** in the tram: Recorder asks you each time what you are boarding (Metro, Tram, Bus, Train). The walk and the wait on the platform are kept: they help learn to tell them apart from the ride on board.
 
-Le même guide est dans l'appli (bouton « ? », affiché au premier lancement). Chaque appui fait vibrer le téléphone : pas besoin de regarder l'écran pour savoir qu'il est pris en compte. Un marqueur en retard de quelques secondes reste utile ; un marqueur oublié l'est moins, appuie quand même dès que tu y penses.
+The same guide is in the app ("?" button, shown on first launch). Each tap makes the phone vibrate: no need to look at the screen to know it was registered. A marker a few seconds late is still useful; a forgotten marker much less so, so tap anyway as soon as you remember.
 
-## Objectif de collecte
+## Collection target
 
-- **10 trajets par ligne et par sens** : D dans les deux sens, T4 dans les deux sens, soit 40 trajets.
-- Mélanger **heures creuses** et **heures de pointe** (rames bondées, arrêts plus longs).
-- Varier la position du téléphone (poche de pantalon, de veste, sac) et le noter dans le champ trajet si elle sort de l'habitude.
+- **10 trips per line and per direction**: D in both directions, T4 in both directions, so 40 trips.
+- Mix **off-peak** and **peak hours** (crowded trains, longer stops).
+- Vary the phone's position (trouser pocket, jacket pocket, bag) and note it in the trip field if it is unusual.
 
-## Récupérer les données
+## Getting the data
 
-- Bouton **Exporter** à côté d'un enregistrement : zip via la feuille de partage (AirDrop, mail, Fichiers...).
-- Ou app **Fichiers > Sur mon iPhone > Recorder**.
+- **Export** button next to a recording: zip through the share sheet (AirDrop, mail, Files...).
+- Or the **Files > On My iPhone > Recorder** app.
 
-Vérifier ensuite sous Arch :
+Then check on Arch:
 
 ```bash
-./gradlew :tools:inspect:run --args="chemin/vers/export.zip"
+./gradlew :tools:inspect:run --args="path/to/export.zip"
 ```
 
-L'outil affiche la durée, les fréquences réelles, les trous de GPS (passages en souterrain), les marqueurs et la batterie consommée.
+The tool shows the duration, the actual sampling rates, GPS gaps (underground sections), the markers and the battery used.

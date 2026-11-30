@@ -1,34 +1,34 @@
-# Dons dans Terminus
+# Donations in Terminus
 
-Terminus est **gratuit, sans publicité et open source**, sur l'App Store et le Play Store. Les dons passent par les achats intégrés natifs, sans site externe ni saisie de carte : StoreKit 2 sur iPhone, Google Play Billing sur Android.
+Terminus is **free, ad-free and open source**, on the App Store and the Play Store. Donations go through native in-app purchases, with no external website or card entry: StoreKit 2 on iPhone, Google Play Billing on Android.
 
-## Ce que voit l'utilisateur
+## What the user sees
 
-- **Une seule invitation**, jamais au premier lancement : quand l'utilisateur a au moins un trajet et a ouvert l'appli au moins 5 fois (`DonationPolicy`, module partagé). Elle s'affiche 2 s après l'ouverture et se ferme par « Plus tard ». Elle ne revient jamais.
-- **Toujours disponible ensuite** dans Réglages > Soutenir Terminus.
-- Hors magasin (IPA via SideStore, APK installé à la main), aucun produit n'est disponible : l'invitation n'apparaît pas, et les Réglages indiquent que les dons arriveront avec la version magasin.
-- Le don ne débloque rien : l'appli est identique avec ou sans.
+- **A single invitation**, never on first launch: when the user has at least one trip and has opened the app at least 5 times (`DonationPolicy`, shared module). It appears 2 s after opening and is dismissed with "Later". It never comes back.
+- **Always available afterwards** in Settings > Support Terminus.
+- Outside the stores (IPA through SideStore, APK installed by hand), no product is available: the invitation does not appear, and Settings say that donations will come with the store version.
+- Donating unlocks nothing: the app is identical with or without.
 
-## Produits à créer
+## Products to create
 
-Achats intégrés **consommables** (on peut donner plusieurs fois) :
+**Consumable** in-app purchases (one can donate several times):
 
-| Taille | App Store Connect (product ID) | Play Console (product ID) | Prix suggéré |
+| Size | App Store Connect (product ID) | Play Console (product ID) | Suggested price |
 |---|---|---|---|
-| Petit | `dev.chevrier.terminus.tip.small` | `tip_small` | 1 € |
-| Moyen | `dev.chevrier.terminus.tip.medium` | `tip_medium` | 3 € |
-| Grand | `dev.chevrier.terminus.tip.large` | `tip_large` | 5 € |
+| Small | `dev.chevrier.terminus.tip.small` | `tip_small` | 1 € |
+| Medium | `dev.chevrier.terminus.tip.medium` | `tip_medium` | 3 € |
+| Large | `dev.chevrier.terminus.tip.large` | `tip_large` | 5 € |
 
-Le nom affiché (par exemple « Un café ») vient du magasin, pas du code.
+The displayed name (for example "A coffee") comes from the store, not from the code.
 
-## Prérequis
+## Prerequisites
 
-- **Apple** : un compte Apple Developer Program (99 $ par an) est obligatoire pour publier sur l'App Store, même une appli gratuite. Activer le Small Business Program pour une commission de 15 % au lieu de 30 %. Remplir le contrat « Paid Applications » pour pouvoir vendre des achats intégrés.
-- **Google** : un compte Play Console (25 $ une fois) et un profil marchand. Commission de 15 % sur le premier million de dollars annuel.
-- Apple comme Google imposent leurs achats intégrés pour un don qui va au développeur de l'appli : pas de lien vers une page de paiement externe dans l'appli.
+- **Apple**: an Apple Developer Program account ($99 per year) is mandatory to publish on the App Store, even a free app. Enable the Small Business Program for a 15% commission instead of 30%. Fill in the "Paid Applications" agreement to be able to sell in-app purchases.
+- **Google**: a Play Console account ($25 once) and a merchant profile. 15% commission on the first million dollars per year.
+- Both Apple and Google require their in-app purchases for a donation that goes to the app's developer: no link to an external payment page in the app.
 
-## Implémentation
+## Implementation
 
-- iOS : `apps/ios/Terminus/Sources/TipJar.swift` (StoreKit 2, `Transaction.updates` écouté au lancement) et `DonationView.swift`.
-- Android : `apps/android/terminus/.../TipJar.kt` (Billing 9.1, achat consommé aussitôt) et `DonationScreen.kt`.
-- Compteurs locaux (`UsageStats` : nombre d'ouvertures, invitation déjà faite) dans `terminus.json`, jamais envoyés nulle part.
+- iOS: `apps/ios/Terminus/Sources/TipJar.swift` (StoreKit 2, `Transaction.updates` observed at launch) and `DonationView.swift`.
+- Android: `apps/android/terminus/.../TipJar.kt` (Billing 9.1, purchase consumed immediately) and `DonationScreen.kt`.
+- Local counters (`UsageStats`: number of launches, invitation already shown) in `terminus.json`, never sent anywhere.

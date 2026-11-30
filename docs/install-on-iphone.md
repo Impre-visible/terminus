@@ -1,21 +1,21 @@
-# Installer Terminus Recorder sur iPhone depuis Arch Linux
+# Install Terminus Recorder on iPhone from Arch Linux
 
-Compte Apple gratuit, sans Mac. On installe d'abord **SideStore** (une seule fois, avec un ordinateur), puis Terminus Recorder depuis SideStore.
+Free Apple account, no Mac. First install **SideStore** (once only, with a computer), then Terminus Recorder from SideStore.
 
-Méthode vérifiée le 28/11/2026 sur la doc officielle de SideStore :
-[prérequis](https://docs.sidestore.io/docs/installation/prerequisites),
+Method checked on 28/11/2026 against the official SideStore docs:
+[prerequisites](https://docs.sidestore.io/docs/installation/prerequisites),
 [installation](https://docs.sidestore.io/docs/installation/install),
-[fichier d'appairage](https://docs.sidestore.io/docs/advanced/pairing-file).
-L'outil recommandé aujourd'hui est **iloader** : il signe et installe SideStore et dépose le fichier d'appairage tout seul. JitterbugPair, AltServer et le VPN WireGuard sont désormais classés « anciens » par la doc.
+[pairing file](https://docs.sidestore.io/docs/advanced/pairing-file).
+The tool recommended today is **iloader**: it signs and installs SideStore and places the pairing file on its own. JitterbugPair, AltServer and the WireGuard VPN are now listed as "legacy" by the docs.
 
-## Prérequis
+## Prerequisites
 
-- iPhone sous iOS 17 ou plus (minimum de l'appli), avec un code de déverrouillage.
-- Un Apple ID (gratuit). La saisie est sensible à la casse.
-- Wi-Fi sur l'iPhone pendant l'installation et les rafraîchissements (les données mobiles ne suffisent pas).
-- Un câble USB.
+- iPhone on iOS 17 or later (the app's minimum), with a passcode.
+- An Apple ID (free). Input is case-sensitive.
+- Wi-Fi on the iPhone during installation and refreshes (mobile data is not enough).
+- A USB cable.
 
-## 1. Préparer Arch
+## 1. Prepare Arch
 
 ```bash
 sudo pacman -S --needed usbmuxd libimobiledevice
@@ -25,69 +25,69 @@ sudo pacman -S --needed usbmuxd libimobiledevice
 sudo systemctl restart usbmuxd
 ```
 
-Branche l'iPhone, déverrouille-le et touche **Se fier** quand il demande s'il doit faire confiance à l'ordinateur. Vérifie qu'il est vu :
+Plug in the iPhone, unlock it and tap **Trust** when it asks whether to trust the computer. Check that it is detected:
 
 ```bash
 idevice_id -l
 ```
 
-La commande doit afficher un identifiant. Sinon, relance usbmuxd en mode verbeux pour voir l'erreur :
+The command must print an identifier. Otherwise, restart usbmuxd in verbose mode to see the error:
 
 ```bash
 sudo systemctl stop usbmuxd && sudo usbmuxd -v -f
 ```
 
-## 2. Installer iloader
+## 2. Install iloader
 
-Paquet AUR communautaire (la doc SideStore précise qu'elle ne garantit pas sa sûreté) :
+Community AUR package (the SideStore docs state that they do not vouch for its safety):
 
 ```bash
 yay -S iloader-bin
 ```
 
-Ou l'AppImage officielle :
+Or the official AppImage:
 
 ```bash
 curl -LO https://github.com/nab138/iloader/releases/latest/download/iloader-linux-amd64.AppImage && chmod +x iloader-linux-amd64.AppImage
 ```
 
-## 3. Installer SideStore avec iloader
+## 3. Install SideStore with iloader
 
-1. Lance iloader (`iloader` ou `./iloader-linux-amd64.AppImage`).
-2. Connecte-toi avec ton Apple ID.
-3. Sélectionne ton iPhone, puis **Install SideStore (Stable)**.
+1. Launch iloader (`iloader` or `./iloader-linux-amd64.AppImage`).
+2. Sign in with your Apple ID.
+3. Select your iPhone, then **Install SideStore (Stable)**.
 
-iloader dépose aussi le fichier d'appairage dont SideStore a besoin. S'il expire un jour (mise à jour d'iOS, réinitialisation), rebranche l'iPhone et utilise dans iloader : **Delete Stored Pairing**, puis **Manage Pairing File** et **Place** à côté de SideStore.
+iloader also places the pairing file SideStore needs. If it ever expires (iOS update, reset), plug the iPhone back in and use, in iloader: **Delete Stored Pairing**, then **Manage Pairing File** and **Place** next to SideStore.
 
-## 4. Sur l'iPhone
+## 4. On the iPhone
 
-1. **Réglages > Général > VPN et gestion de l'appareil** : touche ton Apple ID, puis **Se fier**.
-2. **Réglages > Confidentialité et sécurité > Mode développeur** : active-le. L'iPhone redémarre, confirme à l'allumage.
-3. Installe **LocalDevVPN** depuis l'App Store ([lien](https://apps.apple.com/app/localdevvpn/id6755608044)), ouvre-le et touche **Connect**. Il doit être actif à chaque installation, mise à jour ou rafraîchissement.
-4. Ouvre **SideStore** et connecte-toi avec le même Apple ID.
-5. Onglet **My Apps** : touche le compteur **7 DAYS** de SideStore pour le rafraîchir. Accepte si on te propose de révoquer ou créer un certificat.
+1. **Settings > General > VPN & Device Management**: tap your Apple ID, then **Trust**.
+2. **Settings > Privacy & Security > Developer Mode**: turn it on. The iPhone restarts; confirm when it boots.
+3. Install **LocalDevVPN** from the App Store ([link](https://apps.apple.com/app/localdevvpn/id6755608044)), open it and tap **Connect**. It must be active for every installation, update or refresh.
+4. Open **SideStore** and sign in with the same Apple ID.
+5. **My Apps** tab: tap SideStore's **7 DAYS** counter to refresh it. Accept if you are offered to revoke or create a certificate.
 
-## 5. Installer Terminus Recorder
+## 5. Install Terminus Recorder
 
-**Méthode recommandée : la source SideStore** (mises à jour automatiques).
+**Recommended method: the SideStore source** (automatic updates).
 
-Dans SideStore, onglet **Sources**, bouton **+**, puis colle :
+In SideStore, **Sources** tab, **+** button, then paste:
 
 ```
 https://github.com/Impre-visible/terminus/releases/latest/download/sidestore-source.json
 ```
 
-Terminus et Terminus Recorder apparaissent dans la source : touche **Installer** (LocalDevVPN connecté).
+Terminus and Terminus Recorder appear in the source: tap **Install** (LocalDevVPN connected).
 
-**Méthode manuelle** : ouvre la [dernière Release](https://github.com/Impre-visible/terminus/releases/latest) dans Safari, télécharge `Recorder-AAAA.M.N.ipa` (ou `Terminus-AAAA.M.N.ipa`), puis dans SideStore, **My Apps**, bouton **+**, choisis l'IPA dans Fichiers.
+**Manual method**: open the [latest Release](https://github.com/Impre-visible/terminus/releases/latest) in Safari, download `Recorder-YYYY.M.N.ipa` (or `Terminus-YYYY.M.N.ipa`), then in SideStore, **My Apps**, **+** button, pick the IPA in Files.
 
-Au premier lancement, autorise la position (« Lorsque l'app est active » suffit) et les mouvements.
+On first launch, allow location ("While Using the App" is enough) and motion.
 
-## Limites du compte Apple gratuit
+## Free Apple account limits
 
-- Les applis expirent au bout de **7 jours**. SideStore les re-signe en arrière-plan ; sinon ouvre SideStore avec LocalDevVPN connecté et rafraîchis.
-- **3 applis** actives maximum, SideStore compris : SideStore, Terminus et Terminus Recorder tiennent pile.
-- **10 App IDs** différents par semaine.
-- Un compte payant (99 $/an) retire la limite des 3 applis et passe l'expiration à 1 an.
+- Apps expire after **7 days**. SideStore re-signs them in the background; otherwise open SideStore with LocalDevVPN connected and refresh.
+- **3 active apps** maximum, SideStore included: SideStore, Terminus and Terminus Recorder fit exactly.
+- **10 different App IDs** per week.
+- A paid account ($99/year) removes the 3-app limit and extends expiry to 1 year.
 
-Source : [FAQ SideStore](https://docs.sidestore.io/docs/faq).
+Source: [SideStore FAQ](https://docs.sidestore.io/docs/faq).
